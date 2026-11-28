@@ -313,17 +313,28 @@ func clear_radius(target: int, radius: int) -> void:
 
 ## place enemy cells
 func place_enemies(rng: RandomNumberGenerator, start: int, end: int, dists: Array[int]) -> Array[int]:
-	var start_pos := Vector2(start % width, start / width)
-	var end_pos := Vector2(end % width, end / width)
-	var possible_pos: Array[int] = [] # possible positions for the enemies to spawn at
+	var start_x: int = start % width
+	var start_y: int = start / width
+	var end_x: int = end % width
+	var end_y: int = end / width
 	
+	var start_distance_squared: int = enemy_min_start_dist * enemy_min_start_dist
+	var end_min_dist: int = end_radius + enemy_min_end_dist
+	var end_distance_squared: int = end_min_dist * end_min_dist
+	var spacing_distance_squared: int = enemy_min_spacing * enemy_min_spacing
+
+	var possible_pos: Array[int] = [] # possible positions for the enemies to spawn at
 	for index in dists.size():
-		# tons of guard clauses, until we can finally add it here
-		if dists[index] < enemy_min_start_dist: continue
-		var enemy_pos := Vector2(index % width, index / width)
-		if enemy_pos.distance_to(start_pos) < enemy_min_start_dist: continue # forgot to check for start
-		if enemy_pos.distance_to(end_pos) < end_radius + enemy_min_end_dist: continue
-		if not cell_has_space(index, enemy_min_open_space): continue
+		# we have guard clauses, until we can finally add it here
+		if dists[index] < enemy_min_start_dist: continue # too close to start by path length, or wall
+		
+		var x: int = index % width
+		var y: int = index / width
+		# too close to start by euclidean dist
+		if (x - start_x) * (x - start_x) + (y - start_y) * (y - start_y) < start_distance_squared: continue
+		# too close to end
+		if (x - end_x) * (x - end_x) + (y - end_y) * (y - end_y) < end_distance_squared: continue
+
 		possible_pos.append(index)
 	
 	possible_pos.shuffle()
