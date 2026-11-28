@@ -337,19 +337,27 @@ func place_enemies(rng: RandomNumberGenerator, start: int, end: int, dists: Arra
 
 		possible_pos.append(index)
 	
-	possible_pos.shuffle()
-	
 	var placed_enemies: Array[int] = []
-	for index in possible_pos:
-		if placed_enemies.size() >= num_enemies: break
-		var flag := false
-		var index_pos := Vector2(index % width, index / width)
-		for index2 in placed_enemies:
-			var index2pos := Vector2(index2 % width, index2 / width)
-			if index_pos.distance_to(index2pos) < enemy_min_spacing:
-				flag = true # enemy is too close
+	while placed_enemies.size() < num_enemies and not possible_pos.is_empty():
+		var pick: int = rng.randi_range(0, possible_pos.size() - 1)
+		var index: int = possible_pos[pick]
+		possible_pos[pick] = possible_pos[possible_pos.size() - 1]
+		possible_pos.pop_back()
+		
+		var x: int = index % width
+		var y: int = index / width
+		
+		var too_close := false
+		for other in placed_enemies: # i cannot escape to O(n^2), luckily n is small here
+			var dx: int = x - other % width
+			var dy: int = y - other / width
+			if dx * dx + dy * dy < spacing_distance_squared:
+				too_close = true
 				break
-		if not flag: placed_enemies.append(index)
+			if too_close: continue
+	
+		if not cell_has_space(index, enemy_min_open_space): continue
+		placed_enemies.append(index)
 	
 	print("placed %d enemies out of %d total" % [placed_enemies.size(), num_enemies])
 	return placed_enemies
