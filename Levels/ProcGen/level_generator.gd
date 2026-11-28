@@ -309,7 +309,16 @@ func get_radius(target: int, radius: int) -> Array[int]:
 	return cells
 
 func clear_radius(target: int, radius: int) -> void:
-	for index in get_radius(target, radius): grid[index] = cell.DEAD
+	var center_x: int = target % width
+	var center_y: int = target / width
+	var radius_squared: int = radius * radius
+	
+	for y in range(maxi(center_y - radius, 1), mini(center_y + radius, height - 2) + 1):
+		var dy: int = y - center_y
+		var half: int = floori(sqrt(radius_squared - dy * dy))
+		var row: int = y * width
+		for i in range(row + maxi(center_x - half, 1), row + mini(center_x + half, width - 2) + 1):
+			grid[i] = cell.DEAD
 
 ## place enemy cells
 func place_enemies(rng: RandomNumberGenerator, start: int, end: int, dists: Array[int]) -> Array[int]:
