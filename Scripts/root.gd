@@ -7,7 +7,7 @@ var currentScene
 
 func _ready() -> void:
 	RunManager.root = self
-	RunManager.currentLevel = startingLevel
+	#RunManager.currentLevel = startingLevel
 	load_scene(startingScene)
 
 func load_scene(scene : PackedScene):

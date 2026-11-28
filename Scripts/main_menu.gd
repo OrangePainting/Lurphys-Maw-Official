@@ -15,4 +15,4 @@ func _on_quit_pressed() -> void:
 
 func _on_start_pressed() -> void:
 	MusicManager.switch_to(&'jimbattleintro')
-	RunManager.root.load_scene(load("res://Scenes/LurphyLevel.tscn")) #needs updating is jank MVP solution
+	RunManager.start_run()
