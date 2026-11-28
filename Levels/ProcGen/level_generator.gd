@@ -8,7 +8,7 @@ extends Node
 ## for each generation, have each cell look at it's neighbors
 ## if alive conditions, then become alive, if dead conditions, then become dead
 
-
+@warning_ignore_start("integer_division")
 
 enum cell {DEAD, ALIVE} ## alive is 1, dead is 0
 
