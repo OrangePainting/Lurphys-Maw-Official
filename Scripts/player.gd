@@ -20,11 +20,16 @@ signal player_hurt()
 @export var dash_delay := 0.25 # sec
 @export var dash_cooldown := 2.5 # sec
 @export var dash_max_charges := 3 # later don't make this an export variable, as this could be an upgrade
-@export_group("")
 
 @export_group("Weapons")
 @export var start_primary_weapon: PackedScene = preload("res://Scenes/Weapons/knife.tscn")
 @export var start_secondary_weapon: PackedScene
+
+@export_group("Knockback")
+@export var knockback_decay := 1000.0 ## how quickly knockback disappears
+@export var contact_knockback_self := 350.0 ## impulse on player when touching enemy
+@export var contact_knockback_enemy := 500.0 ## impulse on enemy when touching player
+@export var contact_cooldown := 0.5 ## i-frames but for knockback
 @export_group("")
 #endregion
 
@@ -32,6 +37,7 @@ signal player_hurt()
 @onready var sprite: AnimatedSprite2D = %Sprite
 @onready var collision_shape: CollisionShape2D = %CollisionShape2D
 @onready var weapon_container : Node2D = %WeaponContainer
+@onready var contact_area: Area2D = $Area2D
 #endregion
 
 #region SFX
@@ -61,20 +67,26 @@ func _physics_process(delta: float) -> void:
 	
 	if input_direction != Vector2.ZERO: last_move_direction = input_direction
 	
-	if Input.is_action_just_pressed("Dash"):
+	if Input.is_action_just_pressed("Dash") and not is_knocked_back():
 		attempt_dash(input_direction, last_move_direction)
 	update_dash(delta)
 	
 	iframe_timer = maxf(iframe_timer - delta, 0.0)
+	contact_timer = maxf(contact_timer - delta, 0.0)
 	
 	if Input.is_action_pressed("AttackPrimary") and primary_weapon != null:
 		primary_weapon.attack(get_aim_direction())
 	if Input.is_action_pressed("AttackSecondary") and can_use_secondary():
 		secondary_weapon.attack(get_aim_direction())
 	
+	var knocked_back := is_knocked_back()
+	if knocked_back: velocity = knockback_velocity
 	# determines final velocity given input direction, dashing, & current velocity
-	velocity = resolve_velocity(input_direction, velocity, delta)
+	else: velocity = resolve_velocity(input_direction, velocity, delta)
 	move_and_slide()
+	
+	if knocked_back: update_knockback(delta)
+	check_enemy_contact()
 	
 	var is_strafing : bool = has_strafe_target()
 	var dash_facing := get_dash_facing_override()
@@ -94,7 +106,7 @@ func _physics_process(delta: float) -> void:
 	update_weapon_aim()
 #endregion
 
-#region
+#region Weapons
 var primary_weapon: Weapon
 var secondary_weapon: Weapon
 
@@ -141,6 +153,33 @@ var iframe_timer := 0.0
 func start_iframes(time: float) -> void: iframe_timer = maxf(iframe_timer, time)
 #endregion
 
+#region Knockback
+var knockback_velocity := Vector2.ZERO
+var contact_timer := 0.0
+
+func is_knocked_back() -> bool: return knockback_velocity != Vector2.ZERO
+
+func apply_knockback(impulse: Vector2) -> void: # impulse = dir * force
+	if impulse == Vector2.ZERO: return
+	knockback_velocity = impulse
+	if is_dashing: dash_ended.emit()
+	is_dashing = false
+	is_dash_queued = false
+
+func update_knockback(delta: float) -> void:
+	knockback_velocity = velocity.move_toward(Vector2.ZERO, knockback_decay * delta)
+	velocity = knockback_velocity
+
+func check_enemy_contact() -> void:
+	if contact_timer > 0.0 or is_dashing: return
+	for body in contact_area.get_overlapping_bodies():
+		var enemy := body as EnemyBase
+		if enemy == null: continue
+		apply_knockback(enemy.global_position.direction_to(global_position) * contact_knockback_self)
+		enemy.apply_knockback(global_position.direction_to(enemy.global_position) * contact_knockback_enemy)
+		contact_timer = contact_cooldown
+		return
+#endregion
 
 #region Movement
 func calculate_move_velocity(input_direction: Vector2,
@@ -363,12 +402,14 @@ func check_die() -> void:
 		pass # TODO: implement die mechanic here
  
 ## damage should be a positive health (calculation is current_health - damage)
-func hurt(damage: float) -> void:
+func hurt(damage: float, knockback := Vector2.ZERO) -> void:
 	if iframe_timer > 0.0: return
 	if secondary_weapon != null and secondary_weapon.prevent_damage(damage): return
 	if primary_weapon != null and primary_weapon.prevent_damage(damage): return
 	
-	if damage > 0: play_hurt()
+	if damage > 0:
+		play_hurt()
+		apply_knockback(knockback)
 	set_health(current_health - damage) # it's -damage since damage > 0, calculated as current_health - damage
 	# TODO: determine if a postive damage (i.e. healing) should be allowed
  
