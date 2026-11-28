@@ -3,10 +3,15 @@ extends CharacterBody2D
 
 @export_group("Enemy Stats")
 @export var max_health: float = 100.0
+@export_group("Knockback")
+@export var knockback_decay: float = 1500.0 ## how quickly knockback disappears
+@export var knockback_strength: float = 1.0 ## 0 works for bosses cuz they're immune, smaller enemies like latchers can have higher multipliers
 
 @onready var health_bar: ProgressBar = $HealthBar
+@onready var state_machine := get_node_or_null("StateMachine") as NodeFiniteStateMachine
 
 var current_health: int
+var knockback_velocity := Vector2.ZERO
 
 signal health_changed(new_health, max_health)
 signal died
@@ -20,7 +25,14 @@ func _ready():
 		health_bar.value = current_health
 		health_bar.visible = false
 
-func take_damage(amount: float):
+func _physics_process(delta: float) -> void:
+	if knockback_velocity == Vector2.ZERO: return
+	velocity = knockback_velocity
+	move_and_slide()
+	knockback_velocity = velocity.move_toward(Vector2.ZERO, knockback_decay * delta) # do i need a tolerance for this if it takes too long?
+	if knockback_velocity == Vector2.ZERO and state_machine: state_machine.unlock()
+
+func take_damage(amount: float, knockback := Vector2.ZERO):
 	current_health -= amount
 	health_changed.emit(current_health, max_health)
 	
@@ -30,6 +42,15 @@ func take_damage(amount: float):
 	
 	if current_health <= 0:
 		die()
+		return
+	
+	apply_knockback(knockback)
+
+func apply_knockback(impulse: Vector2) -> void: # impulse = dir * force
+	impulse *= knockback_strength
+	if impulse == Vector2.ZERO: return
+	knockback_velocity = impulse
+	if state_machine: state_machine.lock()
 
 func die():
 	died.emit()
