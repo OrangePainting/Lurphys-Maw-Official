@@ -98,7 +98,9 @@ func generate() -> Array:
 
 	# run cellular automata
 	t = Time.get_ticks_usec()
-	for generation in num_generations: run_generation()
+	# stops if we reached a fixed point, so no unnecessary generations
+	# realistically reaching a fixed point shouldn't happen, but maybe we get lucky
+	for generation in num_generations: if not run_generation(): break
 	print("phase cellular automatata: %d ms" % ((Time.get_ticks_usec() - t) / 1000))
 	
 	# figure out how to make it feel level like
@@ -159,16 +161,31 @@ func get_alive_neighbors(cells: Array[int], x: int, y: int) -> int:
 	return total
 
 ## runs a generation of cellular automata
-func run_generation() -> void:
-	var grid_copy := grid if use_same_grid else grid.duplicate(true)
+func run_generation() -> bool:
+	var src_grid: Array[int] = grid
+	if not use_same_grid:
+		src_grid = grid.duplicate()
 	
-	for y in range(1, height - 1): for x in range(1, width - 1):
-		var index := get_idx(x, y)
-		var num_alive := get_alive_neighbors(grid_copy, x, y)
-		if grid_copy[index] == cell.DEAD and num_alive >= birth_floor:
-			grid[index] = cell.ALIVE
-		elif grid_copy[index] == cell.ALIVE and num_alive <= death_cap:
-			grid[index] = cell.DEAD 
+	var changed := false
+	
+	for y in range(1, height - 1):
+		var row: int = y * width
+		for i in range(row + 1, row + width - 1):
+			# get the number of alive neighbors
+			var num_alive: int = src_grid[i - width - 1] + src_grid[i - width] \
+				+ src_grid[i - width + 1] + src_grid[i - 1] + src_grid[i + 1] \
+				+ src_grid[i + width - 1] + src_grid[i + width] + src_grid[i + width + 1]
+			#var index := get_idx(x, y)
+			#var num_alive := get_alive_neighbors(grid_copy, x, y)
+			if src_grid[i] == cell.DEAD:
+				if num_alive >= birth_floor:
+					grid[i] = cell.ALIVE
+					changed = true
+			elif num_alive <= death_cap:
+				grid[i] = cell.DEAD 
+				changed = true
+	
+	return changed
 
 ## connect the caves together so it doesn't look like static
 func connect_caves() -> void:
