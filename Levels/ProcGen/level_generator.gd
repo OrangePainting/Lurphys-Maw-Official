@@ -83,49 +83,32 @@ func get_neighbors(index: int) -> Array[int]:
 
 ## return an array of each color
 func generate() -> Array:
-	var t := Time.get_ticks_usec()
 	var rng := RandomNumberGenerator.new()
 	if level_seed != -1: # use a random seed if the seed is -1
 		rng.seed = level_seed
 	else:
 		rng.randomize()
-	print("phase random: %d ms" % ((Time.get_ticks_usec() - t) / 1000))
 	
 	# fill the grid randomly
-	t = Time.get_ticks_usec()
 	fill_start_state(rng)
-	print("phase fill start state: %d ms" % ((Time.get_ticks_usec() - t) / 1000))
 
 	# run cellular automata
-	t = Time.get_ticks_usec()
 	# stops if we reached a fixed point, so no unnecessary generations
 	# realistically reaching a fixed point shouldn't happen, but maybe we get lucky
 	for generation in num_generations: if not run_generation(): break
-	print("phase cellular automatata: %d ms" % ((Time.get_ticks_usec() - t) / 1000))
 	
 	# figure out how to make it feel level like
-	t = Time.get_ticks_usec()
 	connect_caves()
-	print("phase connect caves: %d ms" % ((Time.get_ticks_usec() - t) / 1000))
 	
-	t = Time.get_ticks_usec()
 	var start := find_first_water_cell()
 	clear_radius(start, start_clear_radius)
-	print("phase clear radius: %d ms" % ((Time.get_ticks_usec() - t) / 1000))
 	
-	t = Time.get_ticks_usec()
 	var end := 0 # get the furthest cell from the start pos
 	var dists := get_distances_from(start)
 	for index in dists.size(): if dists[index] > dists[end]: end = index 
-	print("phase get distances from: %d ms" % ((Time.get_ticks_usec() - t) / 1000))
 
-	t = Time.get_ticks_usec()
 	var enemies := place_enemies(rng, start, end, dists)
-	print("phase place enemies: %d ms" % ((Time.get_ticks_usec() - t) / 1000))
-
-	t = Time.get_ticks_usec()
 	var level := build_level(start, end, enemies)
-	print("phase build level: %d ms" % ((Time.get_ticks_usec() - t) / 1000))
 	
 	return level
 
