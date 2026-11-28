@@ -43,10 +43,12 @@ func take_damage(amount: float, knockback := Vector2.ZERO):
 		health_bar.visible = true
 	
 	if current_health <= 0:
+		FxManager.impact(0.09, 0.6)
 		die()
 		return
 	
 	hit_stun.flash()
+	FxManager.impact(0.05, 0.4)
 	apply_knockback(knockback)
 
 func apply_knockback(impulse: Vector2) -> void: # impulse = dir * force

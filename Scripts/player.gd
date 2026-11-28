@@ -181,6 +181,7 @@ func check_enemy_contact() -> void:
 		enemy.apply_knockback(global_position.direction_to(enemy.global_position) * contact_knockback_enemy)
 		hit_stun.flash()
 		enemy.hit_stun.flash()
+		FxManager.impact(0.04, 0.5)
 		contact_timer = contact_cooldown
 		return
 #endregion
@@ -414,6 +415,7 @@ func hurt(damage: float, knockback := Vector2.ZERO) -> void:
 	if damage > 0:
 		play_hurt()
 		hit_stun.flash()
+		FxManager.impact(0.08, 0.07)
 		apply_knockback(knockback)
 	set_health(current_health - damage) # it's -damage since damage > 0, calculated as current_health - damage
 	# TODO: determine if a postive damage (i.e. healing) should be allowed
