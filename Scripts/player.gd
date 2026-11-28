@@ -38,6 +38,7 @@ signal player_hurt()
 @onready var collision_shape: CollisionShape2D = %CollisionShape2D
 @onready var weapon_container : Node2D = %WeaponContainer
 @onready var contact_area: Area2D = $Area2D
+var hit_stun: HitStun
 #endregion
 
 #region SFX
@@ -55,6 +56,7 @@ func _ready() -> void:
 	dash_charges = dash_max_charges
 	equip_primary(start_primary_weapon)
 	equip_secondary(start_secondary_weapon)
+	hit_stun = HitStun.setup(self, sprite)
 	
 	# testing strafing
 	#call_deferred("test_strafe")
@@ -177,6 +179,8 @@ func check_enemy_contact() -> void:
 		if enemy == null: continue
 		apply_knockback(enemy.global_position.direction_to(global_position) * contact_knockback_self)
 		enemy.apply_knockback(global_position.direction_to(enemy.global_position) * contact_knockback_enemy)
+		hit_stun.flash()
+		enemy.hit_stun.flash()
 		contact_timer = contact_cooldown
 		return
 #endregion
@@ -409,6 +413,7 @@ func hurt(damage: float, knockback := Vector2.ZERO) -> void:
 	
 	if damage > 0:
 		play_hurt()
+		hit_stun.flash()
 		apply_knockback(knockback)
 	set_health(current_health - damage) # it's -damage since damage > 0, calculated as current_health - damage
 	# TODO: determine if a postive damage (i.e. healing) should be allowed

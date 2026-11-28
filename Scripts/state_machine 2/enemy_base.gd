@@ -10,8 +10,9 @@ extends CharacterBody2D
 @onready var health_bar: ProgressBar = $HealthBar
 @onready var state_machine := get_node_or_null("StateMachine") as NodeFiniteStateMachine
 
-var current_health: int
+var current_health: float
 var knockback_velocity := Vector2.ZERO
+var hit_stun: HitStun
 
 signal health_changed(new_health, max_health)
 signal died
@@ -19,6 +20,7 @@ signal died
 func _ready():
 	LimboConsole.add_eval_input("enemy", self)
 	current_health = max_health
+	hit_stun = HitStun.setup(self, $AnimatedSprite2D)
 	
 	if health_bar:
 		health_bar.max_value = max_health
@@ -44,6 +46,7 @@ func take_damage(amount: float, knockback := Vector2.ZERO):
 		die()
 		return
 	
+	hit_stun.flash()
 	apply_knockback(knockback)
 
 func apply_knockback(impulse: Vector2) -> void: # impulse = dir * force
