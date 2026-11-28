@@ -28,8 +28,8 @@ func generate_level() -> Level:
 	return Level.image_to_level(result)
 
 func load_next_level():
-	if currentLevel.nextLevel == null:
-		return # TODO: add winscreen scene / homebase scene here
+	#if currentLevel.nextLevel == null:
+		#return # TODO: add winscreen scene / homebase scene here
 	currentLevel = currentLevel.nextLevel if currentLevel.nextLevel else generate_level()
 	root.load_scene.call_deferred(load("res://Scenes/LurphyLevel.tscn"))
 

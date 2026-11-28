@@ -43,11 +43,11 @@ const ENEMY_COLOR := Color(1, 0, 0, 1)
 @export_file("*.png") var output_path := ""
 
 @export_group("Enemies")
-@export var num_enemies := 10
+@export var num_enemies := 8
 @export var enemy_min_spacing := 30 # min spacing between 2 different enemies
 @export var enemy_min_start_dist := 40 # no enemies around the start in this radius
 @export var enemy_min_end_dist := 15 # no enemies around the exit in this radius
-@export var enemy_min_open_space := 3 # min empyy space around enemy needed for it to spawn
+@export var enemy_min_open_space := 3 # min empty space around enemy needed for it to spawn
 
 
 var grid: Array[int] = []
@@ -306,7 +306,7 @@ func place_enemies(rng: RandomNumberGenerator, start: int, end: int, dists: Arra
 				break
 		if not flag: placed_enemies.append(index)
 	
-	print("only could place %d enemies out of %d total" % [placed_enemies.size(), num_enemies])
+	print("placed %d enemies out of %d total" % [placed_enemies.size(), num_enemies])
 	return placed_enemies
 
 # check to see if every cell within this cell's radius is water or not

@@ -4,6 +4,8 @@
 
 [node name="ProcGen" type="Node" unique_id=268479683]
 script = ExtResource("1_mmho3")
+width = 200
+height = 200
 start_alive_chance = 58
 end_radius = 10
 tunnel_width = 15
