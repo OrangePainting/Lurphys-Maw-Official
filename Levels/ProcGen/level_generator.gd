@@ -131,18 +131,6 @@ func fill_start_state(rng: RandomNumberGenerator) -> void:
 			else:
 				grid[get_idx(x, y)] = cell.DEAD
 
-## counts the number of alive neighbors around a cell
-func get_alive_neighbors(cells: Array[int], x: int, y: int) -> int:
-	var total := 0
-	var x_dirs := [-1, 0, 1]
-	var y_dirs := [-1, 0, 1]
-	
-	for y_dir in y_dirs: for x_dir in x_dirs:
-		if not (x_dir == 0 and y_dir == 0): 
-			total += cells[get_idx(x + x_dir, y + y_dir)]
-	
-	return total
-
 ## runs a generation of cellular automata
 func run_generation() -> bool:
 	var src_grid: Array[int] = grid
@@ -158,8 +146,6 @@ func run_generation() -> bool:
 			var num_alive: int = src_grid[i - width - 1] + src_grid[i - width] \
 				+ src_grid[i - width + 1] + src_grid[i - 1] + src_grid[i + 1] \
 				+ src_grid[i + width - 1] + src_grid[i + width] + src_grid[i + width + 1]
-			#var index := get_idx(x, y)
-			#var num_alive := get_alive_neighbors(grid_copy, x, y)
 			if src_grid[i] == cell.DEAD:
 				if num_alive >= birth_floor:
 					grid[i] = cell.ALIVE
@@ -346,7 +332,7 @@ func place_enemies(rng: RandomNumberGenerator, start: int, end: int, dists: Arra
 			if dx * dx + dy * dy < spacing_distance_squared:
 				too_close = true
 				break
-			if too_close: continue
+		if too_close: continue
 	
 		if not cell_has_space(index, enemy_min_open_space): continue
 		placed_enemies.append(index)
