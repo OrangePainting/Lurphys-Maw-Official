@@ -214,6 +214,7 @@ animations = [{
 radius = 31.144823
 
 [node name="Player" type="CharacterBody2D" unique_id=784674488]
+motion_mode = 1
 script = ExtResource("1_cvnsp")
 start_primary_weapon = ExtResource("2_8erm5")
 start_secondary_weapon = ExtResource("2_3smsa")
