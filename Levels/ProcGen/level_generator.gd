@@ -348,7 +348,7 @@ func place_enemies(rng: RandomNumberGenerator, start: int, end: int, dists: Arra
 		var y: int = index / width
 		
 		var too_close := false
-		for other in placed_enemies: # i cannot escape to O(n^2), luckily n is small here
+		for other in placed_enemies: # i cannot escape the O(n^2), luckily n is small here
 			var dx: int = x - other % width
 			var dy: int = y - other / width
 			if dx * dx + dy * dy < spacing_distance_squared:
@@ -366,10 +366,15 @@ func place_enemies(rng: RandomNumberGenerator, start: int, end: int, dists: Arra
 func cell_has_space(index: int, min_radius: int) -> bool:
 	var center_x := index % width
 	var center_y := index / width
+	
+	# move bounds up to checking before any loops are done
+	if center_x - min_radius < 0 or center_y - min_radius < 0 or center_x + min_radius >= width or center_y + min_radius >= height: return false
+	
 	for y in range(center_y - min_radius, center_y + min_radius + 1):
-		for x in range(center_x - min_radius, center_x + min_radius + 1):
-			if x < 0 or y < 0 or x >= width or y >= height: return false # touching edge
-			if grid[get_idx(x, y)] != cell.DEAD: return false
+		var row: int = y * width
+		# iterate through the cells instead of computing x's range for each row
+		for i in range(row + center_x - min_radius, row + center_x + min_radius + 1):
+			if grid[i] != cell.DEAD: return false
 	
 	return true
 
