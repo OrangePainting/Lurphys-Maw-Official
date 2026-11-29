@@ -1,6 +1,6 @@
 class_name Trident extends Weapon
 
-@export var dash_damage := 18.0
+@export var dash_damage := 250.0
 
 
 func equip(new_holder: Node2D) -> void:
