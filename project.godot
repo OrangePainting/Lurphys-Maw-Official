@@ -28,6 +28,8 @@ SaveManager="*uid://d05geple33ouh"
 MusicManager="*uid://b84k07dtwx6c6"
 SfxManagerNonspatial="*uid://0rtse1kign5j"
 SfxManagerSpatial="*uid://ckck5qousbvix"
+InputPrompts="*uid://d308gudvu1c1m"
+GameLoop="*uid://ciprrgs3s3y0y"
 
 [display]
 
