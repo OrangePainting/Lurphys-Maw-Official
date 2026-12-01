@@ -33,3 +33,7 @@ func on_damage_taken(damage : float, source : Node) -> float:
 ## damage the enemy should take.
 func on_enemy_hit(damage : float) -> float:
 	return damage
+	
+func health_increase() -> float:
+	
+	return 0

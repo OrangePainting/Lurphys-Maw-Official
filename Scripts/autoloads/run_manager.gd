@@ -4,6 +4,7 @@ const PROCGEN := preload("res://Levels/ProcGen/ProcGen.tscn")
 
 var currentLevel : Level
 var root : Root
+var run: RunData
 
 var how_far := 0
 var run_seed := -1

@@ -40,16 +40,22 @@ func apply_level_start(level : Level):
 ## Passes [param damage] through [method Relic.on_damage_taken] on every equipped relic and returns
 ## the damage the player should take.
 func apply_damage_taken(damage : float, source : Node) -> float:
+	var min: float = 100
 	for relic in relics:
 		damage = relic.on_damage_taken(damage, source)
-	return damage
+		if damage < min:
+			min = damage
+	return min
 
 ## Passes [param damage] through [method Relic.on_enemy_hit] on every equipped relic and returns the
 ## damage the enemy should take.
 func apply_enemy_hit(damage : float) -> float:
+	var max:float = 0
 	for relic in relics:
 		damage = relic.on_enemy_hit(damage)
-	return damage
+		if damage > max:
+			max = damage
+	return max
 
 ## Adds the RelicManager to the [LimboConsole] and loads every relic.
 func _ready() -> void:

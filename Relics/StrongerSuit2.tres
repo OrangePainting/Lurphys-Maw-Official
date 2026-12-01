@@ -1,0 +1,10 @@
+[gd_resource type="Resource" format=3 uid="uid://bbupsc6k126w8"]
+
+[sub_resource type="GDScript" id="GDScript_eyvr2"]
+script/source = "extends Relic
+
+"
+
+[resource]
+script = SubResource("GDScript_eyvr2")
+metadata/_custom_type_script = "uid://cqvpb6qkxqd4l"

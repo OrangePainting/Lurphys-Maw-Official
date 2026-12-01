@@ -1,8 +1,7 @@
 [gd_scene format=3 uid="uid://cjxt3sk5lmasl"]
 
 [ext_resource type="Script" uid="uid://dkq1n51xs3f58" path="res://Scripts/player.gd" id="1_cvnsp"]
-[ext_resource type="PackedScene" uid="uid://bldqyl2lm55r" path="res://Scenes/Weapons/shield.tscn" id="2_3smsa"]
-[ext_resource type="PackedScene" uid="uid://xk6m146jxfsw" path="res://Scenes/Weapons/trident.tscn" id="2_8erm5"]
+[ext_resource type="PackedScene" uid="uid://cmkokod54vf2x" path="res://Scenes/Weapons/harpoon.tscn" id="2_8erm5"]
 [ext_resource type="Texture2D" uid="uid://ddxfh3ufutabc" path="res://Assets/art/player/new_player_dash_sprite_sheet.png" id="4_8erm5"]
 [ext_resource type="Texture2D" uid="uid://ckrdom0eu77gj" path="res://Assets/art/player/player-swiming.png" id="5_3smsa"]
 [ext_resource type="Texture2D" uid="uid://d1tpg6kukgg7a" path="res://Assets/art/player/new_player_idle_sprite_sheet.png" id="6_8erm5"]
@@ -190,7 +189,6 @@ radius = 31.144823
 motion_mode = 1
 script = ExtResource("1_cvnsp")
 start_primary_weapon = ExtResource("2_8erm5")
-start_secondary_weapon = ExtResource("2_3smsa")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=992792402]
 unique_name_in_owner = true
