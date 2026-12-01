@@ -6,6 +6,7 @@ extends NodeState
 @export_group("Damage & Hitbox")
 @export var attack_hitbox: Area2D
 @export var damage: float = 20.0
+@export var knockback_impulse: float = 350.0
 
 @export_group("Attack Ranges & Cooldown")
 @export var dash_range: float = 250.0
@@ -40,7 +41,7 @@ func _ready():
 func _on_attack_hitbox_body_entered(body: Node2D):
 	#print("Player hit")
 	if body.is_in_group("Player") and body.has_method("hurt"):
-		body.hurt(damage)
+		body.hurt(damage, character_body_2d.global_position.direction_to(body.global_position) * knockback_impulse)
 
 func can_dash() -> bool:
 	return Time.get_ticks_msec() >= next_dash_time

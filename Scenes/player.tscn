@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://dkq1n51xs3f58" path="res://Scripts/player.gd" id="1_cvnsp"]
 [ext_resource type="PackedScene" uid="uid://bldqyl2lm55r" path="res://Scenes/Weapons/shield.tscn" id="2_3smsa"]
 [ext_resource type="PackedScene" uid="uid://xk6m146jxfsw" path="res://Scenes/Weapons/trident.tscn" id="2_8erm5"]
-[ext_resource type="Texture2D" uid="uid://bqhe5wfw1e32c" path="res://Assets/art/player/player-hurt.png" id="3_x3wgy"]
 [ext_resource type="Texture2D" uid="uid://ddxfh3ufutabc" path="res://Assets/art/player/new_player_dash_sprite_sheet.png" id="4_8erm5"]
 [ext_resource type="Texture2D" uid="uid://ckrdom0eu77gj" path="res://Assets/art/player/player-swiming.png" id="5_3smsa"]
 [ext_resource type="Texture2D" uid="uid://d1tpg6kukgg7a" path="res://Assets/art/player/new_player_idle_sprite_sheet.png" id="6_8erm5"]
@@ -25,26 +24,6 @@ region = Rect2(48, 8, 48, 32)
 [sub_resource type="AtlasTexture" id="AtlasTexture_l6n3p"]
 atlas = ExtResource("4_8erm5")
 region = Rect2(96, 8, 48, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ukyrk"]
-atlas = ExtResource("3_x3wgy")
-region = Rect2(0, 0, 80, 80)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_7dp3o"]
-atlas = ExtResource("3_x3wgy")
-region = Rect2(80, 0, 80, 80)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_h4iuc"]
-atlas = ExtResource("3_x3wgy")
-region = Rect2(160, 0, 80, 80)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_fd4e3"]
-atlas = ExtResource("3_x3wgy")
-region = Rect2(240, 0, 80, 80)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_qqcod"]
-atlas = ExtResource("3_x3wgy")
-region = Rect2(320, 0, 80, 80)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wohnl"]
 atlas = ExtResource("6_8erm5")
@@ -128,19 +107,13 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_ukyrk")
+"texture": SubResource("AtlasTexture_fs7ks")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_7dp3o")
+"texture": SubResource("AtlasTexture_igrcy")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_h4iuc")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_fd4e3")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_qqcod")
+"texture": SubResource("AtlasTexture_l6n3p")
 }],
 "loop": 0,
 "name": &"hurt",
@@ -214,6 +187,7 @@ animations = [{
 radius = 31.144823
 
 [node name="Player" type="CharacterBody2D" unique_id=784674488]
+motion_mode = 1
 script = ExtResource("1_cvnsp")
 start_primary_weapon = ExtResource("2_8erm5")
 start_secondary_weapon = ExtResource("2_3smsa")
@@ -228,7 +202,7 @@ unique_name_in_owner = true
 texture_filter = 1
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_li6ia")
-animation = &"dash"
+animation = &"hurt"
 autoplay = "idle"
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1035400472]
