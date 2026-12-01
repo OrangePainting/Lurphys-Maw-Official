@@ -337,7 +337,7 @@ func place_enemies(rng: RandomNumberGenerator, start: int, end: int, dists: Arra
 		if not cell_has_space(index, enemy_min_open_space): continue
 		placed_enemies.append(index)
 	
-	print("placed %d enemies out of %d total" % [placed_enemies.size(), num_enemies])
+	#print("placed %d enemies out of %d total" % [placed_enemies.size(), num_enemies])
 	return placed_enemies
 
 # check to see if every cell within this cell's radius is water or not

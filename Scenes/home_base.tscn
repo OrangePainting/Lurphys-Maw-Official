@@ -87,3 +87,4 @@ color = Color(0.4, 0.9019608, 0.6, 1)
 [node name="Training Dummy" parent="." unique_id=413412033 instance=ExtResource("6_76bdo")]
 position = Vector2(800, 250)
 max_health = 30.0
+knockback_strength = 0.0
