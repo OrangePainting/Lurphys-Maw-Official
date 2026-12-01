@@ -26,7 +26,7 @@ func load_relics():
 		var relic = load(RELICS_PATH + file)
 		if relic is Relic:
 			relicsDict[relic.displayName] = relic
-			#equip_relic(relic.displayName) #TODO: change for testing
+			equip_relic(relic.displayName) #TODO: change for testing
 
 ## Equips the relic with the display name [param relic] for the current run.
 func equip_relic(relic : String):
