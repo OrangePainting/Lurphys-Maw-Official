@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://durlu02sjfbtm" path="res://Scripts/home_base/home_base.gd" id="1_m6o4o"]
 [ext_resource type="PackedScene" uid="uid://cjxt3sk5lmasl" path="res://Scenes/player.tscn" id="2_yfo80"]
 [ext_resource type="PackedScene" uid="uid://bo5k6xvbcswb6" path="res://Scenes/interactable.tscn" id="3_yfo80"]
+[ext_resource type="PackedScene" uid="uid://c65w4vkr73fb4" path="res://Scenes/Enemies/training_dummy.tscn" id="6_76bdo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vao7y"]
 size = Vector2(1680, 40)
@@ -82,3 +83,7 @@ position = Vector2(1200, 450)
 display_name = "Dive"
 prompt_text = "Start run"
 color = Color(0.4, 0.9019608, 0.6, 1)
+
+[node name="Training Dummy" parent="." unique_id=413412033 instance=ExtResource("6_76bdo")]
+position = Vector2(800, 250)
+max_health = 30.0
