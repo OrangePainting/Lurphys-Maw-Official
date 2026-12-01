@@ -15,4 +15,4 @@ func _on_quit_pressed() -> void:
 
 func _on_start_pressed() -> void:
 	MusicManager.switch_to(&'jimbattleintro')
-	RunManager.start_run()
+	GameLoop.start_game()

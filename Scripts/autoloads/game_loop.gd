@@ -49,7 +49,6 @@ func go_main_menu() -> void:
 
 func start_run(run_stats = null) -> void:
 	if busy: return
-	start_run.bind()
 	var stats = run_stats if run_stats != null else DEFAULT_RUN_STATS
 	goto("run", RunManager.begin_run.bind(stats))
 
@@ -93,8 +92,8 @@ func goto(id: String, func_to_run_async: Callable = Callable()) -> void:
 	RunManager.root.load_scene(load(SCENES[id]))
 	await get_tree().process_frame
 	
-	get_tree().paused = true
 	await fade_to(0.0)
+	get_tree().paused = false
 	layer.get_child(0).mouse_filter = Control.MOUSE_FILTER_IGNORE
 	busy = false
 
@@ -102,5 +101,5 @@ func fade_to(opacity: float) -> void:
 	var tween := create_tween()
 	tween.set_ignore_time_scale(true)
 	tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
-	tween.tween_property(layer.get_child(0).mouse_filter, "color:a", opacity, FADE_TIME)
+	tween.tween_property(layer.get_child(0), "color:a", opacity, FADE_TIME)
 	await tween.finished

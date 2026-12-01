@@ -12,11 +12,16 @@ signal scrap_changed(total: int)
 
 var scrap := 0
 
-func start_run() -> void:
+var config: RunConfig
+
+func begin_run(run_config: RunConfig) -> void:
+	config = run_config
 	how_far = 0
+	scrap = 0
+	scrap_changed.emit(scrap)
 	run_seed = randi()
-	currentLevel = generate_level()
-	root.load_scene.call_deferred(load("res://Scenes/LurphyLevel.tscn"))
+	if config.start_level: currentLevel = config.start_level
+	else: currentLevel = generate_level()
 
 func generate_level() -> Level:
 	var proc_gen := PROCGEN.instantiate() as CaveGenerator
