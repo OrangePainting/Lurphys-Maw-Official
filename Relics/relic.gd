@@ -26,7 +26,7 @@ func on_level_start(level : Level):
 
 ## Called when the player takes damage from [param source], through
 ## [method RelicManager.apply_damage_taken]. Returns the damage the player should take.
-func on_damage_taken(damage : float, source : Node) -> float:
+func on_damage_taken(damage : float) -> float:
 	return damage
 
 ## Called when the player hits an enemy, through [method RelicManager.apply_enemy_hit]. Returns the

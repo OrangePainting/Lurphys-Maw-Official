@@ -4,8 +4,8 @@
 script/source = "extends Relic
 
 ## Halves all incoming damage.
-func on_damage_taken(damage : float, source : Node) -> float:
-	return damage/2
+func on_damage_taken(damage : float) -> float:
+	return (damage/2)
 "
 
 [resource]

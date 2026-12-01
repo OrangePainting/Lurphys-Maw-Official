@@ -1,5 +1,4 @@
 extends Node
-class_name RelicManager
 
 ## Manages the player's relics. Loads every relic in the game, equips relics for the current run, and
 ## passes gameplay events through every equipped relic.
@@ -11,7 +10,7 @@ class_name RelicManager
 ## The relics equipped for the current run, stored in [member RunData.equippedRelics].
 var relics : Array[Relic] :
 	get():
-		return RunManager.run.equippedRelics
+		return RunManager.equippedRelics
 
 ## The folder that every relic resource is loaded from.
 const RELICS_PATH = "res://Relics/"
@@ -27,6 +26,7 @@ func load_relics():
 		var relic = load(RELICS_PATH + file)
 		if relic is Relic:
 			relicsDict[relic.displayName] = relic
+			#equip_relic(relic.displayName) #TODO: change for testing
 
 ## Equips the relic with the display name [param relic] for the current run.
 func equip_relic(relic : String):
@@ -39,10 +39,10 @@ func apply_level_start(level : Level):
 
 ## Passes [param damage] through [method Relic.on_damage_taken] on every equipped relic and returns
 ## the damage the player should take.
-func apply_damage_taken(damage : float, source : Node) -> float:
-	var min: float = 100
+func apply_damage_taken(damage : float) -> float:
+	var min: float = damage
 	for relic in relics:
-		damage = relic.on_damage_taken(damage, source)
+		damage = relic.on_damage_taken(damage)
 		if damage < min:
 			min = damage
 	return min
@@ -50,7 +50,7 @@ func apply_damage_taken(damage : float, source : Node) -> float:
 ## Passes [param damage] through [method Relic.on_enemy_hit] on every equipped relic and returns the
 ## damage the enemy should take.
 func apply_enemy_hit(damage : float) -> float:
-	var max:float = 0
+	var max:float = damage
 	for relic in relics:
 		damage = relic.on_enemy_hit(damage)
 		if damage > max:

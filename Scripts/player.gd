@@ -411,7 +411,8 @@ func hurt(damage: float, knockback := Vector2.ZERO) -> void:
 	if iframe_timer > 0.0: return
 	if secondary_weapon != null and secondary_weapon.prevent_damage(damage): return
 	if primary_weapon != null and primary_weapon.prevent_damage(damage): return
-	
+	damage = RelicManager.apply_damage_taken(damage)
+	print(damage)
 	if damage > 0:
 		play_hurt()
 		hit_stun.flash()
