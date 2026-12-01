@@ -5,6 +5,8 @@ signal dash_queued(direction: Vector2)
 signal dash_started(direction: Vector2)
 signal dash_ended()
 signal player_hurt()
+signal primary_attacked
+signal secondary_attacked
 #endregion
 
 #region Exports
@@ -77,9 +79,9 @@ func _physics_process(delta: float) -> void:
 	contact_timer = maxf(contact_timer - delta, 0.0)
 	
 	if Input.is_action_pressed("AttackPrimary") and primary_weapon != null:
-		primary_weapon.attack(get_aim_direction())
+		if primary_weapon.attack(get_aim_direction()): primary_attacked.emit()
 	if Input.is_action_pressed("AttackSecondary") and can_use_secondary():
-		secondary_weapon.attack(get_aim_direction())
+		if secondary_weapon.attack(get_aim_direction()): secondary_attacked.emit()
 	
 	var knocked_back := is_knocked_back()
 	if knocked_back: velocity = knockback_velocity
