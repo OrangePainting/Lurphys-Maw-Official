@@ -12,6 +12,7 @@ signal player_hurt()
 @export var speed := 300.0
 @export var acceleration := 300.0
 @export var friction := 1500.0
+@export var oxyDecay: = 0.1 #Set in inspector to test oxygen decay over time
  
 @export_group("Dash")
 @export var dash_distance := 150.0
@@ -19,11 +20,16 @@ signal player_hurt()
 @export var dash_delay := 0.25 # sec
 @export var dash_cooldown := 2.5 # sec
 @export var dash_max_charges := 3 # later don't make this an export variable, as this could be an upgrade
-@export_group("")
 
 @export_group("Weapons")
 @export var start_primary_weapon: PackedScene = preload("res://Scenes/Weapons/knife.tscn")
 @export var start_secondary_weapon: PackedScene
+
+@export_group("Knockback")
+@export var knockback_decay := 1000.0 ## how quickly knockback disappears
+@export var contact_knockback_self := 350.0 ## impulse on player when touching enemy
+@export var contact_knockback_enemy := 500.0 ## impulse on enemy when touching player
+@export var contact_cooldown := 0.5 ## i-frames but for knockback
 @export_group("")
 #endregion
 
@@ -31,7 +37,12 @@ signal player_hurt()
 @onready var sprite: AnimatedSprite2D = %Sprite
 @onready var collision_shape: CollisionShape2D = %CollisionShape2D
 @onready var weapon_container : Node2D = %WeaponContainer
-@onready var relic_manager : RelicManager = $RelicManager
+@onready var contact_area: Area2D = $Area2D
+var hit_stun: HitStun
+#endregion
+
+#region SFX
+const SFX_DASH: AudioStream = preload("res://Assets/audio/sfx/metal_pipe_falling.mp3");
 #endregion
 
 #region BaseState
@@ -45,29 +56,39 @@ func _ready() -> void:
 	dash_charges = dash_max_charges
 	equip_primary(start_primary_weapon)
 	equip_secondary(start_secondary_weapon)
+	hit_stun = HitStun.setup(self, sprite)
 	
 	# testing strafing
 	#call_deferred("test_strafe")
+
+func _process(delta: float) -> void:
+	current_health -= oxyDecay * delta
 
 func _physics_process(delta: float) -> void:
 	var input_direction := Input.get_vector("SwimLeft", "SwimRight", "SwimUp", "SwimDown")
 	
 	if input_direction != Vector2.ZERO: last_move_direction = input_direction
 	
-	if Input.is_action_just_pressed("Dash"):
+	if Input.is_action_just_pressed("Dash") and not is_knocked_back():
 		attempt_dash(input_direction, last_move_direction)
 	update_dash(delta)
 	
 	iframe_timer = maxf(iframe_timer - delta, 0.0)
+	contact_timer = maxf(contact_timer - delta, 0.0)
 	
 	if Input.is_action_pressed("AttackPrimary") and primary_weapon != null:
 		primary_weapon.attack(get_aim_direction())
 	if Input.is_action_pressed("AttackSecondary") and can_use_secondary():
 		secondary_weapon.attack(get_aim_direction())
 	
+	var knocked_back := is_knocked_back()
+	if knocked_back: velocity = knockback_velocity
 	# determines final velocity given input direction, dashing, & current velocity
-	velocity = resolve_velocity(input_direction, velocity, delta)
+	else: velocity = resolve_velocity(input_direction, velocity, delta)
 	move_and_slide()
+	
+	if knocked_back: update_knockback(delta)
+	check_enemy_contact()
 	
 	var is_strafing : bool = has_strafe_target()
 	var dash_facing := get_dash_facing_override()
@@ -87,7 +108,7 @@ func _physics_process(delta: float) -> void:
 	update_weapon_aim()
 #endregion
 
-#region
+#region Weapons
 var primary_weapon: Weapon
 var secondary_weapon: Weapon
 
@@ -134,6 +155,36 @@ var iframe_timer := 0.0
 func start_iframes(time: float) -> void: iframe_timer = maxf(iframe_timer, time)
 #endregion
 
+#region Knockback
+var knockback_velocity := Vector2.ZERO
+var contact_timer := 0.0
+
+func is_knocked_back() -> bool: return knockback_velocity != Vector2.ZERO
+
+func apply_knockback(impulse: Vector2) -> void: # impulse = dir * force
+	if impulse == Vector2.ZERO: return
+	knockback_velocity = impulse
+	if is_dashing: dash_ended.emit()
+	is_dashing = false
+	is_dash_queued = false
+
+func update_knockback(delta: float) -> void:
+	knockback_velocity = velocity.move_toward(Vector2.ZERO, knockback_decay * delta)
+	velocity = knockback_velocity
+
+func check_enemy_contact() -> void:
+	if contact_timer > 0.0 or is_dashing: return
+	for body in contact_area.get_overlapping_bodies():
+		var enemy := body as EnemyBase
+		if enemy == null: continue
+		apply_knockback(enemy.global_position.direction_to(global_position) * contact_knockback_self)
+		enemy.apply_knockback(global_position.direction_to(enemy.global_position) * contact_knockback_enemy)
+		hit_stun.flash()
+		enemy.hit_stun.flash()
+		FxManager.impact(0.04, 0.5)
+		contact_timer = contact_cooldown
+		return
+#endregion
 
 #region Movement
 func calculate_move_velocity(input_direction: Vector2,
@@ -165,7 +216,8 @@ var dash_recharge_timer := 0.0
  
 func is_dash_active() -> bool: return is_dashing or is_dash_queued
  
- 
+func get_dash_charges() -> int: return dash_charges 
+
 func attempt_dash(input_direction: Vector2, previous_direction: Vector2) -> bool:
 	if dash_charges <= 0 or is_dash_active(): return false
 	if dash_charges >= dash_max_charges: dash_recharge_timer = dash_cooldown
@@ -180,6 +232,16 @@ func attempt_dash(input_direction: Vector2, previous_direction: Vector2) -> bool
 	is_dash_queued = true
 	dash_delay_timer = dash_delay
 	dash_queued.emit(queued_dash_direction)
+	
+	# play dash sfx (for testing purposes)
+	
+	#var dash_sfx := SfxManagerSpatial.play_at_node(SFX_DASH, self)
+	#var dash_sfx := SfxManagerSpatial.play_at(SFX_DASH, global_position)
+	#dash_sfx.pitch_scale = 2.0 # example modifying pitch
+	#dash_sfx.volume_db = -20.0 # example modifying volume
+	
+	#var dash_sfx_id: int = SfxManagerNonspatial.play(SFX_DASH)
+	
 	return true
  
  
@@ -327,19 +389,34 @@ func test_strafe() -> void:
 #region Health
 var max_health: float = 100
 var current_health: float = 100
- 
+
+func get_oxyDecay() -> float:
+	return oxyDecay
+
+func set_oxyDecay(new_decay: float) -> void:
+	oxyDecay = new_decay
+
 func set_health(new_health: float) -> void:
 	current_health = clamp(new_health, 0, max_health)
+	
+func get_health() -> float:
+	return current_health
  
-func check_die() -> void: if current_health <= 0: pass # TODO: implement die mechanic here
+func check_die() -> void: 
+	if current_health <= 0: 
+		pass # TODO: implement die mechanic here
  
 ## damage should be a positive health (calculation is current_health - damage)
-func hurt(damage: float) -> void:
+func hurt(damage: float, knockback := Vector2.ZERO) -> void:
 	if iframe_timer > 0.0: return
 	if secondary_weapon != null and secondary_weapon.prevent_damage(damage): return
 	if primary_weapon != null and primary_weapon.prevent_damage(damage): return
-	damage = relic_manager.apply_damage_taken(damage, null)
-	if damage > 0: play_hurt()
+	
+	if damage > 0:
+		play_hurt()
+		hit_stun.flash()
+		FxManager.impact(0.08, 0.07)
+		apply_knockback(knockback)
 	set_health(current_health - damage) # it's -damage since damage > 0, calculated as current_health - damage
 	# TODO: determine if a postive damage (i.e. healing) should be allowed
  

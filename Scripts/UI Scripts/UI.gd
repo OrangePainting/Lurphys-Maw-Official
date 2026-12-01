@@ -1,0 +1,135 @@
+extends Control
+
+@onready var health_bar = $"health + scrap/HealthBarHolder/Health Bar"
+@onready var pause_menu = $PauseMenu/MenuHolder
+@onready var stats_menu = $StatsMenu/StatsHolder 
+@onready var settings_menu = $PauseMenu/SettingsMaster
+@onready var scrap_text = $"health + scrap/Scrap Number"
+@onready var itemButtons = { #dictionary of items
+	1: $"Items/Item 1",
+	2: $"Items/Item 2",
+	3: $"Items/Item 3",
+	4: $"Items/Item 4"
+}
+@onready var weaponButton = $WeaponContainer/Weapon
+
+var paused = false;
+var num_scrap = 0;
+
+@export var health: float = 100
+@export var player: Node #TODO: change. Need a global so UI can know how much health the player has.
+@export var default_texture: Texture2D
+@export var stat_texts: Array[RichTextLabel] = [] #add stats into this array
+
+
+func _ready() -> void:
+	num_scrap = RunManager.scrap
+	set_scrap(num_scrap)
+	health_bar.max_value = health
+	health_bar.value = health
+	pause_menu.hide()
+	stats_menu.hide()
+	settings_menu.hide()
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	health_bar.value = player.get_health() #TODO: change once global health is set up or another method is decided
+	if RunManager.scrap != num_scrap:
+		num_scrap = RunManager.scrap
+		set_scrap(num_scrap)
+	if Input.is_action_just_pressed("Pause"):
+		pauseMenu()
+	#TODO: update for better placement of script/less hard coded
+	if Input.is_action_just_pressed("Active 1"):
+		use_Item(1, true) #hard coded destroyed, when relics fully implemented please update
+	if Input.is_action_just_pressed("Active 2"):
+		use_Item(2, true)
+	if Input.is_action_just_pressed("Active 3"):
+		use_Item(3, true)
+	if Input.is_action_just_pressed("Active 4"):
+		use_Item(4, true)
+		
+func pauseMenu() -> void:
+	if paused:
+		paused = false
+		pause_menu.hide()
+		stats_menu.hide()
+		settings_menu.hide()
+		Engine.time_scale = 1
+	
+	else:
+		paused = true
+		pause_menu.show()
+		Engine.time_scale = 0	
+
+#sets the item the player holds. Needs all components. Call as integration of the relic system
+func setItem(itemNumber : int, sprite : Texture2D, brief_desc : String, image_desc: Texture2D) -> void:
+	var item = itemButtons[itemNumber]
+	item.texture_normal = sprite
+	item.setBriefDescription(brief_desc)
+	item.setDetailedDescription(image_desc)
+
+func getItem(itemNumber : int) -> Texture2D:
+	return itemButtons[itemNumber].texture_normal
+
+func setWeapon(sprite : Texture2D) -> void:
+	weaponButton.texture_normal = sprite
+
+func getWeapon() -> Texture2D:
+	return weaponButton.texture_normal
+
+func _on_resume_pressed() -> void:
+	pause_menu.hide()
+	Engine.time_scale = 1
+	paused = false
+
+func _on_stats_pressed() -> void:
+	pause_menu.hide()
+	stats_menu.show()
+
+func _on_main_menu_pressed() -> void:
+	Engine.time_scale = 1
+	RunManager.root.load_scene(load("res://Scenes/main_menu.tscn"))
+
+func _on_quit_pressed() -> void:
+	get_tree().quit()
+
+func _on_stats_return_pressed() -> void:
+	stats_menu.hide()
+	pause_menu.show()
+
+func get_stat(stat_num: int) -> String: #call for the counting number, not index
+	if stat_num >= stat_texts.size():
+		return "Index out of bounds, try again"
+	else:
+		return stat_texts[stat_num-1].text
+		
+func set_stat(stat_num: int, new_stat: String) -> String: #returns confirmation that it succeeded
+	if stat_num >= stat_texts.size():
+		return "Index out of bounds, try again"
+	else:
+		stat_texts[stat_num-1].text = new_stat
+		return "Updated stats"
+
+func get_stat_texts_size() -> int: #returns the size variable, not the max index
+	return stat_texts.size()
+
+func set_stat_texts_size(new_size: int) -> void:
+	stat_texts.resize(new_size)
+	
+func use_Item(item_num: int, destroyed: bool)->void: #update based on ui design decisions on what to do when an item is used
+	if destroyed:
+		setItem(item_num, default_texture, "", default_texture)
+
+
+func _on_settings_pressed() -> void:
+	pause_menu.hide()
+	settings_menu.show()
+
+func _on_return_settings_pressed() -> void:
+	settings_menu.hide()
+	pause_menu.show()
+
+func set_scrap(new_scrap: int) -> void:
+	scrap_text.text = "Scrap: " + str(new_scrap)

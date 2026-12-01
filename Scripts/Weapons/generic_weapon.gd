@@ -9,6 +9,7 @@ enum State {FREE, ACTIVE, COOLDOWN}
 
 @export var weapon_name := "Weapon"
 @export var damage := 10.0
+@export var knockback := 300.0
 @export var attack_duration := 0.1
 @export var attack_cooldown := 0.15
 @export var offset_from_player := Vector2(30, 0)
@@ -47,9 +48,9 @@ func attack(direction: Vector2) -> bool:
 	return true
 
 
-func start_attack(direction: float) -> void:
+func start_attack(duration: float) -> void:
 	state = State.ACTIVE
-	timer = attack_duration
+	timer = duration
 	show()
 	hitbox.set_deferred("monitoring", true)
 	on_attack_start()
@@ -83,4 +84,6 @@ func on_attack_end() -> void:
 
 func _on_hitbox_body_entered(body: Node2D) -> void:
 	if body == holder: return # we can change this later if we don't want the player to be immune
-	if body.has_method("take_damage"): body.take_damage(damage)
+	if body.has_method("take_damage"):
+		var origin := holder.global_position if holder else global_position
+		body.take_damage(damage, origin.direction_to(body.global_position) * knockback)
