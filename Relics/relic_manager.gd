@@ -26,7 +26,7 @@ func load_relics():
 		var relic = load(RELICS_PATH + file)
 		if relic is Relic:
 			relicsDict[relic.displayName] = relic
-			equip_relic(relic.displayName) #TODO: change for testing
+	equip_relic("Sharpness II")
 
 ## Equips the relic with the display name [param relic] for the current run.
 func equip_relic(relic : String):
@@ -41,21 +41,30 @@ func apply_level_start(level : Level):
 ## the damage the player should take.
 func apply_damage_taken(damage : float) -> float:
 	var min: float = damage
+	var cur: float = damage
 	for relic in relics:
-		damage = relic.on_damage_taken(damage)
-		if damage < min:
-			min = damage
+		cur = relic.on_damage_taken(damage)
+		if cur < min:
+			min = cur
 	return min
 
 ## Passes [param damage] through [method Relic.on_enemy_hit] on every equipped relic and returns the
 ## damage the enemy should take.
 func apply_enemy_hit(damage : float) -> float:
 	var max:float = damage
+	var cur:float = damage
 	for relic in relics:
-		damage = relic.on_enemy_hit(damage)
-		if damage > max:
-			max = damage
+		cur = relic.on_enemy_hit(damage)
+		if cur > max:
+			max = cur
+		print(relic.displayName, " ", max)
 	return max
+
+func apply_health_increase() ->float:
+	var total: float = 0
+	for relic in relics:
+		total += relic.health_increase()
+	return total
 
 ## Adds the RelicManager to the [LimboConsole] and loads every relic.
 func _ready() -> void:

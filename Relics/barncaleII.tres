@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://b5wu604etukdf"]
+
+[sub_resource type="GDScript" id="GDScript_ary3x"]
+script/source = "extends Relic
+
+func on_damage_taken(damage : float) -> float:
+	return damage - 10
+"
+
+[resource]
+script = SubResource("GDScript_ary3x")
+displayName = "Barncale II"
+description = "Decreases Damage taken by 10"
+metadata/_custom_type_script = "uid://cqvpb6qkxqd4l"

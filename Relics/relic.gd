@@ -35,5 +35,4 @@ func on_enemy_hit(damage : float) -> float:
 	return damage
 	
 func health_increase() -> float:
-	
 	return 0

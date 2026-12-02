@@ -52,6 +52,8 @@ var last_move_direction := Vector2.RIGHT
 #region PlayerFuncs
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	max_health += RelicManager.apply_health_increase()
+	print(max_health)
 	facing_angle = sprite.rotation
 	dash_charges = dash_max_charges
 	equip_primary(start_primary_weapon)
@@ -62,6 +64,7 @@ func _ready() -> void:
 	#call_deferred("test_strafe")
 
 func _process(delta: float) -> void:
+	#print(current_health)
 	current_health -= oxyDecay * delta
 
 func _physics_process(delta: float) -> void:
