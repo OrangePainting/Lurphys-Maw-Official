@@ -14,7 +14,7 @@ func _ready() -> void:
 	_run_portal.interacted.connect(_on_run_portal_interacted)
 	
 	var replay_tutorial := GameLoop.check_tutorial_click()
-	if replay_tutorial or SaveManager.tutorial_done: start_tutorial()
+	if replay_tutorial or not SaveManager.tutorial_done: start_tutorial()
 
 
 func start_tutorial() -> void:
@@ -22,6 +22,7 @@ func start_tutorial() -> void:
 	var tutorial := TUTORIAL_SCENE.instantiate() as Tutorial
 	add_child(tutorial)
 	tutorial.setup(_player, _dummy, _run_portal)
+	print("[HomeBase] steps=", tutorial.steps.size(), " prompt_ui=", tutorial.prompt_ui)
 
 
 func _on_run_portal_interacted() -> void:

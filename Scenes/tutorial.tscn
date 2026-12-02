@@ -11,8 +11,9 @@
 [ext_resource type="Script" uid="uid://cxk0wtpx6eyge" path="res://Scripts/tutorial/scrap_step.gd" id="8_ap3ea"]
 [ext_resource type="Script" uid="uid://da1bfx6yswnva" path="res://Scripts/tutorial/portal_step.gd" id="9_t6ver"]
 
-[node name="Tutorial" type="Node" unique_id=909673419]
+[node name="Tutorial" type="Node" unique_id=909673419 node_paths=PackedStringArray("prompt_ui")]
 script = ExtResource("1_ka2pi")
+prompt_ui = NodePath("TutorialPrompt")
 
 [node name="TutorialPrompt" parent="." unique_id=700559523 instance=ExtResource("2_on4kn")]
 

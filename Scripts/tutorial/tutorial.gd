@@ -31,7 +31,7 @@ func next() -> void:
 		return
 	var current_step := steps[index]
 	current_step.completed.connect(on_step_completed, CONNECT_ONE_SHOT)
-	prompt_ui.show_step(current_step, index, steps.size())
+	prompt_ui.show_step(current_step)
 	current_step.start(self)
 
 func on_step_completed() -> void:
