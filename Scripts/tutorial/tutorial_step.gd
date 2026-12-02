@@ -15,7 +15,7 @@ func start(tuto: Tutorial) -> void:
 	start_work()
 
 func stop() -> void:
-	set_process(true)
+	set_process(false)
 	stop_work()
 
 func finish() -> void:
