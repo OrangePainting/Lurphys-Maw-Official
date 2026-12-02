@@ -27,7 +27,6 @@ func load_relics():
 		if relic is Relic:
 			relicsDict[relic.displayName] = relic
 			RunManager.TieredRelics[relic.tier-1].append(relic)
-			print(relic.displayName)
 			#equip_relic(relic.displayName)
 
 ## Equips the relic with the display name [param relic] for the current run.
