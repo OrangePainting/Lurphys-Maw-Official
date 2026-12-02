@@ -4,7 +4,7 @@
 script/source = "extends Relic
 
 func on_enemy_hit(damage : float) -> float:
-	return damage * 2
+	return damage + 5
 "
 
 [resource]
