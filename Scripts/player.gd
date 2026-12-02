@@ -56,7 +56,6 @@ func _ready() -> void:
 	max_health += RelicManager.apply_health_increase()
 	print("how_far: ", RunManager.how_far)
 	if RunManager.how_far == 1:
-		print("run")
 		current_health = max_health
 	else:
 		current_health = RunManager.saved_health

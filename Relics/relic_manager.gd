@@ -26,11 +26,15 @@ func load_relics():
 		var relic = load(RELICS_PATH + file)
 		if relic is Relic:
 			relicsDict[relic.displayName] = relic
-			equip_relic(relic.displayName)
+			#equip_relic(relic.displayName)
 
 ## Equips the relic with the display name [param relic] for the current run.
 func equip_relic(relic : String):
 	relics.append(relicsDict[relic])
+
+func print_relics() -> void:
+	for relic in relics:
+		print(relic.displayName)
 
 ## Calls [method Relic.on_level_start] on every equipped relic.
 func apply_level_start(level : Level):
