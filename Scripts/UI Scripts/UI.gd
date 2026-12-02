@@ -25,8 +25,6 @@ var num_scrap = 0;
 func _ready() -> void:
 	num_scrap = RunManager.scrap
 	set_scrap(num_scrap)
-	health = player.current_health
-	print("UI health: ", health)
 	health_bar.max_value = health
 	health_bar.value = health
 	pause_menu.hide()
