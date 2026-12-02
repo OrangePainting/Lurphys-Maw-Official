@@ -23,6 +23,7 @@ unique_name_in_owner = true
 position = Vector2(130, 44)
 
 [node name="Player" parent="." unique_id=784674488 groups=["Player"] instance=ExtResource("2_yfo80")]
+unique_name_in_owner = true
 position = Vector2(800, 450)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=185902133]
@@ -84,7 +85,8 @@ display_name = "Dive"
 prompt_text = "Start run"
 color = Color(0.4, 0.9019608, 0.6, 1)
 
-[node name="Training Dummy" parent="." unique_id=413412033 instance=ExtResource("6_76bdo")]
+[node name="TrainingDummy" parent="." unique_id=413412033 instance=ExtResource("6_76bdo")]
+unique_name_in_owner = true
 position = Vector2(800, 250)
 max_health = 30.0
 knockback_strength = 0.0

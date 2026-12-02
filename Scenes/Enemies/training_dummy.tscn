@@ -56,7 +56,7 @@ corner_radius_top_right = 5
 corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 
-[node name="Training Dummy" type="CharacterBody2D" unique_id=413412033]
+[node name="TrainingDummy" type="CharacterBody2D" unique_id=413412033]
 motion_mode = 1
 script = ExtResource("1_pgbl1")
 
