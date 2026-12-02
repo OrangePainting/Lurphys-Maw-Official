@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://bbupsc6k126w8"]
+
+[sub_resource type="GDScript" id="GDScript_eyvr2"]
+script/source = "extends Relic
+
+func health_increase() -> float:
+	return 20
+"
+
+[resource]
+script = SubResource("GDScript_eyvr2")
+displayName = "Stronger Suit II"
+description = "Increases max oxygen by 15"
+metadata/_custom_type_script = "uid://cqvpb6qkxqd4l"

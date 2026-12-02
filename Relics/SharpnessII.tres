@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://c6hpbbbb3qvqq"]
+
+[sub_resource type="GDScript" id="GDScript_hxd3w"]
+script/source = "extends Relic
+
+func on_enemy_hit(damage : float) -> float:
+	return (damage + 10)
+"
+
+[resource]
+script = SubResource("GDScript_hxd3w")
+displayName = "Sharpness II"
+description = "Increase Damage dealth by 10"
+metadata/_custom_type_script = "uid://cqvpb6qkxqd4l"
