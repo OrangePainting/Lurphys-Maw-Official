@@ -26,6 +26,7 @@ func load_relics():
 		var relic = load(RELICS_PATH + file)
 		if relic is Relic:
 			relicsDict[relic.displayName] = relic
+			equip_relic(relic.displayName)
 
 ## Equips the relic with the display name [param relic] for the current run.
 func equip_relic(relic : String):
@@ -56,7 +57,7 @@ func apply_enemy_hit(damage : float) -> float:
 		cur = relic.on_enemy_hit(damage)
 		if cur > max:
 			max = cur
-		print(relic.displayName, " ", max)
+		#print(relic.displayName, " ", max)
 	return max
 
 func apply_health_increase() ->float:

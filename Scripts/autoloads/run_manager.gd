@@ -5,9 +5,12 @@ const PROCGEN := preload("res://Levels/ProcGen/ProcGen.tscn")
 var currentLevel : Level
 var root : Root
 var equippedRelics: Array[Relic]
+var player:Player = null
 
 var how_far := 0
 var run_seed := -1
+var rooms_cleard := 0
+var saved_health := 100
 
 signal scrap_changed(total: int)
 
@@ -26,13 +29,18 @@ func generate_level() -> Level:
 	var result := proc_gen.make_image(proc_gen.generate())
 	proc_gen.free() # have to free before returning
 	how_far += 1
+	#print(how_far)
 	return Level.image_to_level(result)
 
 func load_next_level():
 	#if currentLevel.nextLevel == null:
 		#return # TODO: add winscreen scene / homebase scene here
 	currentLevel = currentLevel.nextLevel if currentLevel.nextLevel else generate_level()
+	saved_health = player.current_health
+	print("saved: ", saved_health)
 	root.load_scene.call_deferred(load("res://Scenes/LurphyLevel.tscn"))
+	player.current_health = saved_health
+	print("current: ", player.current_health)
 
 func add_scrap(amount: int) -> void:
 	scrap += amount
