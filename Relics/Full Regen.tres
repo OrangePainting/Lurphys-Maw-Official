@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3 uid="uid://v8ld5d0tm75n"]
+
+[sub_resource type="GDScript" id="GDScript_b8kk8"]
+script/source = "extends Relic
+
+func _ready() ->void:
+	tier = 4
+	
+func on_level_start():
+	RunManager.player.current_health = RunManager.player.max_health
+"
+
+[resource]
+script = SubResource("GDScript_b8kk8")
+displayName = "Full Regen"
+description = "Fully Regenerates Oxygen on Entering a Level"
+tier = 4
+metadata/_custom_type_script = "uid://cqvpb6qkxqd4l"

@@ -5,8 +5,15 @@ const PROCGEN := preload("res://Levels/ProcGen/ProcGen.tscn")
 var currentLevel : Level
 var root : Root
 var equippedRelics: Array[Relic]
+var Tier1Relics: Array[Relic]
+var Tier2Relics: Array[Relic]
+var Tier3Relics: Array[Relic]
+var Tier4Relics: Array[Relic]
+var TieredRelics: Array[Array]
 var player:Player = null
-var tier2chance := 0.25 #drop chance for tier 2 relics
+var tier1chance := 0.5 #drop chance for tier 1 relics
+var tier2chance := 0.8 
+var tier3chance := 0.95
 
 var how_far := 0
 var run_seed := -1
@@ -33,6 +40,26 @@ func generate_level() -> Level:
 	#print(how_far)
 	return Level.image_to_level(result)
 
+func generate_relic():
+	print("Relic dropped")
+	var rand1 = randf()
+	print("rand1: ", rand1)
+	var rand2: int
+	if rand1 > tier3chance:
+		rand2 = randi_range(0, TieredRelics[3].size()-1)
+		RelicManager.equip_relic(TieredRelics[3][rand2].displayName)
+	elif rand1 > tier2chance && rand1 < tier3chance:
+		rand2 = randi_range(0, TieredRelics[2].size()-1)
+		RelicManager.equip_relic(TieredRelics[2][rand2].displayName)
+	elif rand1 > tier1chance && rand1 < tier2chance:
+		rand2 = randi_range(0, TieredRelics[1].size()-1)
+		RelicManager.equip_relic(TieredRelics[1][rand2].displayName)
+	else :
+		rand2 = randi_range(0, TieredRelics[0].size()-1)
+		RelicManager.equip_relic(TieredRelics[0][rand2].displayName)
+	RelicManager.print_relics()
+	print("rand2: ", rand2)
+
 func load_next_level():
 	#if currentLevel.nextLevel == null:
 		#return # TODO: add winscreen scene / homebase scene here
@@ -42,24 +69,7 @@ func load_next_level():
 	rooms_cleared+=1
 	if rooms_cleared%5==0:#basic relic drop and equip. Currently auto-equip. Could change for future but just use it smh we're like 1 week out
 		rooms_cleared = 0
-		print("Relic dropped")
-		var rand1 = randf()
-		var rand2 = randf()
-		if rand1 <= tier2chance:
-			if rand2 > 0.66:
-				RelicManager.equip_relic("Sharpness II")
-			elif rand2 > 0.33 && rand2 <= 0.66:
-				RelicManager.equip_relic("Barncale II")
-			else:
-				RelicManager.equip_relic("Stronger Suit II")
-		else:
-			if rand2 > 0.66:
-				RelicManager.equip_relic("Sharpness I")
-			elif rand2 > 0.33 && rand2 <= 0.66:
-				RelicManager.equip_relic("Barnacle I")
-			else:
-				RelicManager.equip_relic("Stronger Suit I")
-		RelicManager.print_relics()
+		generate_relic()
 	root.load_scene.call_deferred(load("res://Scenes/LurphyLevel.tscn"))
 	#print("current: ", player.current_health)
 
@@ -78,3 +88,17 @@ func spend_scrap(amount: int) -> bool:
 func reset_run(start: Level) -> void:
 	currentLevel = start
 	scrap = 0
+
+func _ready()->void:
+	TieredRelics.append(Tier1Relics)
+	TieredRelics.append(Tier2Relics)
+	TieredRelics.append(Tier3Relics)
+	TieredRelics.append(Tier4Relics)
+
+#testing
+#var timer:= 0.0
+#func _process(delta:float)->void:
+#	timer += delta
+#	if timer >= 5.0:
+#		generate_relic()
+#		timer = 0

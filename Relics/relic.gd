@@ -19,9 +19,10 @@ class_name Relic
 
 @export var displayName : String
 @export var description : String
+@export var tier: int = 0
 
 ## Called when a new level starts, through [method RelicManager.apply_level_start].
-func on_level_start(level : Level):
+func on_level_start():
 	pass
 
 ## Called when the player takes damage from [param source], through

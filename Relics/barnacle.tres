@@ -12,4 +12,5 @@ func on_damage_taken(damage : float) -> float:
 script = SubResource("GDScript_nhfen")
 displayName = "Barnacle I"
 description = "Reduces incoming damage by 5"
+tier = 1
 metadata/_custom_type_script = "uid://cqvpb6qkxqd4l"

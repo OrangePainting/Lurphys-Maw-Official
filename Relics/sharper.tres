@@ -11,4 +11,5 @@ func on_enemy_hit(damage : float) -> float:
 script = SubResource("GDScript_321ee")
 displayName = "Sharpness I"
 description = "increases damage by 5"
+tier = 1
 metadata/_custom_type_script = "uid://cqvpb6qkxqd4l"
