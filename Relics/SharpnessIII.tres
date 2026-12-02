@@ -7,12 +7,12 @@ func _ready() ->void:
 	tier = 3
 
 func on_enemy_hit(damage : float) -> float:
-	return (damage + 15)
+	return (damage + 20)
 "
 
 [resource]
 script = SubResource("GDScript_tjqx5")
 displayName = "Sharpness III"
-description = "Increase Damage Dealth by 15"
+description = "Increase Damage Dealth by 20"
 tier = 3
 metadata/_custom_type_script = "uid://cqvpb6qkxqd4l"

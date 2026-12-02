@@ -4,12 +4,12 @@
 script/source = "extends Relic
 
 func on_damage_taken(damage : float) -> float:
-	return damage - 10
+	return damage - 4
 "
 
 [resource]
 script = SubResource("GDScript_ary3x")
 displayName = "Barncale II"
-description = "Decreases Damage taken by 10"
+description = "Decreases Damage taken by 4"
 tier = 2
 metadata/_custom_type_script = "uid://cqvpb6qkxqd4l"

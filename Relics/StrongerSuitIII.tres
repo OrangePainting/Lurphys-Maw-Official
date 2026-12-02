@@ -13,6 +13,6 @@ func health_increase() -> float:
 [resource]
 script = SubResource("GDScript_xolmu")
 displayName = "Stronger Suit III"
-description = "Increases Max Oxygen by 20"
+description = "Increases Max Oxygen by 25"
 tier = 3
 metadata/_custom_type_script = "uid://cqvpb6qkxqd4l"

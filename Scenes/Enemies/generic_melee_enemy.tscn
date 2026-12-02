@@ -7,6 +7,7 @@
 height = 50.0
 
 [node name="GenericEnemy" unique_id=397981035 instance=ExtResource("1_38r51")]
+max_health = 80.0
 
 [node name="Walk" parent="StateMachine" parent_id_path=PackedInt32Array(1653754808) index="1" unique_id=1108984586]
 attack_range = 70.0
@@ -16,6 +17,7 @@ script = ExtResource("2_ki2c4")
 character_body_2d = NodePath("../..")
 animated_sprite_2d = NodePath("../../AnimatedSprite2D")
 attack_hitbox = NodePath("../../AttackHitbox")
+damage = 10.0
 
 [node name="CollisionShape2D" parent="AttackArea2D" parent_id_path=PackedInt32Array(1460243674) index="0" unique_id=29084061]
 position = Vector2(8, 2)
