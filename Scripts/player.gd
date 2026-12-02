@@ -52,6 +52,13 @@ var last_move_direction := Vector2.RIGHT
 #region PlayerFuncs
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	RunManager.player = self
+	max_health += RelicManager.apply_health_increase()
+	print("how_far: ", RunManager.how_far)
+	if RunManager.how_far == 1:
+		current_health = max_health
+	else:
+		current_health = RunManager.saved_health
 	facing_angle = sprite.rotation
 	dash_charges = dash_max_charges
 	equip_primary(start_primary_weapon)
@@ -62,6 +69,7 @@ func _ready() -> void:
 	#call_deferred("test_strafe")
 
 func _process(delta: float) -> void:
+	#print(current_health)
 	current_health -= oxyDecay * delta
 
 func _physics_process(delta: float) -> void:
@@ -411,7 +419,8 @@ func hurt(damage: float, knockback := Vector2.ZERO) -> void:
 	if iframe_timer > 0.0: return
 	if secondary_weapon != null and secondary_weapon.prevent_damage(damage): return
 	if primary_weapon != null and primary_weapon.prevent_damage(damage): return
-	
+	damage = RelicManager.apply_damage_taken(damage)
+	#print(damage)
 	if damage > 0:
 		play_hurt()
 		hit_stun.flash()
