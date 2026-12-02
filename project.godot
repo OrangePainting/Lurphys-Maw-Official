@@ -29,6 +29,7 @@ MusicManager="*uid://b84k07dtwx6c6"
 SfxManagerNonspatial="*uid://0rtse1kign5j"
 SfxManagerSpatial="*uid://ckck5qousbvix"
 GameLoop="*uid://ciprrgs3s3y0y"
+RelicManager="*uid://ebq40uvb6spd"
 
 [display]
 
