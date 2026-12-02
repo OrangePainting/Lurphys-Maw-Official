@@ -23,8 +23,8 @@ func stop_work() -> void:
 	if not signl.is_null() and signl.is_connected(on_event):
 		signl.disconnect(on_event)
 
-func on_event(arg = null) -> void:
+func on_event(optional_arg = null) -> void:
 	if is_done: return
 	current_count += 1
 	progress_happened.emit("%d/%d" % [mini(current_count, count_needed), count_needed])
-	if current_count >= count_needed: finish() 
+	if current_count >= count_needed: finish()
