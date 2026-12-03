@@ -101,10 +101,10 @@ func _ready()->void:
 	TieredRelics.append(Tier3Relics)
 	TieredRelics.append(Tier4Relics)
 
-#testing
-var timer:= 0.0
-func _process(delta:float)->void:
-	timer += delta
-	if timer >= 5.0:
-		generate_relic()
-		timer = 0
+##testing
+#var timer:= 0.0
+#func _process(delta:float)->void:
+	#timer += delta
+	#if timer >= 5.0:
+		#generate_relic()
+		#timer = 0
