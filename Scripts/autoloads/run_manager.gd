@@ -20,6 +20,9 @@ var how_far := 0
 var run_seed := -1
 var rooms_cleared := 0
 var saved_health := 100
+const base_murphy_chance := 0.25
+var cur_murphy_chance
+const murphy_chance_per_room := 0.05 #can be changed, just immutable
 
 signal scrap_changed(total: int)
 
@@ -76,6 +79,8 @@ func load_next_level():
 	if rooms_cleared==3:#basic relic drop and equip. Currently auto-equip. Could change for future but just use it smh we're like 1 week out
 		rooms_cleared = 0
 		generate_relic()
+	cur_murphy_chance += murphy_chance_per_room
+	murphys_event()
 	root.load_scene.call_deferred(load("res://Scenes/LurphyLevel.tscn"))
 	#print("current: ", player.current_health)
 
@@ -95,7 +100,15 @@ func reset_run(start: Level) -> void:
 	currentLevel = start
 	scrap = 0
 
+func murphys_event() -> void:
+	var rand = randf()
+	if rand < cur_murphy_chance:
+		print("Murphy's Law Activated!")
+		#TODO: do murphy's law implementation
+		cur_murphy_chance = base_murphy_chance
+
 func _ready()->void:
+	cur_murphy_chance = base_murphy_chance
 	TieredRelics.append(Tier1Relics)
 	TieredRelics.append(Tier2Relics)
 	TieredRelics.append(Tier3Relics)
