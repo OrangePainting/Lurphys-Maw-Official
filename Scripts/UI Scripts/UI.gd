@@ -6,16 +6,19 @@ extends Control
 @onready var settings_menu = $PauseMenu/SettingsMaster
 @onready var scrap_text = $"health + scrap/Scrap Number"
 @onready var itemButtons = { #dictionary of items
-	1: $"Items/Item 1",
-	2: $"Items/Item 2",
-	3: $"Items/Item 3",
-	4: $"Items/Item 4"
+	0: $"Items/Item 1",
+	1: $"Items/Item 2",
+	2: $"Items/Item 3",
+	3: $"Items/Item 4"
 }
 @onready var weaponButton = $WeaponContainer/Weapon
 
 var paused = false;
 var num_scrap = 0;
+var timer := 0.0
+var drop_text_shown = false
 
+@export var RelicText: RichTextLabel
 @export var health: float = 100
 @export var player: Node #TODO: change. Need a global so UI can know how much health the player has.
 @export var default_texture: Texture2D
@@ -23,7 +26,9 @@ var num_scrap = 0;
 
 
 func _ready() -> void:
+	RelicText.modulate.a = 0.0
 	num_scrap = RunManager.scrap
+	RunManager.UIManager = self
 	set_scrap(num_scrap)
 	health = player.current_health
 	print("UI health: ", health)
@@ -51,7 +56,16 @@ func _process(delta: float) -> void:
 		use_Item(3, true)
 	if Input.is_action_just_pressed("Active 4"):
 		use_Item(4, true)
+	if drop_text_shown:
+		timer = timer + delta
+		if timer >= 1.0: #edit for time I'm too lazy to make it export
+			RelicText.modulate.a = 0.0
+			drop_text_shown = false
+			timer = 0
+	else:
+		RelicText.modulate.a = 0.0
 		
+
 func pauseMenu() -> void:
 	if paused:
 		paused = false
@@ -66,11 +80,10 @@ func pauseMenu() -> void:
 		Engine.time_scale = 0	
 
 #sets the item the player holds. Needs all components. Call as integration of the relic system
-func setItem(itemNumber : int, sprite : Texture2D, brief_desc : String, image_desc: Texture2D) -> void:
+func setItem(itemNumber : int, sprite : Texture2D, brief_desc : String) -> void:
 	var item = itemButtons[itemNumber]
-	item.texture_normal = sprite
+	item.setImage(sprite)
 	item.setBriefDescription(brief_desc)
-	item.setDetailedDescription(image_desc)
 
 func getItem(itemNumber : int) -> Texture2D:
 	return itemButtons[itemNumber].texture_normal
@@ -122,8 +135,12 @@ func set_stat_texts_size(new_size: int) -> void:
 	
 func use_Item(item_num: int, destroyed: bool)->void: #update based on ui design decisions on what to do when an item is used
 	if destroyed:
-		setItem(item_num, default_texture, "", default_texture)
+		setItem(item_num, default_texture, "")
 
+func relic_text() -> void:
+	timer = 0
+	drop_text_shown = true
+	RelicText.modulate.a = 1.0
 
 func _on_settings_pressed() -> void:
 	pause_menu.hide()

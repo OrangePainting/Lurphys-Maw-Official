@@ -1,0 +1,21 @@
+[gd_resource type="Resource" format=3 uid="uid://dr2caoeuh7vbb"]
+
+[ext_resource type="Texture2D" uid="uid://v5wa6vfur30x" path="res://Assets/art/enemies/mine.png" id="1_3nmds"]
+
+[sub_resource type="GDScript" id="GDScript_mjcqg"]
+script/source = "extends Relic
+
+func _ready() ->void:
+	tier = 3
+
+func on_damage_taken(damage : float) -> float:
+	return damage - 20
+"
+
+[resource]
+script = SubResource("GDScript_mjcqg")
+displayName = "Barnacle III"
+description = "Decreases Incoming Damage by 7"
+tier = 3
+image = ExtResource("1_3nmds")
+metadata/_custom_type_script = "uid://cqvpb6qkxqd4l"

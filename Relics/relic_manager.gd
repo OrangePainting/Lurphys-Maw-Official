@@ -26,6 +26,7 @@ func load_relics():
 		var relic = load(RELICS_PATH + file)
 		if relic is Relic:
 			relicsDict[relic.displayName] = relic
+			RunManager.TieredRelics[relic.tier-1].append(relic)
 			#equip_relic(relic.displayName)
 
 ## Equips the relic with the display name [param relic] for the current run.
@@ -37,9 +38,9 @@ func print_relics() -> void:
 		print(relic.displayName)
 
 ## Calls [method Relic.on_level_start] on every equipped relic.
-func apply_level_start(level : Level):
+func apply_level_start():
 	for relic in relics:
-		relic.on_level_start(level)
+		relic.on_level_start()
 
 ## Passes [param damage] through [method Relic.on_damage_taken] on every equipped relic and returns
 ## the damage the player should take.
