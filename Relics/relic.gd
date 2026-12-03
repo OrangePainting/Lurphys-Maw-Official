@@ -20,6 +20,7 @@ class_name Relic
 @export var displayName : String
 @export var description : String
 @export var tier: int = 0
+@export var image: Texture2D
 
 ## Called when a new level starts, through [method RelicManager.apply_level_start].
 func on_level_start():

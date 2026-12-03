@@ -15,6 +15,7 @@ var tier1chance := 0.5 #drop chance for tier 1 relics
 var tier2chance := 0.8 
 var tier3chance := 0.95
 
+var UIManager: Node = null
 var how_far := 0
 var run_seed := -1
 var rooms_cleared := 0
@@ -45,18 +46,23 @@ func generate_relic():
 	var rand1 = randf()
 	print("rand1: ", rand1)
 	var rand2: int
+	UIManager.relic_text()
 	if rand1 > tier3chance:
 		rand2 = randi_range(0, TieredRelics[3].size()-1)
 		RelicManager.equip_relic(TieredRelics[3][rand2].displayName)
+		UIManager.setItem(((equippedRelics.size()-1) % 4), TieredRelics[3][rand2].image, TieredRelics[3][rand2].description)
 	elif rand1 > tier2chance && rand1 < tier3chance:
 		rand2 = randi_range(0, TieredRelics[2].size()-1)
 		RelicManager.equip_relic(TieredRelics[2][rand2].displayName)
+		UIManager.setItem(((equippedRelics.size()-1) % 4), TieredRelics[2][rand2].image, TieredRelics[2][rand2].description)
 	elif rand1 > tier1chance && rand1 < tier2chance:
 		rand2 = randi_range(0, TieredRelics[1].size()-1)
 		RelicManager.equip_relic(TieredRelics[1][rand2].displayName)
+		UIManager.setItem(((equippedRelics.size()-1) % 4), TieredRelics[1][rand2].image, TieredRelics[1][rand2].description)
 	else :
 		rand2 = randi_range(0, TieredRelics[0].size()-1)
 		RelicManager.equip_relic(TieredRelics[0][rand2].displayName)
+		UIManager.setItem(((equippedRelics.size()-1) % 4), TieredRelics[0][rand2].image, TieredRelics[0][rand2].description)
 	RelicManager.print_relics()
 	print("rand2: ", rand2)
 
@@ -67,7 +73,7 @@ func load_next_level():
 	saved_health = player.current_health
 	#print("saved: ", saved_health)
 	rooms_cleared+=1
-	if rooms_cleared%5==0:#basic relic drop and equip. Currently auto-equip. Could change for future but just use it smh we're like 1 week out
+	if rooms_cleared==3:#basic relic drop and equip. Currently auto-equip. Could change for future but just use it smh we're like 1 week out
 		rooms_cleared = 0
 		generate_relic()
 	root.load_scene.call_deferred(load("res://Scenes/LurphyLevel.tscn"))
@@ -96,9 +102,9 @@ func _ready()->void:
 	TieredRelics.append(Tier4Relics)
 
 #testing
-#var timer:= 0.0
-#func _process(delta:float)->void:
-#	timer += delta
-#	if timer >= 5.0:
-#		generate_relic()
-#		timer = 0
+var timer:= 0.0
+func _process(delta:float)->void:
+	timer += delta
+	if timer >= 5.0:
+		generate_relic()
+		timer = 0

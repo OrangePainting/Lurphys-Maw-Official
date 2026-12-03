@@ -1,5 +1,7 @@
 [gd_resource type="Resource" format=3 uid="uid://v8ld5d0tm75n"]
 
+[ext_resource type="Texture2D" uid="uid://v5wa6vfur30x" path="res://Assets/art/enemies/mine.png" id="1_b8kk8"]
+
 [sub_resource type="GDScript" id="GDScript_b8kk8"]
 script/source = "extends Relic
 
@@ -15,4 +17,5 @@ script = SubResource("GDScript_b8kk8")
 displayName = "Full Regen"
 description = "Fully Regenerates Oxygen on Entering a Level"
 tier = 4
+image = ExtResource("1_b8kk8")
 metadata/_custom_type_script = "uid://cqvpb6qkxqd4l"
