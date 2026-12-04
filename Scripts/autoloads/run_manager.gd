@@ -75,6 +75,11 @@ func make_boss_level() -> Level:
 	
 	for x in BOSS_ARENA_SIZE.x:
 		img.set_pixel(x, 0, CaveGenerator.WALL_COLOR)
+		img.set_pixel(x, BOSS_ARENA_SIZE.y - 1, CaveGenerator.WALL_COLOR)
+	
+	for y in BOSS_ARENA_SIZE.y:
+		img.set_pixel(0, y, CaveGenerator.WALL_COLOR)
+		img.set_pixel(BOSS_ARENA_SIZE.x - 1, 0, CaveGenerator.WALL_COLOR)
 	
 	return null
 

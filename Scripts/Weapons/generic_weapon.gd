@@ -60,6 +60,7 @@ func start_attack(duration: float) -> void:
 	show()
 	hitbox.set_deferred("monitoring", true)
 	on_attack_start()
+	$AnimatedSprite2D.play()
 	attack_begun.emit()
 
 
