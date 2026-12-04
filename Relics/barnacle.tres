@@ -1,5 +1,7 @@
 [gd_resource type="Resource" format=3 uid="uid://4rw35artvwmw"]
 
+[ext_resource type="Texture2D" uid="uid://v5wa6vfur30x" path="res://Assets/art/enemies/mine.png" id="1_cpbw8"]
+
 [sub_resource type="GDScript" id="GDScript_nhfen"]
 script/source = "extends Relic
 
@@ -11,5 +13,7 @@ func on_damage_taken(damage : float) -> float:
 [resource]
 script = SubResource("GDScript_nhfen")
 displayName = "Barnacle I"
-description = "Reduces incoming damage by 5"
+description = "Reduces incoming damage by 2"
+tier = 1
+image = ExtResource("1_cpbw8")
 metadata/_custom_type_script = "uid://cqvpb6qkxqd4l"

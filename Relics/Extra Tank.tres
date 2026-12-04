@@ -1,0 +1,21 @@
+[gd_resource type="Resource" format=3 uid="uid://byxnhdlvbs5hn"]
+
+[ext_resource type="Texture2D" uid="uid://v5wa6vfur30x" path="res://Assets/art/enemies/mine.png" id="1_ysoag"]
+
+[sub_resource type="GDScript" id="GDScript_yr05p"]
+script/source = "extends Relic
+
+func _ready()->void:
+	tier = 3
+
+func on_level_start():
+	RunManager.player.current_health += randf_range(5,20)
+"
+
+[resource]
+script = SubResource("GDScript_yr05p")
+displayName = "Extra Tank"
+description = "Gives Oxygen When Entering a New Level"
+tier = 3
+image = ExtResource("1_ysoag")
+metadata/_custom_type_script = "uid://cqvpb6qkxqd4l"

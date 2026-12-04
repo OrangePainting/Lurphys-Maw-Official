@@ -1,0 +1,21 @@
+[gd_resource type="Resource" format=3 uid="uid://csvsrkxdq084x"]
+
+[ext_resource type="Texture2D" uid="uid://v5wa6vfur30x" path="res://Assets/art/enemies/mine.png" id="1_xolmu"]
+
+[sub_resource type="GDScript" id="GDScript_xolmu"]
+script/source = "extends Relic
+
+func _ready() ->void:
+	tier = 3
+
+func health_increase() -> float:
+	return 20.0
+"
+
+[resource]
+script = SubResource("GDScript_xolmu")
+displayName = "Stronger Suit III"
+description = "Increases Max Oxygen by 25"
+tier = 3
+image = ExtResource("1_xolmu")
+metadata/_custom_type_script = "uid://cqvpb6qkxqd4l"

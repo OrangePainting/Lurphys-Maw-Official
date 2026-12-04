@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bj1beo7kt2myc" path="res://Scenes/bullet.tscn" id="3_j2d70"]
 
 [node name="GenericEnemy" unique_id=397981035 instance=ExtResource("1_6ktyy")]
+max_health = 65.0
 
 [node name="AnimatedSprite2D" parent="." index="0" unique_id=342215696]
 frame = 4

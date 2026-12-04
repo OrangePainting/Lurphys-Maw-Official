@@ -73,6 +73,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	#print(current_health)
+	check_die()
 	current_health -= oxyDecay * delta
 
 func _physics_process(delta: float) -> void:
@@ -417,7 +418,8 @@ func get_health() -> float:
  
 func check_die() -> void: 
 	if current_health <= 0: 
-		pass # TODO: implement die mechanic here
+		print("died")
+		RunManager.root.load_scene(load("res://Scenes/main_menu.tscn")) #TODO:mplement die mechanic here
  
 ## damage should be a positive health (calculation is current_health - damage)
 func hurt(damage: float, knockback := Vector2.ZERO) -> void:

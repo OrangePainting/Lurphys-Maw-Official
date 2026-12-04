@@ -1,34 +1,14 @@
 [gd_scene format=3 uid="uid://cn4jo1uyq1ima"]
 
 [ext_resource type="Script" uid="uid://dufmfsve7rodt" path="res://Scripts/main_menu.gd" id="1_28flt"]
-[ext_resource type="Texture2D" uid="uid://oft8c3rm8qe" path="res://Assets/art/Temp UI/Screenshot 2026-10-13 172556.png" id="2_1ehe0"]
+[ext_resource type="Texture2D" uid="uid://b5pysuwlnowhj" path="res://Assets/art/Title Screen.png" id="2_1ehe0"]
 [ext_resource type="FontFile" uid="uid://beyj3kfbpysym" path="res://Assets/fonts/BoldPixels.ttf" id="2_48xlc"]
-
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_28flt"]
-
-[sub_resource type="Gradient" id="Gradient_28flt"]
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_28flt"]
-gradient = SubResource("Gradient_28flt")
-
-[sub_resource type="Gradient" id="Gradient_48xlc"]
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_48xlc"]
-gradient = SubResource("Gradient_48xlc")
-fill_to = Vector2(0, 1)
-
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_48xlc"]
-
-[sub_resource type="Gradient" id="Gradient_1ehe0"]
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_1ehe0"]
-gradient = SubResource("Gradient_1ehe0")
-
-[sub_resource type="Gradient" id="Gradient_ce3w2"]
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_ce3w2"]
-gradient = SubResource("Gradient_ce3w2")
-fill_to = Vector2(0, 1)
+[ext_resource type="Texture2D" uid="uid://vyi3w6ydl7h3" path="res://Assets/art/main menu buttons/Start-default.png" id="3_opfnp"]
+[ext_resource type="Texture2D" uid="uid://df1njigx4c8g3" path="res://Assets/art/main menu buttons/Start-hover.png" id="4_cp0ys"]
+[ext_resource type="Texture2D" uid="uid://c38ulodq7qem" path="res://Assets/art/main menu buttons/Start-click.png" id="5_yhxw7"]
+[ext_resource type="Texture2D" uid="uid://h0ylgd3k0n0w" path="res://Assets/art/main menu buttons/Quit-default.png" id="7_trj04"]
+[ext_resource type="Texture2D" uid="uid://pcpvnme8j4ta" path="res://Assets/art/main menu buttons/Quit-click.png" id="8_16hvj"]
+[ext_resource type="Texture2D" uid="uid://cfpvfb4o6vn8a" path="res://Assets/art/main menu buttons/Quit-hover.png" id="9_vr1f0"]
 
 [node name="Main Menu" type="Control" unique_id=708855415]
 layout_mode = 3
@@ -59,13 +39,14 @@ custom_minimum_size = Vector2(300, 100)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 8
-texture_normal = SubResource("PlaceholderTexture2D_28flt")
-texture_pressed = SubResource("GradientTexture2D_28flt")
-texture_hover = SubResource("GradientTexture2D_48xlc")
+texture_normal = ExtResource("3_opfnp")
+texture_pressed = ExtResource("5_yhxw7")
+texture_hover = ExtResource("4_cp0ys")
 ignore_texture_size = true
 stretch_mode = 0
 
 [node name="StartText" type="RichTextLabel" parent="Menu Container/Start" unique_id=486006518]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -83,13 +64,14 @@ custom_minimum_size = Vector2(300, 100)
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 8
-texture_normal = SubResource("PlaceholderTexture2D_48xlc")
-texture_pressed = SubResource("GradientTexture2D_1ehe0")
-texture_hover = SubResource("GradientTexture2D_ce3w2")
+texture_normal = ExtResource("7_trj04")
+texture_pressed = ExtResource("8_16hvj")
+texture_hover = ExtResource("9_vr1f0")
 ignore_texture_size = true
 stretch_mode = 0
 
 [node name="QuitText" type="RichTextLabel" parent="Menu Container/Quit" unique_id=381196648]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

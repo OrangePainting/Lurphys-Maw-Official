@@ -1,0 +1,21 @@
+[gd_resource type="Resource" format=3 uid="uid://dopwifcdn4yjt"]
+
+[ext_resource type="Texture2D" uid="uid://v5wa6vfur30x" path="res://Assets/art/enemies/mine.png" id="1_747sp"]
+
+[sub_resource type="GDScript" id="GDScript_tjqx5"]
+script/source = "extends Relic
+
+func _ready() ->void:
+	tier = 3
+
+func on_enemy_hit(damage : float) -> float:
+	return (damage + 20)
+"
+
+[resource]
+script = SubResource("GDScript_tjqx5")
+displayName = "Sharpness III"
+description = "Increase Damage Dealth by 20"
+tier = 3
+image = ExtResource("1_747sp")
+metadata/_custom_type_script = "uid://cqvpb6qkxqd4l"

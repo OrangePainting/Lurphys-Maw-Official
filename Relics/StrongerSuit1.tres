@@ -1,5 +1,7 @@
 [gd_resource type="Resource" format=3 uid="uid://c76b54guly8lk"]
 
+[ext_resource type="Texture2D" uid="uid://v5wa6vfur30x" path="res://Assets/art/enemies/mine.png" id="1_oebst"]
+
 [sub_resource type="GDScript" id="GDScript_its4n"]
 script/source = "extends Relic
 
@@ -11,4 +13,6 @@ func health_increase() -> float:
 script = SubResource("GDScript_its4n")
 displayName = "Stronger Suit I"
 description = "Increases max oxygen by 10"
+tier = 1
+image = ExtResource("1_oebst")
 metadata/_custom_type_script = "uid://cqvpb6qkxqd4l"

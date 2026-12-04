@@ -1,5 +1,7 @@
 [gd_resource type="Resource" format=3 uid="uid://btcq27jykvbpx"]
 
+[ext_resource type="Texture2D" uid="uid://v5wa6vfur30x" path="res://Assets/art/enemies/mine.png" id="1_rs8dc"]
+
 [sub_resource type="GDScript" id="GDScript_321ee"]
 script/source = "extends Relic
 
@@ -11,4 +13,6 @@ func on_enemy_hit(damage : float) -> float:
 script = SubResource("GDScript_321ee")
 displayName = "Sharpness I"
 description = "increases damage by 5"
+tier = 1
+image = ExtResource("1_rs8dc")
 metadata/_custom_type_script = "uid://cqvpb6qkxqd4l"
