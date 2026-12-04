@@ -33,6 +33,9 @@ func load_relics():
 func equip_relic(relic : String):
 	relics.append(relicsDict[relic])
 
+func remove_relic(relic: String):
+	relics.erase(relic)
+
 func print_relics() -> void:
 	for relic in relics:
 		print(relic.displayName)

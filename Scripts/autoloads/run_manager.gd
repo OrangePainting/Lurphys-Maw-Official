@@ -14,15 +14,19 @@ var player:Player = null
 var tier1chance := 0.5 #drop chance for tier 1 relics
 var tier2chance := 0.8 
 var tier3chance := 0.95
+var murphy_events := 4 #change for more implemented events
+var event_undoes = []     
 
 var UIManager: Node = null
 var how_far := 0
 var run_seed := -1
 var rooms_cleared := 0
 var saved_health := 100
-const base_murphy_chance := 0.25
+const base_murphy_chance := 1.0
 var cur_murphy_chance
 const murphy_chance_per_room := 0.05 #can be changed, just immutable
+var murphy_active := false
+var generic_weapon: Node = null
 
 signal scrap_changed(total: int)
 
@@ -79,15 +83,26 @@ func load_next_level():
 	if rooms_cleared==3:#basic relic drop and equip. Currently auto-equip. Could change for future but just use it smh we're like 1 week out
 		rooms_cleared = 0
 		generate_relic()
-	cur_murphy_chance += murphy_chance_per_room
-	murphys_event()
+	if !murphy_active:
+		cur_murphy_chance += murphy_chance_per_room
+		murphys_event()
+	else:
+		murphy_active = false
+		if event_undoes[0] != 0:
+			player.dash_max_charges += event_undoes[0]
+			event_undoes[0] = 0
+		if event_undoes[1] != 0:
+			generic_weapon.damage += event_undoes[1]
+			event_undoes[1] = 0
+		if event_undoes[3] != 0:
+			RelicManager.equip_relic(event_undoes[3])
+			event_undoes[3] = 0
 	root.load_scene.call_deferred(load("res://Scenes/LurphyLevel.tscn"))
 	#print("current: ", player.current_health)
 
 func add_scrap(amount: int) -> void:
 	scrap += amount
 	scrap_changed.emit(scrap)
-	#print("Scrap total: ", scrap) # temporary, delete once the HUD shows it
 
 func spend_scrap(amount: int) -> bool:
 	if amount > scrap:
@@ -104,11 +119,36 @@ func murphys_event() -> void:
 	var rand = randf()
 	if rand < cur_murphy_chance:
 		print("Murphy's Law Activated!")
-		#TODO: do murphy's law implementation
+		var rand_mur = randf()
+		if rand_mur < 1/murphy_events:
+			print("Less Dashes")
+			player.dash_max_charges -= 1 #changeable
+			event_undoes[0] = 1
+		elif rand_mur > 1/murphy_events && rand_mur < 2/murphy_events:
+			print("Less Damage")
+			generic_weapon.damager -= 5
+			event_undoes[1] = 5
+		elif rand_mur > 2/murphy_events && rand_mur < 3/murphy_events:
+			print("Take Damage")
+			player.current_health -= player.current_health/4 #strict vals can change
+		else:
+			print("Break relic")
+			if equippedRelics.is_empty():
+				print("Lucky!")
+			else:
+				var broken = randi_range(0, equippedRelics.size() -1)
+				event_undoes[3] = equippedRelics[broken].displayName #TODO: HOLY S I NEED TO STOP USING NUMBERS BUT NO TIME
+				RelicManager.remove_relic(equippedRelics[broken].displayName)
+				
 		cur_murphy_chance = base_murphy_chance
+		murphy_active = true
+	else:
+		event_undoes[3] = 0
+		murphy_active = false
 
 func _ready()->void:
 	cur_murphy_chance = base_murphy_chance
+	event_undoes.resize(murphy_events)
 	TieredRelics.append(Tier1Relics)
 	TieredRelics.append(Tier2Relics)
 	TieredRelics.append(Tier3Relics)
