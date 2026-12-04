@@ -44,7 +44,8 @@ var hit_stun: HitStun
 #endregion
 
 #region SFX
-const SFX_DASH: AudioStream = preload("res://Assets/audio/sfx/metal_pipe_falling.mp3");
+#const SFX_DASH: AudioStream = preload("res://Assets/audio/sfx/metal_pipe_falling.mp3");
+const SFX_MELEE_SWING: AudioStream = preload("res://Assets/audio/sfx/melee_swing.wav");
 #endregion
 
 #region BaseState
@@ -88,6 +89,8 @@ func _physics_process(delta: float) -> void:
 	
 	if Input.is_action_pressed("AttackPrimary") and primary_weapon != null:
 		if primary_weapon.attack(get_aim_direction()): primary_attacked.emit()
+		
+		SfxManagerSpatial.play_at_node(SFX_MELEE_SWING, self)
 	if Input.is_action_pressed("AttackSecondary") and can_use_secondary():
 		if secondary_weapon.attack(get_aim_direction()): secondary_attacked.emit()
 	

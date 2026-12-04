@@ -20,6 +20,10 @@ var holder: Node2D
 var aim_direction := Vector2.RIGHT
 var timer: = 0.0
 
+#region SFX
+const SFX_MELEE_HIT = preload("res://Assets/audio/sfx/melee_hit.wav")
+#endregion
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	damage = RelicManager.apply_enemy_hit(damage)
@@ -86,6 +90,10 @@ func on_attack_end() -> void:
 
 func _on_hitbox_body_entered(body: Node2D) -> void:
 	if body == holder: return # we can change this later if we don't want the player to be immune
+	
+	# play hit sound
+	SfxManagerSpatial.play_at_node(SFX_MELEE_HIT, body)
+	
 	if body.has_method("take_damage"):
 		var origin := holder.global_position if holder else global_position
 		body.take_damage(damage, origin.direction_to(body.global_position) * knockback)

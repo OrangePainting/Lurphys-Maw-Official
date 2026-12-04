@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://blc3oifj74eht"]
+[gd_scene format=3 uid="uid://8yvxo0yor5m0"]
 
 [ext_resource type="Script" uid="uid://b3lauo0tdkyij" path="res://root.gd" id="1_nmwl7"]
 [ext_resource type="PackedScene" uid="uid://c482h17qwnv50" path="res://Scenes/LurphyLevel.tscn" id="2_jy6sh"]

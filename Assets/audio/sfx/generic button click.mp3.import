@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c6rljruvnk0ry"
+path="res://.godot/imported/generic button click.mp3-0162ed5df6f8ad660f1e932efd01045b.mp3str"
+
+[deps]
+
+source_file="res://Assets/audio/sfx/generic button click.mp3"
+dest_files=["res://.godot/imported/generic button click.mp3-0162ed5df6f8ad660f1e932efd01045b.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

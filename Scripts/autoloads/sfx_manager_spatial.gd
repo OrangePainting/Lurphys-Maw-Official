@@ -118,6 +118,9 @@ func _physics_process(delta: float) -> void:
 		
 		var attached_node: Node = p.get_meta(&'attached_node')
 		
+		if attached_node == null:
+			continue
+		
 		if is_instance_valid(attached_node) and attached_node.is_inside_tree():
 			p.global_position = attached_node.global_position
 
