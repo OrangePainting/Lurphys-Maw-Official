@@ -10,7 +10,7 @@ const SCENES := {
 	"main_menu": "res://Scenes/main_menu.tscn",
 	"home_base": "res://Scenes/home_base.tscn",
 	"run": "res://Scenes/LurphyLevel.tscn",
-	"run_end": "res://Scenes/run_end.tscn", # haven't made this scene yet
+	"run_end": "res://Scenes/run_summary.tscn"
 }
 
 const MUSIC := {

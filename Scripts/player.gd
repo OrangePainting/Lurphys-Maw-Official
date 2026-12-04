@@ -53,19 +53,28 @@ var last_move_direction := Vector2.RIGHT
 #endregion
 
 #region PlayerFuncs
+var dead := false
+var upgrades_applied := false
+
+func _enter_tree() -> void:
+	if upgrades_applied: return
+	upgrades_applied = true
+	UpgradeApplier.apply_to(self) # applying the stats before _ready(), since we have dash charge holder stats for example
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	RunManager.player = self
 	max_health += RelicManager.apply_health_increase()
-	print("how_far: ", RunManager.how_far)
-	if RunManager.how_far == 1:
-		current_health = max_health
+	
+	if RunManager.in_run and RunManager.saved_health >= 0.0:
+		current_health = minf(RunManager.saved_health, max_health)
 	else:
-		current_health = RunManager.saved_health
+		current_health = max_health
+	
 	facing_angle = sprite.rotation
 	dash_charges = dash_max_charges
-	equip_primary(start_primary_weapon)
-	equip_secondary(start_secondary_weapon)
+	
+	apply_loadout()
 	hit_stun = HitStun.setup(self, sprite)
 	
 	# testing strafing
@@ -73,8 +82,9 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	#print(current_health)
-	check_die()
+	if not RunManager.in_run or dead: return
 	current_health -= oxyDecay * delta
+	check_die()
 
 func _physics_process(delta: float) -> void:
 	var input_direction := Input.get_vector("SwimLeft", "SwimRight", "SwimUp", "SwimDown")
@@ -161,6 +171,12 @@ func update_weapon_aim() -> void:
 	
 	weapon_container.rotation = get_aim_direction().angle()
 	weapon_container.scale.y = -1.0 if absf(weapon_container.rotation) > PI / 2.0 else 1.0
+
+func apply_loadout() -> void:
+	var primary_scene := WeaponCatalog.get_weapon_scene(SaveManager.loadout_primary)
+	var secondary_scene := WeaponCatalog.get_weapon_scene(SaveManager.loadout_secondary)
+	equip_primary(primary_scene if primary_scene else start_primary_weapon)
+	equip_secondary(secondary_scene if secondary_scene else start_secondary_weapon)
 #endregion
 
 #region Iframes
@@ -412,17 +428,22 @@ func set_oxyDecay(new_decay: float) -> void:
 
 func set_health(new_health: float) -> void:
 	current_health = clamp(new_health, 0, max_health)
+	check_die()
 	
 func get_health() -> float:
 	return current_health
  
 func check_die() -> void: 
+	if dead or not RunManager.in_run or current_health > 0.0: return
+	dead = true
+	RunManager.end_run("death")
 	if current_health <= 0: 
 		print("died")
 		RunManager.root.load_scene(load("res://Scenes/main_menu.tscn")) #TODO:mplement die mechanic here
  
 ## damage should be a positive health (calculation is current_health - damage)
 func hurt(damage: float, knockback := Vector2.ZERO) -> void:
+	if dead: return
 	if iframe_timer > 0.0: return
 	if secondary_weapon != null and secondary_weapon.prevent_damage(damage): return
 	if primary_weapon != null and primary_weapon.prevent_damage(damage): return

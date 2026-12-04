@@ -48,5 +48,6 @@ func finish(skipped := false) -> void:
 	if index >= 0 and index < steps.size(): steps[index].stop()
 	portal.enabled = true
 	SaveManager.tutorial_done = true
+	SaveManager.save_game()
 	finished.emit(skipped)
 	queue_free()
