@@ -17,6 +17,7 @@ const START_COLOR := Color(1, 1, 1, 1)
 const END_COLOR := Color(0, 0, 0, 1)
 const WATER_COLOR := Color(0, 0, 0, 0)
 const ENEMY_COLOR := Color(1, 0, 0, 1)
+const BOSS_COLOR := Color(1, 0, 1, 1)
 
 @export_group("Dimensions")
 @export var width := 256

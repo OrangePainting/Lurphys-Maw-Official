@@ -6,6 +6,9 @@ var spawnPos : Vector2
 var levelDimensions : Vector2
 @export var enemyMan : EnemyManager
 
+const BOSS_SCENE_PATH := "res://Scenes/Enemies/boss_placeholder.tscn"
+const MELEE_ENEMY_SCENE_PATH := "res://Scenes/Enemies/generic_melee_enemy.tscn"
+
 func update_level_to_levelres(levelRes : Level):
 	var mapping = levelRes.imgMapping
 	var newPattern : TileMapPattern = TileMapPattern.new()
@@ -23,6 +26,10 @@ func update_level_to_levelres(levelRes : Level):
 				Color(0.0, 0.0, 0.0, 1.0):
 					exitZoneArray.append(layer.map_to_local(Vector2(x, y)))
 				Color(1.0, 0.0, 0.0, 1.0):
-					enemyMan.spawn_enemy(load("res://Scenes/Enemies/generic_melee_enemy.tscn"), layer.map_to_local(Vector2(x,y)))
+					enemyMan.spawn_enemy(load(MELEE_ENEMY_SCENE_PATH), layer.map_to_local(Vector2(x,y)))
+				Color(1.0, 0, 1.0, 1.0):
+					var boss := enemyMan.spawn_enemy(load(BOSS_SCENE_PATH), layer.map_to_local(Vector2(x, y)))
+					boss.died.connect(RunManager.boss_defeated)
 	layer.set_pattern(Vector2i(0, 0), newPattern)
-	lurphyLevel.exitZoneCS.polygon = Geometry2D.convex_hull(exitZoneArray)
+	if not exitZoneArray.is_empty(): # i added this line for the boss levels specficially
+		lurphyLevel.exitZoneCS.polygon = Geometry2D.convex_hull(exitZoneArray)

@@ -8,6 +8,8 @@ class_name Level
 var imgMapping : ImageMapping
 @export var nextLevel : Level
 
+@export var is_boss := false # true if is boss level, and boss only exit condition is to defeat it
+
 # make a Level dataset from the image we give it
 static func image_to_level(image: Image) -> Level:
 	var level := Level.new()
