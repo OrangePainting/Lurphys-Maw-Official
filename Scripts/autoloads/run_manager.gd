@@ -1,6 +1,13 @@
 extends Node
 
+## state of the run happening right now
+
 const PROCGEN := preload("res://Levels/ProcGen/ProcGen.tscn")
+const LEVEL_SCENE := preload("res://Scenes/LurphyLevel.tscn")
+const RELIC_DROP_EVERY := 3
+const BOSS_ARENA_SIZE := Vector2i(64, 64) # in tiles? pixels? figure it out later
+
+signal scrap_changed(total: int)
 
 var currentLevel : Level
 var root : Root
@@ -10,22 +17,25 @@ var Tier2Relics: Array[Relic]
 var Tier3Relics: Array[Relic]
 var Tier4Relics: Array[Relic]
 var TieredRelics: Array[Array]
-var player:Player = null
+var player: Player = null
 var tier1chance := 0.5 #drop chance for tier 1 relics
 var tier2chance := 0.8 
 var tier3chance := 0.95
+
+var run_relics: Array[String] = [] # relics found this run, lost on death/quitting
+var relic_popup_pending := false # when a relic drops, show relic acquired
 
 var UIManager: Node = null
 var how_far := 0
 var run_seed := -1
 var rooms_cleared := 0
-var saved_health := 100
-
-signal scrap_changed(total: int)
+var saved_health := -1.0 # -1.0 means start at max health
 
 var scrap := 0
 
 var config: RunConfig
+var in_run := false
+var levels_cleared := 0
 
 func begin_run(run_config: RunConfig) -> void:
 	config = run_config
