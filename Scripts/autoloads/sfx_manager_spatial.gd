@@ -117,7 +117,9 @@ func _physics_process(delta: float) -> void:
 		if !p: continue
 		if !p.playing: continue
 		
-		var attached_node: Node = p.get_meta(&'attached_node')
+		
+		var attached_node: Node
+		if p and p.has_meta(&'attached_node') and attached_node: attached_node = p.get_meta(&'attached_node')
 		
 		if attached_node == null:
 			continue

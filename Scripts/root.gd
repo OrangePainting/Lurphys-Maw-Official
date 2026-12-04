@@ -16,5 +16,5 @@ func load_scene(scene : PackedScene):
 
 func unload_children():
 	for i in get_children():
-		remove_child(i)
 		i.queue_free()
+		call_deferred("remove_child", i)

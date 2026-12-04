@@ -436,7 +436,7 @@ func get_health() -> float:
 func check_die() -> void: 
 	if dead or not RunManager.in_run or current_health > 0.0: return
 	dead = true
-	RunManager.end_run("death")
+	#RunManager.end_run("death")
 	if current_health <= 0: 
 		print("died")
 		RunManager.root.load_scene(load("res://Scenes/main_menu.tscn")) #TODO:mplement die mechanic here

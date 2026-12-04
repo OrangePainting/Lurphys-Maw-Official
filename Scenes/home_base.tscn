@@ -77,12 +77,13 @@ color = Color(0, 0.5019608, 0.5019608, 1)
 [node name="UpgradeStation" parent="." unique_id=1955158050 instance=ExtResource("3_yfo80")]
 unique_name_in_owner = true
 position = Vector2(500, 450)
+prompt_text = "[Y on controller] Interact"
 
 [node name="RunPortal" parent="." unique_id=1234090924 instance=ExtResource("3_yfo80")]
 unique_name_in_owner = true
 position = Vector2(1200, 450)
 display_name = "Dive"
-prompt_text = "Start run"
+prompt_text = "[Y on controller] Start"
 color = Color(0.4, 0.9019608, 0.6, 1)
 
 [node name="TrainingDummy" parent="." unique_id=413412033 instance=ExtResource("6_76bdo")]
