@@ -37,14 +37,26 @@ var config: RunConfig
 var in_run := false
 var levels_cleared := 0
 
+var last_result: Dictionary = {} # at end of run, data for last result to be used for later
+
+
 func begin_run(run_config: RunConfig) -> void:
 	config = run_config
+	in_run = true
+	run_seed = randi()
 	how_far = 0
+	levels_cleared = 0
+	saved_health = -1.0
+	relic_popup_pending = false
 	scrap = 0
 	scrap_changed.emit(scrap)
-	run_seed = randi()
-	if config.start_level: currentLevel = config.start_level
-	else: currentLevel = generate_level()
+	
+	run_relics.clear()
+	equippedRelics.clear()
+	for relic in SaveManager.loadout_relics:
+		if relic != "": equippedRelics.append(relic)
+		
+	currentLevel = config.start_level if config.start_level else generate_level()
 
 func generate_level() -> Level:
 	var proc_gen := PROCGEN.instantiate() as CaveGenerator
@@ -55,6 +67,16 @@ func generate_level() -> Level:
 	how_far += 1
 	#print(how_far)
 	return Level.image_to_level(result)
+
+## placeholder boss level
+func make_boss_level() -> Level:
+	var img := Image.create(BOSS_ARENA_SIZE.x, BOSS_ARENA_SIZE.y, false, Image.FORMAT_RGB8)
+	img.fill(CaveGenerator.WATER_COLOR)
+	
+	for x in BOSS_ARENA_SIZE.x:
+		img.set_pixel(x, 0, CaveGenerator.WALL_COLOR)
+	
+	return null
 
 func generate_relic():
 	print("Relic dropped")
