@@ -114,6 +114,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	# for players which are tracking a node: move to track the node
 	for p in _players:
+		if !p: continue
 		if !p.playing: continue
 		
 		var attached_node: Node = p.get_meta(&'attached_node')
