@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://wk8aoavnqkrp" path="res://Scripts/level_manager.gd" id="4_jjvhh"]
 [ext_resource type="Texture2D" uid="uid://ch3olcp1u16gl" path="res://Assets/art/environment/Reef.png" id="4_kry3j"]
 [ext_resource type="PackedScene" uid="uid://cos8xnr64nkoc" path="res://Scenes/PlayerUI.tscn" id="5_1nusx"]
+[ext_resource type="PackedScene" path="res://Scenes/minimap.tscn" id="6_mmap"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_21xkr"]
 texture = ExtResource("4_kry3j")
@@ -128,6 +129,9 @@ position_smoothing_speed = 2.0
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="ExitZone" unique_id=1480571046]
 
 [node name="UILayer" type="CanvasLayer" parent="." unique_id=1604176815]
+
+[node name="Minimap" parent="UILayer" unique_id=631989257 node_paths=PackedStringArray("level") instance=ExtResource("6_mmap")]
+level = NodePath("../..")
 
 [node name="PlayerUI" parent="UILayer" unique_id=1677651346 node_paths=PackedStringArray("player", "stat_texts") instance=ExtResource("5_1nusx")]
 player = NodePath("../../Player")

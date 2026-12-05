@@ -44,6 +44,7 @@ animations = [{
 
 [node name="Area2D" type="Area2D" unique_id=1523319331]
 script = ExtResource("1_oduel")
+damage = 10
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1556441447]
 position = Vector2(1, 1)
@@ -54,6 +55,7 @@ texture_filter = 1
 position = Vector2(0, 4.7683716e-07)
 scale = Vector2(1.75, 1.78125)
 sprite_frames = SubResource("SpriteFrames_x1l4i")
+autoplay = "default"
 frame_progress = 0.958406
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=755175472]

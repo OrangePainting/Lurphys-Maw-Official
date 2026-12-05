@@ -42,6 +42,7 @@ size_flags_vertical = 8
 texture_normal = ExtResource("3_opfnp")
 texture_pressed = ExtResource("5_yhxw7")
 texture_hover = ExtResource("4_cp0ys")
+texture_focused = ExtResource("4_cp0ys")
 ignore_texture_size = true
 stretch_mode = 0
 
@@ -67,6 +68,7 @@ size_flags_vertical = 8
 texture_normal = ExtResource("7_trj04")
 texture_pressed = ExtResource("8_16hvj")
 texture_hover = ExtResource("9_vr1f0")
+texture_focused = ExtResource("9_vr1f0")
 ignore_texture_size = true
 stretch_mode = 0
 

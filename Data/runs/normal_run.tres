@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="RunConfig" format=3 uid="uid://tkme5ipxu0y6"]
+
+[ext_resource type="Script" uid="uid://iqdo73ikqbdh" path="res://Scripts/run/run_config.gd" id="1_l02nx"]
+
+[resource]
+script = ExtResource("1_l02nx")
+metadata/_custom_type_script = "uid://iqdo73ikqbdh"

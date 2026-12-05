@@ -4,7 +4,7 @@ extends Control
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	Start_Button.grab_focus()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -15,4 +15,4 @@ func _on_quit_pressed() -> void:
 
 func _on_start_pressed() -> void:
 	MusicManager.switch_to(&'jimbattleintro')
-	RunManager.start_run()
+	GameLoop.start_game()
