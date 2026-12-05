@@ -17,6 +17,7 @@ const START_COLOR := Color(1, 1, 1, 1)
 const END_COLOR := Color(0, 0, 0, 1)
 const WATER_COLOR := Color(0, 0, 0, 0)
 const ENEMY_COLOR := Color(1, 0, 0, 1)
+const BOSS_COLOR := Color(1, 0, 1, 1)
 
 @export_group("Dimensions")
 @export var width := 256
@@ -337,7 +338,7 @@ func place_enemies(rng: RandomNumberGenerator, start: int, end: int, dists: Arra
 		if not cell_has_space(index, enemy_min_open_space): continue
 		placed_enemies.append(index)
 	
-	print("placed %d enemies out of %d total" % [placed_enemies.size(), num_enemies])
+	#print("placed %d enemies out of %d total" % [placed_enemies.size(), num_enemies])
 	return placed_enemies
 
 # check to see if every cell within this cell's radius is water or not

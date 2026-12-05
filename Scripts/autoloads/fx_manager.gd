@@ -26,13 +26,15 @@ func _process(delta: float) -> void:
 	
 	var camera = get_viewport().get_camera_2d()
 	if camera == null: return
-	var jitter = Vector2(randf_range(-1.0, 1.0), randf_range(-1.0, 1.0))
+	var jitter = Vector2(randf_range(-3.0, 1.0), randf_range(-3.0, 1.0))
 	camera.offset = (jitter * SHAKE_MAX_OFFSET * shake_offset * shake_offset * shake_strength).round()
 
 func spawn_bubbles(position: Vector2) -> void:
 	var b = Bubbles.instantiate()
-	add_child(b)
 	b.position = position
+	add_child(b)
+	b.show()
+	
 
 func impact(stop: float, offset: float) -> void:
 	hit_stop(stop)
@@ -52,4 +54,4 @@ func hit_stop(duration: float) -> void:
 	if is_equal_approx(Engine.time_scale, HITSTOP_SCALE):
 		Engine.time_scale = 1.0
 
-func shake(offset: float) -> void: offset = maxf(offset, clampf(offset, 0.0, 1.0))
+func shake(offset: float) -> void: shake_offset = maxf(shake_offset, clampf(offset, 0.0, 1.0))

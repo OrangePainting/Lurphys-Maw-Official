@@ -13,8 +13,9 @@ func _ready() -> void:
 	levelRes = RunManager.currentLevel
 	levelMan.update_level_to_levelres(levelRes)
 	levelMan.lurphyLevel = self
-	camera.limit_right = levelMan.levelDimensions.x
-	camera.limit_bottom = levelMan.levelDimensions.y
+	RelicManager.apply_level_start()
+	camera.limit_right = int(levelMan.levelDimensions.x)
+	camera.limit_bottom = int(levelMan.levelDimensions.y)
 	camera.make_current()
 	camera.reset_smoothing.call_deferred()
 

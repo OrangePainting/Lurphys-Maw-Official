@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://ce3b225iy1plc"]
+
+[ext_resource type="Script" uid="uid://d2rpaksw7ivg8" path="res://Scripts/UI Scripts/run_summary.gd" id="1_hmhqj"]
+
+[node name="RunSummary" type="Control" unique_id=1059493000]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_hmhqj")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=131020944]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="ColorRect" unique_id=498853886]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect/CenterContainer" unique_id=1171267511]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Title" type="Label" parent="ColorRect/CenterContainer/VBoxContainer" unique_id=195241503]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Placeholder Title"
+
+[node name="Stats" type="Label" parent="ColorRect/CenterContainer/VBoxContainer" unique_id=1075794426]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Placeholder Stats"
+
+[node name="Coins" type="Label" parent="ColorRect/CenterContainer/VBoxContainer" unique_id=1203355238]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Placeholder Coins"
+
+[node name="Continue Button" type="Button" parent="ColorRect/CenterContainer/VBoxContainer" unique_id=151625163]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Continue"

@@ -116,10 +116,13 @@ func _physics_process(delta: float) -> void:
 	for p in _players:
 		if !p.playing: continue
 		
-		var attached_node: Node = p.get_meta(&'attached_node')
+		var attached_node = p.get_meta(&'attached_node', null)
+		if attached_node == null: continue
 		
 		if is_instance_valid(attached_node) and attached_node.is_inside_tree():
 			p.global_position = attached_node.global_position
+		else:
+			p.set_meta(&'attached_node', null)
 
 func _play(stream: AudioStream, attached_node: Node = null) -> SpatialSFX:
 	var player: AudioStreamPlayer2D = null
