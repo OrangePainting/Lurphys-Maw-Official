@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://dmlk10yr8nqbc"]
+
+[ext_resource type="Script" uid="uid://b3goira7es6pc" path="res://Scripts/tutorial/tutorial.gd" id="1_ka2pi"]
+[ext_resource type="PackedScene" uid="uid://c0nyktkkg1ebb" path="res://Scenes/tutorial_prompt.tscn" id="2_on4kn"]
+[ext_resource type="Script" uid="uid://c8aj3mg12ac2d" path="res://Scripts/tutorial/move_step.gd" id="3_70gml"]
+[ext_resource type="Script" uid="uid://dtsh7weusyyv" path="res://Scripts/tutorial/dash_step.gd" id="4_8va2t"]
+[ext_resource type="Script" uid="uid://c5oknjaspuvgg" path="res://Scripts/tutorial/primary_step.gd" id="5_8mnmb"]
+[ext_resource type="Script" uid="uid://bcpnpa67fms7q" path="res://Scripts/tutorial/secondary_step.gd" id="6_koko0"]
+[ext_resource type="PackedScene" uid="uid://bldqyl2lm55r" path="res://Scenes/Weapons/shield.tscn" id="7_70gml"]
+[ext_resource type="Script" uid="uid://b2p0cou7mu6k2" path="res://Scripts/tutorial/dummy_step.gd" id="7_lsb8r"]
+[ext_resource type="Script" uid="uid://cxk0wtpx6eyge" path="res://Scripts/tutorial/scrap_step.gd" id="8_ap3ea"]
+[ext_resource type="Script" uid="uid://da1bfx6yswnva" path="res://Scripts/tutorial/portal_step.gd" id="9_t6ver"]
+
+[node name="Tutorial" type="Node" unique_id=909673419 node_paths=PackedStringArray("prompt_ui")]
+script = ExtResource("1_ka2pi")
+prompt_ui = NodePath("TutorialPrompt")
+
+[node name="TutorialPrompt" parent="." unique_id=700559523 instance=ExtResource("2_on4kn")]
+
+[node name="MoveStep" type="Node" parent="." unique_id=1110263472]
+script = ExtResource("3_70gml")
+prompt = "Swim with {move}"
+metadata/_custom_type_script = "uid://c8aj3mg12ac2d"
+
+[node name="DashStep" type="Node" parent="." unique_id=1157183679]
+script = ExtResource("4_8va2t")
+prompt = "Dash with {Dash}"
+metadata/_custom_type_script = "uid://dtsh7weusyyv"
+
+[node name="PrimaryStep" type="Node" parent="." unique_id=708648311]
+script = ExtResource("5_8mnmb")
+prompt = "Attack with {AttackPrimary}"
+metadata/_custom_type_script = "uid://c5oknjaspuvgg"
+
+[node name="SecondaryStep" type="Node" parent="." unique_id=605466898]
+script = ExtResource("6_koko0")
+backup_weapon = ExtResource("7_70gml")
+prompt = "Use secondary with {AttackSecondary}"
+metadata/_custom_type_script = "uid://bcpnpa67fms7q"
+
+[node name="DummyStep" type="Node" parent="." unique_id=826290693]
+script = ExtResource("7_lsb8r")
+prompt = "Hit the dummy"
+metadata/_custom_type_script = "uid://b2p0cou7mu6k2"
+
+[node name="ScrapStep" type="Node" parent="." unique_id=1695603130]
+script = ExtResource("8_ap3ea")
+prompt = "Collect the scrap"
+metadata/_custom_type_script = "uid://cxk0wtpx6eyge"
+
+[node name="PortalStep" type="Node" parent="." unique_id=382169996]
+script = ExtResource("9_t6ver")
+prompt = "Enter the portal ({Interact})"
+metadata/_custom_type_script = "uid://da1bfx6yswnva"

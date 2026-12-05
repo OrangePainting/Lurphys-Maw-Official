@@ -1,6 +1,13 @@
 extends Node
 
+## state of the run happening right now
+
 const PROCGEN := preload("res://Levels/ProcGen/ProcGen.tscn")
+const LEVEL_SCENE := preload("res://Scenes/LurphyLevel.tscn")
+const RELIC_DROP_EVERY := 3
+const BOSS_ARENA_SIZE := Vector2i(64, 64) # in tiles? pixels? figure it out later
+
+signal scrap_changed(total: int)
 
 var currentLevel : Level
 var root : Root
@@ -10,26 +17,46 @@ var Tier2Relics: Array[Relic]
 var Tier3Relics: Array[Relic]
 var Tier4Relics: Array[Relic]
 var TieredRelics: Array[Array]
-var player:Player = null
+var player: Player = null
 var tier1chance := 0.5 #drop chance for tier 1 relics
 var tier2chance := 0.8 
 var tier3chance := 0.95
+
+var run_relics: Array[String] = [] # relics found this run, lost on death/quitting
+var relic_popup_pending := false # when a relic drops, show relic acquired
 
 var UIManager: Node = null
 var how_far := 0
 var run_seed := -1
 var rooms_cleared := 0
-var saved_health := 100
-
-signal scrap_changed(total: int)
+var saved_health := -1.0 # -1.0 means start at max health
 
 var scrap := 0
 
-func start_run() -> void:
-	how_far = 0
+var config: RunConfig
+var in_run := false
+var levels_cleared := 0
+
+var last_result: Dictionary = {} # at end of run, data for last result to be used for later
+
+
+func begin_run(run_config: RunConfig) -> void:
+	config = run_config
+	in_run = true
 	run_seed = randi()
-	currentLevel = generate_level()
-	root.load_scene.call_deferred(load("res://Scenes/LurphyLevel.tscn"))
+	how_far = 0
+	levels_cleared = 0
+	saved_health = -1.0
+	relic_popup_pending = false
+	scrap = 0
+	scrap_changed.emit(scrap)
+	
+	run_relics.clear()
+	equippedRelics.clear()
+	for relic in SaveManager.loadout_relics:
+		if relic != "": equippedRelics.append(relic)
+		
+	currentLevel = config.start_level if config.start_level else generate_level()
 
 func generate_level() -> Level:
 	var proc_gen := PROCGEN.instantiate() as CaveGenerator
@@ -40,6 +67,21 @@ func generate_level() -> Level:
 	how_far += 1
 	#print(how_far)
 	return Level.image_to_level(result)
+
+## placeholder boss level
+func make_boss_level() -> Level:
+	var img := Image.create(BOSS_ARENA_SIZE.x, BOSS_ARENA_SIZE.y, false, Image.FORMAT_RGB8)
+	img.fill(CaveGenerator.WATER_COLOR)
+	
+	for x in BOSS_ARENA_SIZE.x:
+		img.set_pixel(x, 0, CaveGenerator.WALL_COLOR)
+		img.set_pixel(x, BOSS_ARENA_SIZE.y - 1, CaveGenerator.WALL_COLOR)
+	
+	for y in BOSS_ARENA_SIZE.y:
+		img.set_pixel(0, y, CaveGenerator.WALL_COLOR)
+		img.set_pixel(BOSS_ARENA_SIZE.x - 1, 0, CaveGenerator.WALL_COLOR)
+	
+	return null
 
 func generate_relic():
 	print("Relic dropped")

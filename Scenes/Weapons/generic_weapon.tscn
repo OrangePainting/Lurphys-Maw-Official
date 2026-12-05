@@ -1,24 +1,57 @@
 [gd_scene format=3 uid="uid://c0j2l4smleg1y"]
 
 [ext_resource type="Script" uid="uid://dn03o6tyyk4of" path="res://Scripts/Weapons/generic_weapon.gd" id="1_oi11b"]
-[ext_resource type="Texture2D" uid="uid://duff75mie6gp" path="res://icon.svg" id="2_0tbcg"]
+[ext_resource type="Texture2D" uid="uid://dthnqieqlh8fv" path="res://Assets/art/player/knife_sheet.png" id="2_oi11b"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_li6ia"]
-size = Vector2(76, 26)
+size = Vector2(76, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0tbcg"]
+atlas = ExtResource("2_oi11b")
+region = Rect2(0, 0, 48, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_scr5r"]
+atlas = ExtResource("2_oi11b")
+region = Rect2(48, 0, 48, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4mqi8"]
+atlas = ExtResource("2_oi11b")
+region = Rect2(96, 0, 48, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ey7dq"]
+atlas = ExtResource("2_oi11b")
+region = Rect2(144, 0, 48, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aa6m1"]
+atlas = ExtResource("2_oi11b")
+region = Rect2(192, 0, 48, 30)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_li6ia"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_0tbcg")
+"texture": SubResource("AtlasTexture_0tbcg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_scr5r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4mqi8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ey7dq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aa6m1")
 }],
 "loop": 0,
 "name": &"default",
-"speed": 5.0
+"speed": 12.0
 }]
 
 [node name="Generic Weapon" type="Node2D" unique_id=530717815]
 script = ExtResource("1_oi11b")
+attack_duration = 0.41
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=1257751927]
 unique_name_in_owner = true
@@ -27,7 +60,11 @@ unique_name_in_owner = true
 shape = SubResource("RectangleShape2D_li6ia")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1584208292]
-scale = Vector2(0.56249994, 0.15625)
+position = Vector2(15.410169, -10.2562685)
+rotation = 1.5707964
+scale = Vector2(1.6273446, 1.6273446)
 sprite_frames = SubResource("SpriteFrames_li6ia")
+frame = 4
+frame_progress = 1.0
 
 [connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]

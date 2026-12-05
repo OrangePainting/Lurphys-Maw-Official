@@ -31,8 +31,11 @@ func _process(delta: float) -> void:
 
 func spawn_bubbles(position: Vector2) -> void:
 	var b = Bubbles.instantiate()
-	add_child(b)
 	b.position = position
+	add_child(b)
+	get_tree().create_timer(0.1).timeout
+	b.show()
+	
 
 func impact(stop: float, offset: float) -> void:
 	hit_stop(stop)

@@ -169,7 +169,9 @@ stat_texts = [NodePath("StatsMenu/StatsHolder/Stat1"), NodePath("StatsMenu/Stats
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_bottom = 20.0
+offset_left = -1.0
+offset_right = 1.0
+offset_bottom = 60.0
 grow_horizontal = 2
 
 [node name="HealthBarHolder" type="MarginContainer" parent="health + scrap" unique_id=1882935089]
@@ -180,7 +182,7 @@ mouse_filter = 2
 
 [node name="Health Bar" type="TextureProgressBar" parent="health + scrap/HealthBarHolder" unique_id=2102407821]
 custom_minimum_size = Vector2(150, 30)
-custom_maximum_size = Vector2(150, 30)
+custom_maximum_size = Vector2(300, 60)
 layout_mode = 2
 step = 0.01
 value = 100.0

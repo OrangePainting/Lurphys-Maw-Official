@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://b1fu0yky4vi3m"]
+
+[ext_resource type="PackedScene" uid="uid://cel2ti3mg1krf" path="res://Scenes/Enemies/generic_melee_enemy.tscn" id="1_1w36r"]
+
+[node name="GenericEnemy" unique_id=397981035 instance=ExtResource("1_1w36r")]
+scale = Vector2(2.5, 2.5)
+max_health = 600.0
+knockback_strength = 0.0
+
+[node name="MeleeAttack" parent="StateMachine" parent_id_path=PackedInt32Array(1653754808) index="2" unique_id=477140740]
+damage = 30.0
+dash_range = 400.0
+melee_range = 175.0

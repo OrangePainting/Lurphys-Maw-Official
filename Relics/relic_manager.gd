@@ -31,6 +31,9 @@ func load_relics():
 
 ## Equips the relic with the display name [param relic] for the current run.
 func equip_relic(relic : String):
+	if not relicsDict.has(relic):
+		push_warning("unknown relic")
+		return
 	relics.append(relicsDict[relic])
 
 func print_relics() -> void:
@@ -51,7 +54,7 @@ func apply_damage_taken(damage : float) -> float:
 		cur = relic.on_damage_taken(damage)
 		if cur < min:
 			min = cur
-	return min
+	return maxf(min, 0.0)
 
 ## Passes [param damage] through [method Relic.on_enemy_hit] on every equipped relic and returns the
 ## damage the enemy should take.
