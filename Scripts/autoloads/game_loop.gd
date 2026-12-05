@@ -14,10 +14,10 @@ const SCENES := {
 }
 
 const MUSIC := {
-	"main_menu": "",
+	"main_menu": "main_menu",
 	"home_base": "jimbattleintro",
 	"tutorial": "jimbattleintro",
-	"run": "jimbattleintro",
+	"run": "battle",
 	"run_end": "jimbattleintro" # change these later to other songs, I am using jimbattleintro as a placeholder cuz it works and it's good
 }
 

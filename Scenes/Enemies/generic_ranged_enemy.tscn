@@ -2,14 +2,120 @@
 
 [ext_resource type="PackedScene" uid="uid://dw2disphs2eot" path="res://Scenes/Enemies/generic_enemy.tscn" id="1_6ktyy"]
 [ext_resource type="Script" uid="uid://dg7rew3suh2lx" path="res://Scripts/state_machine 2/ranged_attack_state.gd" id="2_8xkex"]
+[ext_resource type="Texture2D" uid="uid://brbfiwnp124cr" path="res://Assets/art/enemies/fish.png" id="2_oufg7"]
 [ext_resource type="PackedScene" uid="uid://bj1beo7kt2myc" path="res://Scenes/bullet.tscn" id="3_j2d70"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_twp4e"]
+atlas = ExtResource("2_oufg7")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_apwc1"]
+atlas = ExtResource("2_oufg7")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yrs1g"]
+atlas = ExtResource("2_oufg7")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1llto"]
+atlas = ExtResource("2_oufg7")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7i8no"]
+atlas = ExtResource("2_oufg7")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oufg7"]
+atlas = ExtResource("2_oufg7")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eke2t"]
+atlas = ExtResource("2_oufg7")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_84ise"]
+atlas = ExtResource("2_oufg7")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ynibx"]
+atlas = ExtResource("2_oufg7")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ftyhn"]
+atlas = ExtResource("2_oufg7")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_max8k"]
+atlas = ExtResource("2_oufg7")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wh0b7"]
+atlas = ExtResource("2_oufg7")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_84ise"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_twp4e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_apwc1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yrs1g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1llto")
+}],
+"loop": 0,
+"name": &"attack",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7i8no")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oufg7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eke2t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_84ise")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ynibx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ftyhn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_max8k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wh0b7")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 14.0
+}]
 
 [node name="GenericEnemy" unique_id=397981035 instance=ExtResource("1_6ktyy")]
 max_health = 65.0
 
 [node name="AnimatedSprite2D" parent="." index="0" unique_id=342215696]
-frame = 4
-frame_progress = 0.97307724
+sprite_frames = SubResource("SpriteFrames_84ise")
+animation = &"idle"
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=1342736564]
+position = Vector2(0, 0)
 
 [node name="Walk" parent="StateMachine" parent_id_path=PackedInt32Array(1653754808) index="1" unique_id=1108984586]
 attack_range = 300.0
@@ -23,4 +129,4 @@ muzzle = NodePath("../../Muzzle")
 bullet_scene = ExtResource("3_j2d70")
 
 [node name="Muzzle" type="Marker2D" parent="." index="5" unique_id=1665100626]
-position = Vector2(47, -4)
+position = Vector2(40, 0)

@@ -417,8 +417,8 @@ func test_strafe() -> void:
 #endregion
 
 #region Health
-var max_health: float = 100
-var current_health: float = 100
+var max_health: float = 150
+var current_health: float = 150
 
 func get_oxyDecay() -> float:
 	return oxyDecay
@@ -439,7 +439,7 @@ func check_die() -> void:
 	#RunManager.end_run("death")
 	if current_health <= 0: 
 		print("died")
-		RunManager.root.load_scene(load("res://Scenes/main_menu.tscn")) #TODO:mplement die mechanic here
+		RunManager.root.load_scene(load("res://Scenes/main_menu.tscn")) #TODO:implement die mechanic here
  
 ## damage should be a positive health (calculation is current_health - damage)
 func hurt(damage: float, knockback := Vector2.ZERO) -> void:
