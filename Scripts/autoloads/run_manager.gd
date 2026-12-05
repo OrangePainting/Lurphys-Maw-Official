@@ -23,6 +23,10 @@ var tier2chance := 0.8
 var tier3chance := 0.95
 var murphy_events := 4 #change for more implemented events
 var event_undoes = []     
+var cur_murphy_chance
+var base_murphy_chance := 0.25
+var murphy_active := false
+var generic_weapon: Weapon = null
 
 var run_relics: Array[String] = [] # relics found this run, lost on death/quitting
 var relic_popup_pending := false # when a relic drops, show relic acquired
@@ -115,7 +119,7 @@ func load_next_level():
 	saved_health = player.current_health
 	
 	if levels_cleared % RELIC_DROP_EVERY == 0: generate_relic()
-
+	murphys_event()
 	GameLoop.goto("run", advance_level)
 	#print("current: ", player.current_health)
 
@@ -179,7 +183,8 @@ func reset_run(start: Level) -> void:
 	scrap = 0
 
 func murphys_event() -> void:
-	var rand = randf()
+	var rand = randi_range(0, murphy_events-1)
+	#TODO: change to work
 	if rand < cur_murphy_chance:
 		print("Murphy's Law Activated!")
 		var rand_mur = randf()
