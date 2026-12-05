@@ -3,7 +3,7 @@ extends Node
 ## state of the run happening right now
 
 const PROCGEN := preload("res://Levels/ProcGen/ProcGen.tscn")
-const LEVEL_SCENE := preload("res://Scenes/LurphyLevel.tscn")
+const LEVEL_SCENE := "res://Scenes/LurphyLevel.tscn"
 const RELIC_DROP_EVERY := 3
 const BOSS_ARENA_SIZE := Vector2i(64, 64) # in tiles? pixels? figure it out later
 
@@ -81,7 +81,13 @@ func make_boss_level() -> Level:
 		img.set_pixel(0, y, CaveGenerator.WALL_COLOR)
 		img.set_pixel(BOSS_ARENA_SIZE.x - 1, 0, CaveGenerator.WALL_COLOR)
 	
-	return null
+	img.set_pixel(8, floori(BOSS_ARENA_SIZE.y / 2.0), CaveGenerator.START_COLOR)
+	img.set_pixel(BOSS_ARENA_SIZE.x - 12, floori(BOSS_ARENA_SIZE.y / 2.0), CaveGenerator.BOSS_COLOR)
+	
+	var level := Level.image_to_level(img)
+	level.is_boss = true
+	
+	return level
 
 func generate_relic():
 	print("Relic dropped")
@@ -92,18 +98,22 @@ func generate_relic():
 	if rand1 > tier3chance:
 		rand2 = randi_range(0, TieredRelics[3].size()-1)
 		RelicManager.equip_relic(TieredRelics[3][rand2].displayName)
+		run_relics.append(TieredRelics[3][rand2].displayName)
 		UIManager.setItem(((equippedRelics.size()-1) % 4), TieredRelics[3][rand2].image, TieredRelics[3][rand2].description)
 	elif rand1 > tier2chance && rand1 < tier3chance:
 		rand2 = randi_range(0, TieredRelics[2].size()-1)
 		RelicManager.equip_relic(TieredRelics[2][rand2].displayName)
+		run_relics.append(TieredRelics[3][rand2].displayName)
 		UIManager.setItem(((equippedRelics.size()-1) % 4), TieredRelics[2][rand2].image, TieredRelics[2][rand2].description)
 	elif rand1 > tier1chance && rand1 < tier2chance:
 		rand2 = randi_range(0, TieredRelics[1].size()-1)
 		RelicManager.equip_relic(TieredRelics[1][rand2].displayName)
+		run_relics.append(TieredRelics[3][rand2].displayName)
 		UIManager.setItem(((equippedRelics.size()-1) % 4), TieredRelics[1][rand2].image, TieredRelics[1][rand2].description)
 	else :
 		rand2 = randi_range(0, TieredRelics[0].size()-1)
 		RelicManager.equip_relic(TieredRelics[0][rand2].displayName)
+		run_relics.append(TieredRelics[3][rand2].displayName)
 		UIManager.setItem(((equippedRelics.size()-1) % 4), TieredRelics[0][rand2].image, TieredRelics[0][rand2].description)
 	RelicManager.print_relics()
 	print("rand2: ", rand2)
@@ -111,24 +121,66 @@ func generate_relic():
 func load_next_level():
 	#if currentLevel.nextLevel == null:
 		#return # TODO: add winscreen scene / homebase scene here
-	currentLevel = currentLevel.nextLevel if currentLevel.nextLevel else generate_level()
+	if not in_run or currentLevel.is_boss: return
+	
+	levels_cleared += 1
 	saved_health = player.current_health
-	#print("saved: ", saved_health)
-	rooms_cleared+=1
-	if rooms_cleared==3:#basic relic drop and equip. Currently auto-equip. Could change for future but just use it smh we're like 1 week out
-		rooms_cleared = 0
-		generate_relic()
-	root.load_scene.call_deferred(load("res://Scenes/LurphyLevel.tscn"))
+	
+	if levels_cleared % RELIC_DROP_EVERY == 0: generate_relic()
+	
+	if levels_cleared >= config.max_depth:
+		currentLevel = make_boss_level()
+	elif currentLevel.nextLevel:
+		currentLevel = currentLevel.nextLevel
+	else:
+		currentLevel.generate_level()
+
+	root.load_scene.call_deferred(load(LEVEL_SCENE))
 	#print("current: ", player.current_health)
+
+func boss_defeated() -> void:
+	if not in_run: return
+	await get_tree().create_timer(1.5).timeout
+	end_run("win")
+
+func end_run(reason: String) -> void:
+	if not in_run: return
+	in_run = false
+	
+	var rate := config.save_scrap_rate(reason)
+	var new_coins := floori(scrap * config.scrap_conversion_rate * rate)
+	SaveManager.add_coins(new_coins)
+	
+	var relics_got := 0
+	if reason == "win":
+		for relic_name in run_relics: SaveManager.add_relic(relic_name)
+		relics_got = run_relics.size()
+	
+	last_result = {
+		"reason": reason,
+		"levels_cleared": levels_cleared,
+		"max_depth": config.max_depth,
+		"scrap": scrap,
+		"rate": rate,
+		"coins": new_coins,
+		"relics_found": run_relics.size(),
+		"relics_got": relics_got,
+	}
+	
+	scrap = 0
+	scrap_changed.emit(scrap)
+	equippedRelics.clear()
+	run_relics.clear()
+	saved_health = -1.0
+	SaveManager.save_game()
+	GameLoop.goto("run_end")
 
 func add_scrap(amount: int) -> void:
 	scrap += amount
 	scrap_changed.emit(scrap)
-	#print("Scrap total: ", scrap) # temporary, delete once the HUD shows it
 
 func spend_scrap(amount: int) -> bool:
-	if amount > scrap:
-		return false
+	if amount > scrap: return false
 	scrap -= amount
 	scrap_changed.emit(scrap)
 	return true
