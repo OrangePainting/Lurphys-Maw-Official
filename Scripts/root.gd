@@ -12,9 +12,10 @@ func _ready() -> void:
 
 func load_scene(scene : PackedScene):
 	unload_children()
-	add_child(scene.instantiate())
+	currentScene = scene.instantiate()
+	add_child(currentScene)
 
 func unload_children():
 	for i in get_children():
+		remove_child(i)
 		i.queue_free()
-		call_deferred("remove_child", i)
