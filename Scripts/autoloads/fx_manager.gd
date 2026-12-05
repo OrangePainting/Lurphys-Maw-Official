@@ -33,7 +33,6 @@ func spawn_bubbles(position: Vector2) -> void:
 	var b = Bubbles.instantiate()
 	b.position = position
 	add_child(b)
-	get_tree().create_timer(0.1).timeout
 	b.show()
 	
 
@@ -55,4 +54,4 @@ func hit_stop(duration: float) -> void:
 	if is_equal_approx(Engine.time_scale, HITSTOP_SCALE):
 		Engine.time_scale = 1.0
 
-func shake(offset: float) -> void: offset = maxf(offset, clampf(offset, 0.0, 1.0))
+func shake(offset: float) -> void: shake_offset = maxf(shake_offset, clampf(offset, 0.0, 1.0))

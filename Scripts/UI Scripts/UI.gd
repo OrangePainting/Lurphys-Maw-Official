@@ -68,14 +68,7 @@ func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("Pause"):
 		pauseMenu()
 	#TODO: update for better placement of script/less hard coded
-	if Input.is_action_just_pressed("Active 1"):
-		use_Item(1, true) #hard coded destroyed, when relics fully implemented please update
-	if Input.is_action_just_pressed("Active 2"):
-		use_Item(2, true)
-	if Input.is_action_just_pressed("Active 3"):
-		use_Item(3, true)
-	if Input.is_action_just_pressed("Active 4"):
-		use_Item(4, true)
+	for i in 4: if Input.is_action_just_pressed("Active %d" % (i + 1)): use_Item(i, true)
 	if drop_text_shown:
 		timer = timer + delta
 		if timer >= 1.0: #edit for time I'm too lazy to make it export

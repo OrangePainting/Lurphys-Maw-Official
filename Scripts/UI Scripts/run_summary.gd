@@ -27,7 +27,7 @@ func _ready() -> void:
 				  Relics kept: %d / %d" % [
 		result.get("levels_cleared", 0), result.get("max_depth", 0),
 		result.get("scrap", 0), roundi(result.get("rate", 0.0) * 100.0),
-		result.get("relics_kept", 0), result.get("relics_found", 0),
+		result.get("relics_got", 0), result.get("relics_found", 0),
 	]
 	coins.text = "%d coins (total: %d)" % [result.get("coins", 0), SaveManager.coins]
 	

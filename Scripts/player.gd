@@ -99,9 +99,9 @@ func _physics_process(delta: float) -> void:
 	contact_timer = maxf(contact_timer - delta, 0.0)
 	
 	if Input.is_action_just_pressed("AttackPrimary") and primary_weapon != null:
-		if primary_weapon.attack(get_aim_direction()): primary_attacked.emit()
-		
-		SfxManagerSpatial.play_at_node(SFX_MELEE_SWING, self) # still has a bug where you hear the sound but the weappon doesn't happen
+		if primary_weapon.attack(get_aim_direction()):
+			primary_attacked.emit()
+			SfxManagerSpatial.play_at_node(SFX_MELEE_SWING, self)
 	if Input.is_action_just_pressed("AttackSecondary") and can_use_secondary():
 		if secondary_weapon.attack(get_aim_direction()): secondary_attacked.emit()
 	
@@ -436,10 +436,7 @@ func get_health() -> float:
 func check_die() -> void: 
 	if dead or not RunManager.in_run or current_health > 0.0: return
 	dead = true
-	#RunManager.end_run("death")
-	if current_health <= 0: 
-		print("died")
-		RunManager.root.load_scene(load("res://Scenes/main_menu.tscn")) #TODO:implement die mechanic here
+	RunManager.end_run("death")
  
 ## damage should be a positive health (calculation is current_health - damage)
 func hurt(damage: float, knockback := Vector2.ZERO) -> void:

@@ -54,7 +54,7 @@ func begin_run(run_config: RunConfig) -> void:
 	run_relics.clear()
 	equippedRelics.clear()
 	for relic in SaveManager.loadout_relics:
-		if relic != "": equippedRelics.append(relic)
+		if relic != "": RelicManager.equip_relic(relic)
 		
 	currentLevel = config.start_level if config.start_level else generate_level()
 
@@ -70,7 +70,7 @@ func generate_level() -> Level:
 
 ## placeholder boss level
 func make_boss_level() -> Level:
-	var img := Image.create(BOSS_ARENA_SIZE.x, BOSS_ARENA_SIZE.y, false, Image.FORMAT_RGB8)
+	var img := Image.create(BOSS_ARENA_SIZE.x, BOSS_ARENA_SIZE.y, false, Image.FORMAT_RGBA8)
 	img.fill(CaveGenerator.WATER_COLOR)
 	
 	for x in BOSS_ARENA_SIZE.x:
@@ -79,7 +79,7 @@ func make_boss_level() -> Level:
 	
 	for y in BOSS_ARENA_SIZE.y:
 		img.set_pixel(0, y, CaveGenerator.WALL_COLOR)
-		img.set_pixel(BOSS_ARENA_SIZE.x - 1, 0, CaveGenerator.WALL_COLOR)
+		img.set_pixel(BOSS_ARENA_SIZE.x - 1, y, CaveGenerator.WALL_COLOR)
 	
 	img.set_pixel(8, floori(BOSS_ARENA_SIZE.y / 2.0), CaveGenerator.START_COLOR)
 	img.set_pixel(BOSS_ARENA_SIZE.x - 12, floori(BOSS_ARENA_SIZE.y / 2.0), CaveGenerator.BOSS_COLOR)
@@ -91,52 +91,39 @@ func make_boss_level() -> Level:
 
 func generate_relic():
 	print("Relic dropped")
-	var rand1 = randf()
-	print("rand1: ", rand1)
-	var rand2: int
-	UIManager.relic_text()
-	if rand1 > tier3chance:
-		rand2 = randi_range(0, TieredRelics[3].size()-1)
-		RelicManager.equip_relic(TieredRelics[3][rand2].displayName)
-		run_relics.append(TieredRelics[3][rand2].displayName)
-		UIManager.setItem(((equippedRelics.size()-1) % 4), TieredRelics[3][rand2].image, TieredRelics[3][rand2].description)
-	elif rand1 > tier2chance && rand1 < tier3chance:
-		rand2 = randi_range(0, TieredRelics[2].size()-1)
-		RelicManager.equip_relic(TieredRelics[2][rand2].displayName)
-		run_relics.append(TieredRelics[3][rand2].displayName)
-		UIManager.setItem(((equippedRelics.size()-1) % 4), TieredRelics[2][rand2].image, TieredRelics[2][rand2].description)
-	elif rand1 > tier1chance && rand1 < tier2chance:
-		rand2 = randi_range(0, TieredRelics[1].size()-1)
-		RelicManager.equip_relic(TieredRelics[1][rand2].displayName)
-		run_relics.append(TieredRelics[3][rand2].displayName)
-		UIManager.setItem(((equippedRelics.size()-1) % 4), TieredRelics[1][rand2].image, TieredRelics[1][rand2].description)
-	else :
-		rand2 = randi_range(0, TieredRelics[0].size()-1)
-		RelicManager.equip_relic(TieredRelics[0][rand2].displayName)
-		run_relics.append(TieredRelics[3][rand2].displayName)
-		UIManager.setItem(((equippedRelics.size()-1) % 4), TieredRelics[0][rand2].image, TieredRelics[0][rand2].description)
-	RelicManager.print_relics()
-	print("rand2: ", rand2)
+	
+	var roll = randf()
+	print("roll: ", roll)
+	var tier := 3 if roll > tier3chance else 2 if roll > tier2chance else 1 if roll > tier1chance else 0
+	
+	while tier > 0 and TieredRelics[tier].is_empty(): tier -= 1
+	if TieredRelics[tier].is_empty(): return
+	var relic: Relic = TieredRelics[tier].pick_random()
+	RelicManager.equip_relic(relic.displayName)
+	run_relics.append(relic.displayName)
+	relic_popup_pending = true
 
 func load_next_level():
 	#if currentLevel.nextLevel == null:
 		#return # TODO: add winscreen scene / homebase scene here
+	if GameLoop.is_busy(): return
 	if not in_run or currentLevel.is_boss: return
 	
 	levels_cleared += 1
 	saved_health = player.current_health
 	
 	if levels_cleared % RELIC_DROP_EVERY == 0: generate_relic()
-	
+
+	GameLoop.goto("run", advance_level)
+	#print("current: ", player.current_health)
+
+func advance_level() -> void:
 	if levels_cleared >= config.max_depth:
 		currentLevel = make_boss_level()
 	elif currentLevel.nextLevel:
 		currentLevel = currentLevel.nextLevel
 	else:
-		currentLevel.generate_level()
-
-	root.load_scene.call_deferred(load(LEVEL_SCENE))
-	#print("current: ", player.current_health)
+		currentLevel = generate_level()
 
 func boss_defeated() -> void:
 	if not in_run: return

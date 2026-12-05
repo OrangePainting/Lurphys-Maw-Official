@@ -48,25 +48,14 @@ func apply_level_start():
 ## Passes [param damage] through [method Relic.on_damage_taken] on every equipped relic and returns
 ## the damage the player should take.
 func apply_damage_taken(damage : float) -> float:
-	var min: float = damage
-	var cur: float = damage
-	for relic in relics:
-		cur = relic.on_damage_taken(damage)
-		if cur < min:
-			min = cur
-	return maxf(min, 0.0)
+	for relic in relics: damage = relic.on_damage_taken(damage)
+	return maxf(damage, 0.0)
 
 ## Passes [param damage] through [method Relic.on_enemy_hit] on every equipped relic and returns the
 ## damage the enemy should take.
 func apply_enemy_hit(damage : float) -> float:
-	var max:float = damage
-	var cur:float = damage
-	for relic in relics:
-		cur = relic.on_enemy_hit(damage)
-		if cur > max:
-			max = cur
-		#print(relic.displayName, " ", max)
-	return max
+	for relic in relics: damage = relic.on_enemy_hit(damage)
+	return maxf(damage, 0.0)
 
 func apply_health_increase() ->float:
 	var total: float = 0
