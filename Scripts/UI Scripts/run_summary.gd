@@ -19,11 +19,15 @@ const INPUT_DELAY := 0.5
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	# TODO: change runmanager code to only hold the run's information, and get the result from there
-	var result = null #:= RunManager.last_result
+	var result: Dictionary = RunManager.last_result
 	title.text = TITLES.get(result.get("reason", ""), "Run over")
-	stats.text = "Levels cleared: %d / %d\nScrap collected: %d\nCoins brought back: %d" % [
+	stats.text = "Levels cleared: %d / %d\n
+				  Scrap collected: %d\n
+				  Scrap kept: %d%%\n
+				  Relics kept: %d / %d" % [
 		result.get("levels_cleared", 0), result.get("max_depth", 0),
-		result.get("scrap", 0), result.get("rate", 0.0) * 100.0
+		result.get("scrap", 0), roundi(result.get("rate", 0.0) * 100.0),
+		result.get("relics_kept", 0), result.get("relics_found", 0),
 	]
 	coins.text = "%d coins (total: %d)" % [result.get("coins", 0), SaveManager.coins]
 	

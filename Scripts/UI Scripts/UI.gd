@@ -18,6 +18,9 @@ var num_scrap = 0;
 var timer := 0.0
 var drop_text_shown = false
 
+var abandon_first_click := false
+@onready var abandon_text: RichTextLabel = $PauseMenu/MenuHolder/MainMenu/MenuText
+
 @export var RelicText: RichTextLabel
 @export var health: float = 100
 @export var player: Node #TODO: change. Need a global so UI can know how much health the player has.
@@ -30,14 +33,31 @@ func _ready() -> void:
 	num_scrap = RunManager.scrap
 	RunManager.UIManager = self
 	set_scrap(num_scrap)
+	
+	health_bar.max_value = player.max_health
+	health_bar.value = player.current_health
 	health = player.current_health
 	print("UI health: ", health)
-	health_bar.max_value = health
-	health_bar.value = health
+	
 	pause_menu.hide()
 	stats_menu.hide()
 	settings_menu.hide()
+	abandon_text.text = "Abandon Run"
+	sync_relics()
 
+func sync_relics() -> void:
+	var shown_relics := mini(RunManager.equippedRelics.size(), itemButtons.size())
+	for i in shown_relics:
+		var relic: Relic = RunManager.equippedRelics[i]
+		setItem(i, relic.image, relic.description)
+	
+	if RunManager.relic_popup_pending:
+		RunManager.relic_popup_pending = false
+		relic_text()
+
+func cancel_abandon() -> void:
+	abandon_first_click = false
+	abandon_text.text = "Abandon Run"
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -73,11 +93,11 @@ func pauseMenu() -> void:
 		stats_menu.hide()
 		settings_menu.hide()
 		Engine.time_scale = 1
-	
+		cancel_abandon()
 	else:
 		paused = true
 		pause_menu.show()
-		Engine.time_scale = 0	
+		Engine.time_scale = 0
 
 #sets the item the player holds. Needs all components. Call as integration of the relic system
 func setItem(itemNumber : int, sprite : Texture2D, brief_desc : String) -> void:
@@ -95,17 +115,22 @@ func getWeapon() -> Texture2D:
 	return weaponButton.texture_normal
 
 func _on_resume_pressed() -> void:
+	cancel_abandon()
 	pause_menu.hide()
 	Engine.time_scale = 1
 	paused = false
 
 func _on_stats_pressed() -> void:
+	cancel_abandon()
 	pause_menu.hide()
 	stats_menu.show()
 
 func _on_main_menu_pressed() -> void:
-	Engine.time_scale = 1
-	RunManager.root.load_scene(load("res://Scenes/main_menu.tscn"))
+	if not abandon_first_click:
+		abandon_first_click = true
+		abandon_text.text = "U sure? Click again"
+		return
+	RunManager.end_run("abandon")
 
 func _on_quit_pressed() -> void:
 	get_tree().quit()
@@ -143,6 +168,7 @@ func relic_text() -> void:
 	RelicText.modulate.a = 1.0
 
 func _on_settings_pressed() -> void:
+	cancel_abandon()
 	pause_menu.hide()
 	settings_menu.show()
 
