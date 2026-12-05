@@ -130,7 +130,7 @@ position_smoothing_speed = 2.0
 
 [node name="UILayer" type="CanvasLayer" parent="." unique_id=1604176815]
 
-[node name="Minimap" parent="UILayer" node_paths=PackedStringArray("level") instance=ExtResource("6_mmap")]
+[node name="Minimap" parent="UILayer" unique_id=631989257 node_paths=PackedStringArray("level") instance=ExtResource("6_mmap")]
 level = NodePath("../..")
 
 [node name="PlayerUI" parent="UILayer" unique_id=1677651346 node_paths=PackedStringArray("player", "stat_texts") instance=ExtResource("5_1nusx")]

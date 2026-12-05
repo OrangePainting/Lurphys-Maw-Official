@@ -26,7 +26,7 @@ func _process(delta: float) -> void:
 	
 	var camera = get_viewport().get_camera_2d()
 	if camera == null: return
-	var jitter = Vector2(randf_range(-1.0, 1.0), randf_range(-1.0, 1.0))
+	var jitter = Vector2(randf_range(-3.0, 1.0), randf_range(-3.0, 1.0))
 	camera.offset = (jitter * SHAKE_MAX_OFFSET * shake_offset * shake_offset * shake_strength).round()
 
 func spawn_bubbles(position: Vector2) -> void:
