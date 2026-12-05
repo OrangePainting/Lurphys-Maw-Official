@@ -98,11 +98,11 @@ func _physics_process(delta: float) -> void:
 	iframe_timer = maxf(iframe_timer - delta, 0.0)
 	contact_timer = maxf(contact_timer - delta, 0.0)
 	
-	if Input.is_action_pressed("AttackPrimary") and primary_weapon != null:
+	if Input.is_action_just_pressed("AttackPrimary") and primary_weapon != null:
 		if primary_weapon.attack(get_aim_direction()): primary_attacked.emit()
 		
-		SfxManagerSpatial.play_at_node(SFX_MELEE_SWING, self)
-	if Input.is_action_pressed("AttackSecondary") and can_use_secondary():
+		SfxManagerSpatial.play_at_node(SFX_MELEE_SWING, self) # still has a bug where you hear the sound but the weappon doesn't happen
+	if Input.is_action_just_pressed("AttackSecondary") and can_use_secondary():
 		if secondary_weapon.attack(get_aim_direction()): secondary_attacked.emit()
 	
 	var knocked_back := is_knocked_back()
