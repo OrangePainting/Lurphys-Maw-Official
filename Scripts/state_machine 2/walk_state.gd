@@ -40,8 +40,9 @@ func on_physics_process(delta: float):
 		state_machine.transition_to(attack_state_name)
 		return
 
-	if direction.x != 0:
-		animated_sprite_2d.flip_h = direction.x < 0
+	face_sprite(animated_sprite_2d, direction)
+	#if direction.x != 0:
+		#animated_sprite_2d.flip_h = direction.x < 0
 
 	if animated_sprite_2d.animation != "walk":
 		animated_sprite_2d.play("walk")

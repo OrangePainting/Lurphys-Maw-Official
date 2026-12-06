@@ -68,12 +68,10 @@ func enter():
 
 func update_facing_and_hitbox(target_pos: Vector2):
 	var dir = character_body_2d.global_position.direction_to(target_pos)
-	if dir.x != 0 and animated_sprite_2d:
-		var is_facing_left = dir.x < 0
-		animated_sprite_2d.flip_h = is_facing_left
-		
-		if attack_hitbox:
-			attack_hitbox.scale.x = -1 if is_facing_left else 1
+	if dir == Vector2.ZERO: return
+	face_sprite(animated_sprite_2d, dir)
+	
+	if attack_hitbox: attack_hitbox.rotation = dir.angle()
 
 func start_dash_attack():
 	current_attack_type = AttackType.DASH
