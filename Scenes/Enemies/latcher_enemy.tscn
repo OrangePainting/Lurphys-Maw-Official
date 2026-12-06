@@ -1,0 +1,140 @@
+[gd_scene format=3 uid="uid://dset7ww4qmhrc"]
+
+[ext_resource type="PackedScene" uid="uid://dw2disphs2eot" path="res://Scenes/Enemies/generic_enemy.tscn" id="1_fixjc"]
+[ext_resource type="Texture2D" uid="uid://cxo8p7vm5hh0" path="res://Assets/art/enemies/fish-dart.png" id="2_llmhn"]
+[ext_resource type="Script" uid="uid://yuhc4312ed64" path="res://Scripts/state_machine 2/latch_state.gd" id="3_biq4e"]
+[ext_resource type="Script" uid="uid://vawtndtsax00" path="res://Scripts/state_machine 2/stunned_state.gd" id="4_58c6i"]
+[ext_resource type="Script" uid="uid://8eocrgnctt7m" path="res://Scripts/state_machine 2/latch_hitbox.gd" id="5_af1oy"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m31fa"]
+atlas = ExtResource("2_llmhn")
+region = Rect2(0, 0, 39, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cpmst"]
+atlas = ExtResource("2_llmhn")
+region = Rect2(39, 0, 39, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wfspk"]
+atlas = ExtResource("2_llmhn")
+region = Rect2(78, 0, 39, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yvcix"]
+atlas = ExtResource("2_llmhn")
+region = Rect2(117, 0, 39, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_30c1t"]
+atlas = ExtResource("2_llmhn")
+region = Rect2(0, 0, 39, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sy15c"]
+atlas = ExtResource("2_llmhn")
+region = Rect2(39, 0, 39, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dugy8"]
+atlas = ExtResource("2_llmhn")
+region = Rect2(78, 0, 39, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7as4e"]
+atlas = ExtResource("2_llmhn")
+region = Rect2(117, 0, 39, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f2o1o"]
+atlas = ExtResource("2_llmhn")
+region = Rect2(0, 0, 39, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0hlsr"]
+atlas = ExtResource("2_llmhn")
+region = Rect2(39, 0, 39, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wb2jv"]
+atlas = ExtResource("2_llmhn")
+region = Rect2(78, 0, 39, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k2g8x"]
+atlas = ExtResource("2_llmhn")
+region = Rect2(117, 0, 39, 20)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_f4hkh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m31fa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cpmst")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wfspk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yvcix")
+}],
+"loop": 0,
+"name": &"attack",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_30c1t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sy15c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dugy8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7as4e")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f2o1o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0hlsr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wb2jv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k2g8x")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 14.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2gaug"]
+radius = 33.734257
+
+[node name="GenericEnemy" unique_id=397981035 instance=ExtResource("1_fixjc")]
+
+[node name="AnimatedSprite2D" parent="." index="0" unique_id=342215696]
+sprite_frames = SubResource("SpriteFrames_f4hkh")
+animation = &"walk"
+
+[node name="Walk" parent="StateMachine" parent_id_path=PackedInt32Array(1653754808) index="1" unique_id=1108984586]
+speed = 300.0
+
+[node name="Latch" type="Node" parent="StateMachine" parent_id_path=PackedInt32Array(1653754808) index="2" unique_id=151107681 node_paths=PackedStringArray("character_body_2d", "animated_sprite_2d", "latch_hitbox")]
+script = ExtResource("3_biq4e")
+character_body_2d = NodePath("../..")
+animated_sprite_2d = NodePath("../../AnimatedSprite2D")
+latch_hitbox = NodePath("../../LatchHitbox")
+
+[node name="Stunned" type="Node" parent="StateMachine" parent_id_path=PackedInt32Array(1653754808) index="3" unique_id=1661375995 node_paths=PackedStringArray("character_body_2d", "animated_sprite_2d", "latch_hitbox")]
+script = ExtResource("4_58c6i")
+character_body_2d = NodePath("../..")
+animated_sprite_2d = NodePath("../../AnimatedSprite2D")
+latch_hitbox = NodePath("../../LatchHitbox")
+
+[node name="LatchHitbox" type="Area2D" parent="." index="6" unique_id=1682265259]
+script = ExtResource("5_af1oy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LatchHitbox" index="0" unique_id=707819820]
+position = Vector2(44, 4)
+shape = SubResource("CircleShape2D_2gaug")

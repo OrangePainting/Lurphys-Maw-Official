@@ -9,6 +9,7 @@ var levelDimensions : Vector2
 const BOSS_SCENE_PATH := "res://Scenes/Enemies/boss_placeholder.tscn"
 const MELEE_ENEMY_SCENE_PATH := "res://Scenes/Enemies/generic_melee_enemy.tscn"
 const RANGED_ENEMY_SCENE_PATH := "res://Scenes/Enemies/generic_ranged_enemy.tscn"
+const LATCHER_ENEMY_SCENE_PATH := "res://Scenes/Enemies/latcher_enemy.tscn"
 
 func update_level_to_levelres(levelRes : Level):
 	var mapping = levelRes.imgMapping
@@ -28,7 +29,7 @@ func update_level_to_levelres(levelRes : Level):
 					exitZoneArray.append(layer.map_to_local(Vector2(x, y)))
 				Color(1.0, 0.0, 0.0, 1.0):
 					if randf() < 0.5: enemyMan.spawn_enemy(load(MELEE_ENEMY_SCENE_PATH), layer.map_to_local(Vector2(x,y)))
-					else: enemyMan.spawn_enemy(load(RANGED_ENEMY_SCENE_PATH), layer.map_to_local(Vector2(x,y)))
+					else: enemyMan.spawn_enemy(load(LATCHER_ENEMY_SCENE_PATH), layer.map_to_local(Vector2(x,y)))
 				Color(1.0, 0, 1.0, 1.0):
 					var boss := enemyMan.spawn_enemy(load(BOSS_SCENE_PATH), layer.map_to_local(Vector2(x, y)))
 					boss.died.connect(RunManager.boss_defeated)
