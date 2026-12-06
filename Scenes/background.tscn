@@ -4,11 +4,3 @@
 
 [node name="Background" type="Node2D" unique_id=1103033396]
 script = ExtResource("1_sn1xx")
-
-[node name="Layer 1" type="Parallax2D" parent="." unique_id=855285228]
-scroll_scale = Vector2(0.4, 0.4)
-repeat_size = Vector2(288, 256)
-repeat_times = 9
-
-[node name="Sprite2D" type="Sprite2D" parent="Layer 1" unique_id=1060304840]
-centered = false
