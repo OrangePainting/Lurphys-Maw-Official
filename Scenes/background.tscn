@@ -1,24 +1,14 @@
 [gd_scene format=3 uid="uid://bqfvfbu7f2feg"]
 
-[ext_resource type="Texture2D" uid="uid://coun010e7k3vc" path="res://Assets/art/environment/background.png" id="1_pojwb"]
-[ext_resource type="Texture2D" uid="uid://c5hwqkeqh36yo" path="res://Assets/art/environment/midground.png" id="2_4aqey"]
+[ext_resource type="Script" uid="uid://db1y6oiff05qx" path="res://Scripts/background.gd" id="1_sn1xx"]
 
 [node name="Background" type="Node2D" unique_id=1103033396]
+script = ExtResource("1_sn1xx")
 
-[node name="BackLayer" type="Parallax2D" parent="." unique_id=855285228]
+[node name="Layer 1" type="Parallax2D" parent="." unique_id=855285228]
 scroll_scale = Vector2(0.4, 0.4)
 repeat_size = Vector2(288, 256)
 repeat_times = 9
 
-[node name="Sprite2D" type="Sprite2D" parent="BackLayer" unique_id=1060304840]
-texture = ExtResource("1_pojwb")
-centered = false
-
-[node name="MidLayer" type="Parallax2D" parent="." unique_id=793363784]
-scroll_scale = Vector2(0.7, 0.7)
-repeat_size = Vector2(960, 512)
-repeat_times = 4
-
-[node name="Sprite2D" type="Sprite2D" parent="MidLayer" unique_id=1372889919]
-texture = ExtResource("2_4aqey")
+[node name="Sprite2D" type="Sprite2D" parent="Layer 1" unique_id=1060304840]
 centered = false
