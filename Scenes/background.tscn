@@ -1,6 +1,20 @@
 [gd_scene format=3 uid="uid://bqfvfbu7f2feg"]
 
 [ext_resource type="Script" uid="uid://db1y6oiff05qx" path="res://Scripts/background.gd" id="1_sn1xx"]
+[ext_resource type="Shader" uid="uid://dc4j8fdkncusu" path="res://Scripts/Shaders/pixelation.gdshader" id="2_4aqey"]
+[ext_resource type="Texture2D" uid="uid://bophk6i2jd0bo" path="res://Assets/art/background/full_background.PNG" id="2_pojwb"]
 
-[node name="Background" type="Node2D" unique_id=1103033396]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4aqey"]
+shader = ExtResource("2_4aqey")
+shader_parameter/pixel_size = 64
+shader_parameter/screen_size = Vector2(1920, 1080)
+
+[node name="Background" type="Control" unique_id=865230861]
+layout_mode = 3
+anchors_preset = 0
 script = ExtResource("1_sn1xx")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=929060]
+material = SubResource("ShaderMaterial_4aqey")
+texture = ExtResource("2_pojwb")
+centered = false
