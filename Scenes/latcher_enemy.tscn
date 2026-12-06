@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://dset7ww4qmhrc"]
+
+[ext_resource type="PackedScene" uid="uid://dw2disphs2eot" path="res://Scenes/generic_enemy.tscn" id="1_piryf"]
+[ext_resource type="Script" uid="uid://yuhc4312ed64" path="res://Scripts/state_machine 2/latch_state.gd" id="2_5lp8a"]
+[ext_resource type="Script" uid="uid://vawtndtsax00" path="res://Scripts/state_machine 2/stunned_state.gd" id="3_anvuv"]
+[ext_resource type="Script" uid="uid://8eocrgnctt7m" path="res://Scripts/state_machine 2/latch_hitbox.gd" id="4_anvuv"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2gaug"]
+radius = 23.769728
+
+[node name="GenericEnemy" unique_id=397981035 instance=ExtResource("1_piryf")]
+
+[node name="Walk" parent="StateMachine" parent_id_path=PackedInt32Array(1653754808) index="1" unique_id=1108984586]
+speed = 300.0
+
+[node name="Latch" type="Node" parent="StateMachine" parent_id_path=PackedInt32Array(1653754808) index="2" unique_id=151107681 node_paths=PackedStringArray("character_body_2d", "animated_sprite_2d", "latch_hitbox")]
+script = ExtResource("2_5lp8a")
+character_body_2d = NodePath("../..")
+animated_sprite_2d = NodePath("../../AnimatedSprite2D")
+latch_hitbox = NodePath("../../LatchHitbox")
+
+[node name="Stunned" type="Node" parent="StateMachine" parent_id_path=PackedInt32Array(1653754808) index="3" unique_id=1661375995 node_paths=PackedStringArray("character_body_2d", "animated_sprite_2d", "latch_hitbox")]
+script = ExtResource("3_anvuv")
+character_body_2d = NodePath("../..")
+animated_sprite_2d = NodePath("../../AnimatedSprite2D")
+latch_hitbox = NodePath("../../LatchHitbox")
+
+[node name="LatchHitbox" type="Area2D" parent="." index="6" unique_id=1682265259]
+script = ExtResource("4_anvuv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LatchHitbox" index="0" unique_id=707819820]
+position = Vector2(20, 4)
+shape = SubResource("CircleShape2D_2gaug")
