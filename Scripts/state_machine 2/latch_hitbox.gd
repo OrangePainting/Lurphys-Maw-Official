@@ -4,4 +4,4 @@ extends Area2D
 
 func _process(_delta: float):
 	if animated_sprite:
-		scale.x = -1 if animated_sprite.flip_h else 1
+		rotation = animated_sprite.rotation

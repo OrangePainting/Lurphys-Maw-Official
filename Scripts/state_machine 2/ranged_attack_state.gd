@@ -11,10 +11,14 @@ extends NodeState
 
 var player: CharacterBody2D
 var next_shoot_time: float = 0.0
+var muzzle_offset := Vector2.ZERO
 
 
 func should_trigger_attack(distance: float) -> bool:
 	return distance <= shoot_range
+
+func _ready() -> void:
+	if muzzle: muzzle_offset = muzzle.position
 
 func enter():
 	player = get_tree().get_first_node_in_group("Player") as CharacterBody2D
@@ -38,12 +42,10 @@ func on_physics_process(delta: float):
 		return
 	
 	var direction = character_body_2d.global_position.direction_to(player.global_position)
-	if direction.x != 0 and animated_sprite_2d:
-		var is_facing_left = direction.x < 0
-		animated_sprite_2d.flip_h = is_facing_left
+	face_sprite(animated_sprite_2d, direction)
 		
-		if muzzle:
-			muzzle.position.x = abs(muzzle.position.x) * (-1 if is_facing_left else 1)
+	if muzzle:
+		muzzle.position = muzzle_offset.rotated(direction.angle())
 	
 	character_body_2d.velocity = character_body_2d.velocity.move_toward(Vector2.ZERO, 600.0 * delta)
 	character_body_2d.move_and_slide()
