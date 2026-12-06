@@ -114,6 +114,7 @@ radius = 33.734257
 [node name="GenericEnemy" unique_id=397981035 instance=ExtResource("1_fixjc")]
 
 [node name="AnimatedSprite2D" parent="." index="0" unique_id=342215696]
+scale = Vector2(1.7, 1.7)
 sprite_frames = SubResource("SpriteFrames_f4hkh")
 animation = &"walk"
 
