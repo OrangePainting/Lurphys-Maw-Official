@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://cmtnxvn7wbdoj"]
 
+[ext_resource type="Script" uid="uid://bnj4l6nkcc5pa" path="res://Scripts/weapon_shop.gd" id="1_e3fkg"]
+
 [node name="WeaponShop" type="CanvasLayer" unique_id=1105411580]
+script = ExtResource("1_e3fkg")
 
 [node name="Dim" type="ColorRect" parent="." unique_id=92554495]
 anchors_preset = 15
