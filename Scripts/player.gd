@@ -378,23 +378,17 @@ func update_animation_state(move_speed: float, force_idle: bool = false) -> void
 	if force_idle or move_speed < 5.0: current_anim_state = &"idle"
 	else: current_anim_state = &"rush"
 	
-	sprite.play(get_anim_name(current_anim_state))
+	sprite.play(current_anim_state)
  
-# a small function to help with the trident animations
-func get_anim_name(state: StringName) -> StringName:
-	if primary_weapon is Trident:
-		var new_anim := StringName(String(state) + "_jab")
-		if sprite.sprite_frames.has_animation(new_anim): return new_anim 
-	return state
-
+ 
 func play_animation(anim: StringName) -> void:
 	current_anim_state = anim
 	must_finish_anim = true
-	sprite.play(get_anim_name(current_anim_state))
+	sprite.play(current_anim_state)
  
  
 func _on_sprite_animation_finished() -> void:
-	if current_anim_state in [&"dash", &"hurt", &"dash_jab", &"idle_jab"]:
+	if current_anim_state == &"dash" or current_anim_state == &"hurt":
 		must_finish_anim = false
 		current_anim_state = &"idle"
 #endregion

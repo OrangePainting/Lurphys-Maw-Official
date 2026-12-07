@@ -4,8 +4,8 @@
 [ext_resource type="Script" uid="uid://djuyhukrwcnyy" path="res://Scripts/Weapons/trident.gd" id="2_r0hp4"]
 [ext_resource type="Texture2D" uid="uid://dpgwldsmqsusp" path="res://Assets/art/player/Trident.png" id="3_waqlo"]
 
-[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_li6ia"]
-points = PackedVector2Array(-39, -8, 29, -8, 29, -24, 50, -11, 50, 11, 29, 26, 29, 11, -39, 10)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gqnc0"]
+size = Vector2(106, 20)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_l1r18"]
 atlas = ExtResource("3_waqlo")
@@ -30,11 +30,11 @@ attack_cooldown = 0.4
 offset_from_player = Vector2(5, 0)
 
 [node name="CollisionShape2D" parent="Hitbox" parent_id_path=PackedInt32Array(1257751927) index="0" unique_id=175767989]
-position = Vector2(40, 21)
-shape = SubResource("ConvexPolygonShape2D_li6ia")
+position = Vector2(33, 0)
+shape = SubResource("RectangleShape2D_gqnc0")
 
 [node name="AnimatedSprite2D" parent="." index="1" unique_id=1584208292]
-position = Vector2(30.410166, 20.743734)
+position = Vector2(16.410168, 5.7437305)
 sprite_frames = SubResource("SpriteFrames_m5nmc")
 frame = 0
 frame_progress = 0.0
