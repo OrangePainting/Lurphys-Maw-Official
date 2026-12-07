@@ -28,6 +28,7 @@ var base_murphy_chance := 1
 var murphy_active := false
 var generic_weapon: Weapon = null
 var map: Minimap = null
+var real_reveal_radius := 14.0
 
 var run_relics: Array[String] = [] # relics found this run, lost on death/quitting
 var relic_popup_pending := false # when a relic drops, show relic acquired
@@ -193,16 +194,16 @@ func murphys_event() -> void:
 		generic_weapon.damage += event_undoes[1]
 		event_undoes[1] = 0
 		if event_undoes[3] != 0:
-			map.enable_map()
+			real_reveal_radius = event_undoes[3]
 			event_undoes[3] = 0
-		if event_undoes[4] != 0:
-			RelicManager.equip_relic(event_undoes[4])
+		if event_undoes[4] is Relic:
+			RelicManager.equip_relic(event_undoes[4].displayName)
 			event_undoes[4] = 0
 		return
 	var rand_for_mur = randf()
 	if rand_for_mur < cur_murphy_chance:
 		print("Murphy's Law Activated!")
-		var rand_mur = 3#randi_range(0, murphy_events-1)
+		var rand_mur = 4#randi_range(0, murphy_events-1)
 		print(rand_mur)
 		match rand_mur:
 			0:
@@ -219,15 +220,16 @@ func murphys_event() -> void:
 			3:
 				print("Lose Minimap")
 				event_undoes[rand_mur] = map.reveal_radius
-				map.disable_map()
+				real_reveal_radius = 0
 			4:
 				print("Disable Relic")
 				if equippedRelics.is_empty():
 					print("Lucky!")
 				else:
 					var broken = randi_range(0, equippedRelics.size() -1)
-					event_undoes[rand_mur] = equippedRelics[broken].displayName #TODO: HOLY S I NEED TO STOP USING NUMBERS BUT NO TIME
-					RelicManager.remove_relic(equippedRelics[broken].displayName)				
+					event_undoes[rand_mur] = equippedRelics[broken] #TODO: HOLY S I NEED TO STOP USING NUMBERS BUT NO TIME
+					RelicManager.remove_relic(equippedRelics[broken])
+					print(event_undoes[4])				
 		cur_murphy_chance = base_murphy_chance
 		murphy_active = true
 	else:
