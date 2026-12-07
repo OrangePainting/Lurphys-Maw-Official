@@ -6,8 +6,7 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_4aqey"]
 shader = ExtResource("2_4aqey")
-shader_parameter/pixel_size = 64
-shader_parameter/screen_size = Vector2(1920, 1080)
+shader_parameter/pixel_size = 1
 
 [node name="Background" type="Control" unique_id=865230861]
 layout_mode = 3
