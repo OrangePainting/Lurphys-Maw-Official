@@ -65,9 +65,9 @@ func _enter_tree() -> void:
 func _ready() -> void:
 	RunManager.player = self
 	max_health += RelicManager.apply_health_increase()
-	
+	dash_max_charges = RunManager.max_dashes #use RunManager health since player is reloaded per level
 	if RunManager.in_run and RunManager.saved_health >= 0.0:
-		current_health = minf(RunManager.saved_health, max_health)
+		current_health = minf(RunManager.saved_health, max_health) #RunManager health in between runs/murphy event
 	else:
 		current_health = max_health
 	
