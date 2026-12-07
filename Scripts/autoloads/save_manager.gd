@@ -9,6 +9,7 @@ extends Node
 signal coins_changed(total: int)
 signal upgrade_changed(id: String, level: int)
 signal weapon_unlocked(id: String)
+signal loadout_changed
 
 const SAVE_PATH := "user://save.json"
 const RELIC_SLOTS := 4
@@ -66,6 +67,19 @@ func try_buy_weapon(id: String) -> bool:
 	save_game()
 	# should we add auto equipping of the weapon??
 	return true
+
+func equip_weapon(id: String, as_primary_weapon: bool) -> void:
+	if not owns_weapon(id): return
+	if as_primary_weapon:
+		if loadout_secondary == id: loadout_secondary = loadout_primary
+		loadout_primary = id
+	else:
+		if loadout_primary == id:
+			if loadout_secondary == "": return
+			loadout_primary = loadout_secondary
+		loadout_secondary = id
+	save_game()
+	loadout_changed.emit()
 
 func save_game() -> void:
 	var data := {

@@ -6,27 +6,27 @@ class_name WeaponCatalog
 # knife is the starter, and it's the player's default weapon
 const ALL: Array[Dictionary] = [
 	{
-		"id": "knife", "name": "Knife", "description": "Knife",
+		"id": "knife", "name": "Knife", "description": "A quick melee starter.",
 		"scene": "res://Scenes/Weapons/knife.tscn", "starter": true, "cost": 0,
 	},
 	{
-		"id": "harpoon", "name": "Harpoon", "description": "Harpoon",
-		"scene": "res://Scenes/Weapons/harpoon.tscn", "starter": true, "cost": 0,
+		"id": "harpoon", "name": "Harpoon", "description": "Fire a harpoon straight ahead",
+		"scene": "res://Scenes/Weapons/harpoon.tscn", "starter": false, "cost": 40,
 	},
 	{
-		"id": "shield", "name": "Shield", "description": "Shield",
+		"id": "shield", "name": "Shield", "description": "Protect yourself for a short time.",
 		"scene": "res://Scenes/Weapons/shield.tscn", "starter": false, "cost": 60,
 	},
 	{
-		"id": "anchor", "name": "Anchor", "description": "anchor",
+		"id": "anchor", "name": "Anchor", "description": "Harder hitting heavy swing",
 		"scene": "res://Scenes/Weapons/anchor.tscn", "starter": false, "cost": 100,
 	},
 	{
-		"id": "trident", "name": "Trident", "description": "Trident",
+		"id": "trident", "name": "Trident", "description": "A stab that also attacks while dashing.",
 		"scene": "res://Scenes/Weapons/trident.tscn", "starter": false, "cost": 150,
 	},
 	{
-		"id": "torpedo_launcher", "name": "Torpedo Launcher", "description": "Torpedo launcher",
+		"id": "torpedo_launcher", "name": "Torpedo Launcher", "description": "Slow torpedo that explodes on impact.",
 		"scene": "res://Scenes/Weapons/torpedo_launcher.tscn", "starter": false, "cost": 200,
 	},
 ]
