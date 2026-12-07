@@ -6,13 +6,14 @@ class_name Minimap extends Control
 ## Only reads from the level, it doesn't change anything in it.
 
 const FOG_SHADER := preload("res://Scripts/Shaders/minimap_fog.gdshader")
+const BASE_REVEAL_RADIUS := 14
 
 @export var level: LurphyLevel
 @export var map: TextureRect # the level picture, fog shader goes on this
 @export var markers: Control # player, exit and enemy dots get drawn on this
 
 @export_group("Fog of War")
-@export var reveal_radius := 14 ## tiles around the player that count as explored
+var reveal_radius ## tiles around the player that count as explored
 
 @export_group("Look")
 @export var padding := 6.0 ## space between the frame and the map
@@ -36,6 +37,8 @@ var is_built := false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	reveal_radius = BASE_REVEAL_RADIUS
+	RunManager.map = self
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	if level == null:
 		push_warning("Minimap: level isn't set")
@@ -106,6 +109,7 @@ func _process(_delta: float) -> void:
 
 ## marks every tile within reveal_radius of the cell as explored
 func reveal_around(cell: Vector2i) -> void:
+	print(reveal_radius)
 	var changed := false
 	for y in range(cell.y - reveal_radius, cell.y + reveal_radius + 1):
 		for x in range(cell.x - reveal_radius, cell.x + reveal_radius + 1):
@@ -174,3 +178,9 @@ func draw_player() -> void:
 	markers.draw_circle(pos, player_dot_size, player_color)
 	# little line showing which way the player faces
 	markers.draw_line(pos, pos + player.get_facing_dir() * (player_dot_size + 3.0), player_color, 1.0)
+	
+func disable_map() -> void:
+	reveal_radius = 0
+
+func enable_map() -> void:
+	reveal_radius = BASE_REVEAL_RADIUS

@@ -21,12 +21,13 @@ var player: Player = null
 var tier1chance := 0.5 #drop chance for tier 1 relics
 var tier2chance := 0.8 
 var tier3chance := 0.95
-var murphy_events := 4 #change for more implemented events
+var murphy_events := 5 #change for more implemented events
 var event_undoes = []     
 var cur_murphy_chance
-var base_murphy_chance := 0.25
+var base_murphy_chance := 1
 var murphy_active := false
 var generic_weapon: Weapon = null
+var map: Minimap = null
 
 var run_relics: Array[String] = [] # relics found this run, lost on death/quitting
 var relic_popup_pending := false # when a relic drops, show relic acquired
@@ -113,6 +114,7 @@ func load_next_level():
 	#if currentLevel.nextLevel == null:
 		#return # TODO: add winscreen scene / homebase scene here
 	if GameLoop.is_busy(): return
+	
 	if not in_run or currentLevel.is_boss: return
 	
 	levels_cleared += 1
@@ -183,40 +185,59 @@ func reset_run(start: Level) -> void:
 	scrap = 0
 
 func murphys_event() -> void:
-	var rand = randi_range(0, murphy_events-1)
-	#TODO: change to work
-	if rand < cur_murphy_chance:
+	if murphy_active:
+		print("undoing murphy")
+		murphy_active = false
+		player.dash_max_charges += event_undoes[0]
+		event_undoes[0] = 0
+		generic_weapon.damage += event_undoes[1]
+		event_undoes[1] = 0
+		if event_undoes[3] != 0:
+			map.enable_map()
+			event_undoes[3] = 0
+		if event_undoes[4] != 0:
+			RelicManager.equip_relic(event_undoes[4])
+			event_undoes[4] = 0
+		return
+	var rand_for_mur = randf()
+	if rand_for_mur < cur_murphy_chance:
 		print("Murphy's Law Activated!")
-		var rand_mur = randf()
-		if rand_mur < 1/murphy_events:
-			print("Less Dashes")
-			player.dash_max_charges -= 1 #changeable
-			event_undoes[0] = 1
-		elif rand_mur > 1/murphy_events && rand_mur < 2/murphy_events:
-			print("Less Damage")
-			generic_weapon.damager -= 5
-			event_undoes[1] = 5
-		elif rand_mur > 2/murphy_events && rand_mur < 3/murphy_events:
-			print("Take Damage")
-			player.current_health -= player.current_health/4 #strict vals can change
-		else:
-			print("Break relic")
-			if equippedRelics.is_empty():
-				print("Lucky!")
-			else:
-				var broken = randi_range(0, equippedRelics.size() -1)
-				event_undoes[3] = equippedRelics[broken].displayName #TODO: HOLY S I NEED TO STOP USING NUMBERS BUT NO TIME
-				RelicManager.remove_relic(equippedRelics[broken].displayName)
-				
+		var rand_mur = 3#randi_range(0, murphy_events-1)
+		print(rand_mur)
+		match rand_mur:
+			0:
+				print("Less Dashes")
+				player.dash_max_charges -= 1 #changeable
+				event_undoes[rand_mur] = 1
+			1:
+				print("less Damage")
+				generic_weapon.damage -= 5
+				event_undoes[rand_mur] = 5
+			2: 
+				print("Take Damage")
+				player.current_health *= 0.75
+			3:
+				print("Lose Minimap")
+				event_undoes[rand_mur] = map.reveal_radius
+				map.disable_map()
+			4:
+				print("Disable Relic")
+				if equippedRelics.is_empty():
+					print("Lucky!")
+				else:
+					var broken = randi_range(0, equippedRelics.size() -1)
+					event_undoes[rand_mur] = equippedRelics[broken].displayName #TODO: HOLY S I NEED TO STOP USING NUMBERS BUT NO TIME
+					RelicManager.remove_relic(equippedRelics[broken].displayName)				
 		cur_murphy_chance = base_murphy_chance
 		murphy_active = true
 	else:
-		event_undoes[3] = 0
+		event_undoes.fill(0)
 		murphy_active = false
 
 func _ready()->void:
 	cur_murphy_chance = base_murphy_chance
 	event_undoes.resize(murphy_events)
+	event_undoes.fill(0)
 	TieredRelics.append(Tier1Relics)
 	TieredRelics.append(Tier2Relics)
 	TieredRelics.append(Tier3Relics)
