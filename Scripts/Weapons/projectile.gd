@@ -9,6 +9,10 @@ var damage := 10.0
 # The thing shooting the projectile
 var weapon_shooting_this: Node2D
 
+#region SFX
+const SFX_PROJECTILE_HIT = preload("res://Assets/audio/sfx/projectile_hit.wav")
+#endregion
+
 # sorry for the poor naming, I'll fix it later if it becomes a problem (i don't see it being a problem, more being annoying if anything)
 func setup(direction_: Vector2, damage_: float, coming_from: Node2D, start_pos: Vector2) -> void:
 	direction = direction_
@@ -30,5 +34,8 @@ func _on_body_entered(body: Node2D) -> void:
 
 
 func on_hit(body: Node2D) -> void:
+	# play hit sound
+	SfxManagerSpatial.play_at_node(SFX_PROJECTILE_HIT, body)
+	
 	if body.has_method("take_damage"): body.take_damage(damage, direction * knockback)
 	queue_free()

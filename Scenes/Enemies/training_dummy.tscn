@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://c65w4vkr73fb4"]
+
+[ext_resource type="Script" uid="uid://cytjr4nyig5qh" path="res://Scripts/training_dummy.gd" id="1_pgbl1"]
+[ext_resource type="Texture2D" uid="uid://cbldvle0h3w6n" path="res://Assets/art/enemies/fish-big.png" id="1_q3ap0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pgbl1"]
+atlas = ExtResource("1_q3ap0")
+region = Rect2(0, 0, 54, 49)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_asile"]
+atlas = ExtResource("1_q3ap0")
+region = Rect2(54, 0, 54, 49)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1jifj"]
+atlas = ExtResource("1_q3ap0")
+region = Rect2(108, 0, 54, 49)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1rdd6"]
+atlas = ExtResource("1_q3ap0")
+region = Rect2(162, 0, 54, 49)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jwl2k"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pgbl1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_asile")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1jifj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1rdd6")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_li6ia"]
+radius = 20.024984
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q3ap0"]
+bg_color = Color(0.16862746, 0.16862746, 0.16862746, 0.6039216)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pgbl1"]
+bg_color = Color(0.7502538, 0.15841538, 0.19699514, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="TrainingDummy" type="CharacterBody2D" unique_id=413412033]
+motion_mode = 1
+script = ExtResource("1_pgbl1")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1882423851]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_jwl2k")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2025414957]
+shape = SubResource("CircleShape2D_li6ia")
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=1755342364]
+offset_left = -38.0
+offset_top = -41.0
+offset_right = 44.0
+offset_bottom = -28.0
+theme_override_styles/background = SubResource("StyleBoxFlat_q3ap0")
+theme_override_styles/fill = SubResource("StyleBoxFlat_pgbl1")
+value = 10.0
+show_percentage = false

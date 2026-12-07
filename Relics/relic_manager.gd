@@ -31,6 +31,9 @@ func load_relics():
 
 ## Equips the relic with the display name [param relic] for the current run.
 func equip_relic(relic : String):
+	if not relicsDict.has(relic):
+		push_warning("unknown relic")
+		return
 	relics.append(relicsDict[relic])
 
 func remove_relic(relic: String):
@@ -48,25 +51,14 @@ func apply_level_start():
 ## Passes [param damage] through [method Relic.on_damage_taken] on every equipped relic and returns
 ## the damage the player should take.
 func apply_damage_taken(damage : float) -> float:
-	var min: float = damage
-	var cur: float = damage
-	for relic in relics:
-		cur = relic.on_damage_taken(damage)
-		if cur < min:
-			min = cur
-	return min
+	for relic in relics: damage = relic.on_damage_taken(damage)
+	return maxf(damage, 0.0)
 
 ## Passes [param damage] through [method Relic.on_enemy_hit] on every equipped relic and returns the
 ## damage the enemy should take.
 func apply_enemy_hit(damage : float) -> float:
-	var max:float = damage
-	var cur:float = damage
-	for relic in relics:
-		cur = relic.on_enemy_hit(damage)
-		if cur > max:
-			max = cur
-		#print(relic.displayName, " ", max)
-	return max
+	for relic in relics: damage = relic.on_enemy_hit(damage)
+	return maxf(damage, 0.0)
 
 func apply_health_increase() ->float:
 	var total: float = 0

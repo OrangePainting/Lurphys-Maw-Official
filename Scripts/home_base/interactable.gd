@@ -12,6 +12,10 @@ signal interacted
 
 var _player_in_range := false
 
+var enabled := true:
+	set(enbld):
+		enabled = enbld
+		visible = enbld
 
 func _ready() -> void:
 	_visual.color = color
@@ -23,7 +27,7 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if _player_in_range and event.is_action_pressed(&"Interact"):
+	if enabled and _player_in_range and event.is_action_pressed(&"Interact"):
 		get_viewport().set_input_as_handled() #marks the key as pressed so other scripts dont react to it
 		interacted.emit() #fires the signal	
 		
