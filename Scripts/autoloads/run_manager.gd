@@ -24,11 +24,13 @@ var tier3chance := 0.95
 var murphy_events := 5 #change for more implemented events
 var event_undoes = []     
 var cur_murphy_chance
-var base_murphy_chance := 1
+var base_murphy_chance := 0.25
 var murphy_active := false
 var generic_weapon: Weapon = null
 var map: Minimap = null
 var real_reveal_radius := 14.0
+var max_dashes := 3
+var weapon_damage := 10
 
 var run_relics: Array[String] = [] # relics found this run, lost on death/quitting
 var relic_popup_pending := false # when a relic drops, show relic acquired
@@ -189,9 +191,9 @@ func murphys_event() -> void:
 	if murphy_active:
 		print("undoing murphy")
 		murphy_active = false
-		player.dash_max_charges += event_undoes[0]
+		max_dashes += event_undoes[0]
 		event_undoes[0] = 0
-		generic_weapon.damage += event_undoes[1]
+		weapon_damage += event_undoes[1]
 		event_undoes[1] = 0
 		if event_undoes[3] != 0:
 			real_reveal_radius = event_undoes[3]
@@ -203,20 +205,21 @@ func murphys_event() -> void:
 	var rand_for_mur = randf()
 	if rand_for_mur < cur_murphy_chance:
 		print("Murphy's Law Activated!")
-		var rand_mur = 4#randi_range(0, murphy_events-1)
+		var rand_mur = randi_range(0, murphy_events-1)
 		print(rand_mur)
 		match rand_mur:
 			0:
 				print("Less Dashes")
-				player.dash_max_charges -= 1 #changeable
+				max_dashes -= 1 #changeable
 				event_undoes[rand_mur] = 1
 			1:
 				print("less Damage")
-				generic_weapon.damage -= 5
+				weapon_damage -= 5
 				event_undoes[rand_mur] = 5
 			2: 
 				print("Take Damage")
-				player.current_health *= 0.75
+				saved_health = player.current_health
+				saved_health *= 0.75
 			3:
 				print("Lose Minimap")
 				event_undoes[rand_mur] = map.reveal_radius

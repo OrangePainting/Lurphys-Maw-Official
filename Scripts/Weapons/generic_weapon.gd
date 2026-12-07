@@ -27,8 +27,9 @@ const SFX_MELEE_HIT = preload("res://Assets/audio/sfx/melee_hit.wav")
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	RunManager.generic_weapon = self
+	damage = RunManager.weapon_damage
 	damage = RelicManager.apply_enemy_hit(damage)
-	#print(damage)
+	print(damage)
 	hide()
 	if hitbox:
 		hitbox.monitoring = false

@@ -65,7 +65,7 @@ func _enter_tree() -> void:
 func _ready() -> void:
 	RunManager.player = self
 	max_health += RelicManager.apply_health_increase()
-	
+	dash_max_charges = RunManager.max_dashes
 	if RunManager.in_run and RunManager.saved_health >= 0.0:
 		current_health = minf(RunManager.saved_health, max_health)
 	else:
