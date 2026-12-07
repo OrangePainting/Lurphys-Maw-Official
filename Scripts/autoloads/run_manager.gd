@@ -6,6 +6,7 @@ const PROCGEN := preload("res://Levels/ProcGen/ProcGen.tscn")
 const LEVEL_SCENE := "res://Scenes/LurphyLevel.tscn"
 const RELIC_DROP_EVERY := 3
 const BOSS_ARENA_SIZE := Vector2i(64, 64) # in tiles? pixels? figure it out later
+const MURPHY_CHANCE_INCREASE_PER_LEVEL := 0.05
 
 signal scrap_changed(total: int)
 
@@ -99,11 +100,8 @@ func make_boss_level() -> Level:
 	
 	return level
 
-func generate_relic():
-	print("Relic dropped")
-	
+func generate_relic():	
 	var roll = randf()
-	print("roll: ", roll)
 	var tier := 3 if roll > tier3chance else 2 if roll > tier2chance else 1 if roll > tier1chance else 0
 	
 	while tier > 0 and TieredRelics[tier].is_empty(): tier -= 1
@@ -188,61 +186,53 @@ func reset_run(start: Level) -> void:
 	scrap = 0
 
 func murphys_event() -> void:
-	if murphy_active:
-		print("undoing murphy")
+	if murphy_active: #if active, undo previous murphy event and reset, cannot have back to back murphy events
 		murphy_active = false
-		max_dashes += event_undoes[0]
-		event_undoes[0] = 0
-		weapon_damage += event_undoes[1]
-		event_undoes[1] = 0
-		if event_undoes[3] != 0:
-			real_reveal_radius = event_undoes[3]
-			event_undoes[3] = 0
-		if event_undoes[4] is Relic:
-			RelicManager.equip_relic(event_undoes[4].displayName)
-			event_undoes[4] = 0
-		return
-	var rand_for_mur = randf()
-	if rand_for_mur < cur_murphy_chance:
-		print("Murphy's Law Activated!")
-		var rand_mur = randi_range(0, murphy_events-1)
-		print(rand_mur)
-		match rand_mur:
-			0:
-				print("Less Dashes")
+		max_dashes += event_undoes[0] #add back dash charges
+		event_undoes[0] = 0 #set to 0 to indicate no dash charges have been deducted
+		weapon_damage += event_undoes[1] #add back weapon damage
+		event_undoes[1] = 0 #set to 0 to indicate no weapon damage has been deducted
+		if event_undoes[3] != 0: #check if reveal_radius has been deducted
+			real_reveal_radius = event_undoes[3] #if so reset it to previous range
+			event_undoes[3] = 0 #set to 0 to indicate no reveal_radius changes
+		if event_undoes[4] is Relic: #if a relic has been disabled
+			RelicManager.equip_relic(event_undoes[4].displayName) #re-equip
+			event_undoes[4] = 0 #set to 0 to indicate no relic is disabled
+		return #end
+	var rand_for_mur = randf() #roll murphy's law chance
+	if rand_for_mur < cur_murphy_chance: #if hit
+		var rand_mur = randi_range(0, murphy_events-1) #roll for event
+		match rand_mur: #match each event
+			0: #deduct 1 dash charge
 				max_dashes -= 1 #changeable
 				event_undoes[rand_mur] = 1
-			1:
-				print("less Damage")
+			1: #deduct 5 damage
 				weapon_damage -= 5
 				event_undoes[rand_mur] = 5
-			2: 
-				print("Take Damage")
+			2: #lose 25% health
 				saved_health = player.current_health
 				saved_health *= 0.75
-			3:
-				print("Lose Minimap")
+			3: #lose minimap except immediate pixel the player is in
 				event_undoes[rand_mur] = map.reveal_radius
 				real_reveal_radius = 0
-			4:
-				print("Disable Relic")
+			4: #disable a relic for one level
 				if equippedRelics.is_empty():
-					print("Lucky!")
-				else:
-					var broken = randi_range(0, equippedRelics.size() -1)
-					event_undoes[rand_mur] = equippedRelics[broken] #TODO: HOLY S I NEED TO STOP USING NUMBERS BUT NO TIME
-					RelicManager.remove_relic(equippedRelics[broken])
-					print(event_undoes[4])				
-		cur_murphy_chance = base_murphy_chance
-		murphy_active = true
+					pass #pass if no relics
+				else: 
+					var broken = randi_range(0, equippedRelics.size() -1) #roll which relic is disabled from all relics
+					event_undoes[rand_mur] = equippedRelics[broken] #edit array to see which relic is disabled
+					RelicManager.remove_relic(equippedRelics[broken]) #remove that relic temporarily
+		cur_murphy_chance = base_murphy_chance #reset murphy chance after hitting event
+		murphy_active = true #set active to true to indicate a reset next level
 	else:
-		event_undoes.fill(0)
-		murphy_active = false
+		event_undoes.fill(0) #fill with 0 to indicate nothing happened (redundant but honestly doesn't hurt)
+		murphy_active = false #set active to false to indicate no undoes
+		cur_murphy_chance += MURPHY_CHANCE_INCREASE_PER_LEVEL #increase probability of an event by 5%
 
 func _ready()->void:
-	cur_murphy_chance = base_murphy_chance
-	event_undoes.resize(murphy_events)
-	event_undoes.fill(0)
+	cur_murphy_chance = base_murphy_chance #set to base chance
+	event_undoes.resize(murphy_events) #set array size
+	event_undoes.fill(0) #set all undoes to 0 to indicate nothing changed. 
 	TieredRelics.append(Tier1Relics)
 	TieredRelics.append(Tier2Relics)
 	TieredRelics.append(Tier3Relics)

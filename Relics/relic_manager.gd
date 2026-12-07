@@ -35,7 +35,6 @@ func equip_relic(relic : String):
 		push_warning("unknown relic")
 		return
 	relics.append(relicsDict[relic])
-	print_relics()
 
 func remove_relic(relic: Relic):
 	relics.erase(relic)

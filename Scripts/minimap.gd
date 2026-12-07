@@ -35,7 +35,7 @@ var is_built := false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	reveal_radius = RunManager.real_reveal_radius
+	reveal_radius = RunManager.real_reveal_radius #use RunManager radius since map is reloaded per level
 	RunManager.map = self
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	if level == null:
