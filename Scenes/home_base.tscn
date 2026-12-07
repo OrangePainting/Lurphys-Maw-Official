@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dfjy0havli5j" path="res://Scenes/upgrade_shop.tscn" id="1_hl0j8"]
 [ext_resource type="Script" uid="uid://durlu02sjfbtm" path="res://Scripts/home_base/home_base.gd" id="1_m6o4o"]
 [ext_resource type="PackedScene" uid="uid://cjxt3sk5lmasl" path="res://Scenes/player.tscn" id="2_yfo80"]
+[ext_resource type="PackedScene" uid="uid://cmtnxvn7wbdoj" path="res://Scenes/weapon_shop.tscn" id="3_w4kij"]
 [ext_resource type="PackedScene" uid="uid://bo5k6xvbcswb6" path="res://Scenes/interactable.tscn" id="3_yfo80"]
 [ext_resource type="PackedScene" uid="uid://c65w4vkr73fb4" path="res://Scenes/Enemies/training_dummy.tscn" id="6_76bdo"]
 
@@ -17,6 +18,9 @@ size = Vector2(36.095, 980)
 script = ExtResource("1_m6o4o")
 
 [node name="UpgradeShop" parent="." unique_id=1167888441 instance=ExtResource("1_hl0j8")]
+unique_name_in_owner = true
+
+[node name="WeaponShop" parent="." unique_id=1105411580 instance=ExtResource("3_w4kij")]
 unique_name_in_owner = true
 
 [node name="Background" parent="." unique_id=1103033396 instance=ExtResource("1_51qb4")]
@@ -77,7 +81,15 @@ color = Color(0, 0.5019608, 0.5019608, 1)
 [node name="UpgradeStation" parent="." unique_id=1955158050 instance=ExtResource("3_yfo80")]
 unique_name_in_owner = true
 position = Vector2(500, 450)
+display_name = "Upgrades"
 prompt_text = "[Y on controller] Interact"
+
+[node name="WeaponStation" parent="." unique_id=1009716123 instance=ExtResource("3_yfo80")]
+unique_name_in_owner = true
+position = Vector2(500, 650)
+display_name = "Weapons"
+prompt_text = "[Y on controller] Interact"
+color = Color(0.92300844, 0.598304, 0.86318177, 0.5019608)
 
 [node name="RunPortal" parent="." unique_id=1234090924 instance=ExtResource("3_yfo80")]
 unique_name_in_owner = true

@@ -4,11 +4,6 @@ class_name UpgradeShop extends CanvasLayer
 
 signal closed
 
-# TEMPORARY: coins and levels live here for now. Once the team decides
-# how currency works, move these into one shared place.
-var currency := 200
-var levels: Dictionary = {} # id -> level
-
 @onready var _rows: VBoxContainer = %Rows
 @onready var _currency_label: Label = %CurrencyLabel
 @onready var _close_button: Button = %CloseButton
@@ -21,6 +16,8 @@ func _ready() -> void:
 	hide()
 	_build_rows()
 	_close_button.pressed.connect(close)
+	SaveManager.coins_changed.connect(_refresh.unbind(1))
+	SaveManager.upgrade_changed.connect(_refresh.unbind(2))
 	_refresh()
 
 
@@ -48,7 +45,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _level(id: StringName) -> int:
-	return levels.get(id, 0)
+	return SaveManager.get_upgrade_level(String(id))
 
 
 func _cost(entry: Dictionary) -> int:
@@ -56,11 +53,12 @@ func _cost(entry: Dictionary) -> int:
 
 
 func _buy(entry: Dictionary) -> void:
-	var id: StringName = entry["id"]
-	if _level(id) >= entry["max_level"] or currency < _cost(entry):
-		return
-	currency -= _cost(entry)
-	levels[id] = _level(id) + 1
+	var id := String(entry["id"])
+	var level := _level(id)
+	if level >= entry["max_level"]: return
+	if not SaveManager.try_spend(_cost(entry)): return
+	SaveManager.set_upgrade_level(id, level + 1)
+	SaveManager.save_game()
 	_refresh()
 
 
@@ -96,7 +94,7 @@ func _build_rows() -> void:
 
 
 func _refresh() -> void:
-	_currency_label.text = "Coins: %d" % currency
+	_currency_label.text = "Coins: %d" % SaveManager.coins
 	for entry in UpgradeCatalog.ALL:
 		var widgets: Dictionary = _row_widgets[entry["id"]]
 		var level := _level(entry["id"])
@@ -107,4 +105,8 @@ func _refresh() -> void:
 			buy.disabled = true
 		else:
 			buy.text = "Buy (%d)" % _cost(entry)
-			buy.disabled = currency < _cost(entry)
+			buy.disabled = SaveManager.coins < _cost(entry)
+		
+		var focused := get_viewport().gui_get_focus_owner() as BaseButton
+		if visible and focused != null and focused.disabled:
+			_close_button.grab_focus()
