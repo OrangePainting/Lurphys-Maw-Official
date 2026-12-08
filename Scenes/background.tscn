@@ -2,7 +2,9 @@
 
 [ext_resource type="Script" uid="uid://db1y6oiff05qx" path="res://Scripts/background.gd" id="1_sn1xx"]
 [ext_resource type="Shader" uid="uid://dc4j8fdkncusu" path="res://Scripts/Shaders/pixelation.gdshader" id="2_4aqey"]
-[ext_resource type="Texture2D" uid="uid://bophk6i2jd0bo" path="res://Assets/art/background/full_background.PNG" id="2_pojwb"]
+[ext_resource type="Texture2D" uid="uid://8xd5amq6073y" path="res://Assets/art/background/layers/Layer 1.PNG" id="3_ltlj5"]
+[ext_resource type="Texture2D" uid="uid://bbt0dh4dhve8c" path="res://Assets/art/background/layers/Layer 2.PNG" id="4_rymcx"]
+[ext_resource type="Texture2D" uid="uid://15braokw1qh2" path="res://Assets/art/background/layers/Layer 3.PNG" id="5_42s4r"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_4aqey"]
 shader = ExtResource("2_4aqey")
@@ -13,7 +15,25 @@ layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_sn1xx")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=929060]
+[node name="Layer 1" type="Parallax2D" parent="." unique_id=951726944]
+scroll_scale = Vector2(0.6, 0.6)
+
+[node name="Sprite2D" type="Sprite2D" parent="Layer 1" unique_id=929060]
 material = SubResource("ShaderMaterial_4aqey")
-texture = ExtResource("2_pojwb")
+texture = ExtResource("3_ltlj5")
+centered = false
+
+[node name="Layer 2" type="Parallax2D" parent="." unique_id=1629064775]
+scroll_scale = Vector2(0.8, 0.8)
+
+[node name="Sprite2D" type="Sprite2D" parent="Layer 2" unique_id=1992078000]
+material = SubResource("ShaderMaterial_4aqey")
+texture = ExtResource("4_rymcx")
+centered = false
+
+[node name="Layer 3" type="Parallax2D" parent="." unique_id=1079755517]
+
+[node name="Sprite2D" type="Sprite2D" parent="Layer 3" unique_id=962643200]
+material = SubResource("ShaderMaterial_4aqey")
+texture = ExtResource("5_42s4r")
 centered = false
