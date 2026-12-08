@@ -2,6 +2,25 @@
 
 [ext_resource type="PackedScene" uid="uid://c0j2l4smleg1y" path="res://Scenes/Weapons/generic_weapon.tscn" id="1_0idcw"]
 [ext_resource type="Script" uid="uid://djuyhukrwcnyy" path="res://Scripts/Weapons/trident.gd" id="2_r0hp4"]
+[ext_resource type="Texture2D" uid="uid://dpgwldsmqsusp" path="res://Assets/art/player/Trident.png" id="3_waqlo"]
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_li6ia"]
+points = PackedVector2Array(-39, -8, 29, -8, 29, -24, 50, -11, 50, 11, 29, 26, 29, 11, -39, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l1r18"]
+atlas = ExtResource("3_waqlo")
+region = Rect2(0, 0, 12, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_m5nmc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l1r18")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 12.0
+}]
 
 [node name="Trident" unique_id=530717815 instance=ExtResource("1_0idcw")]
 script = ExtResource("2_r0hp4")
@@ -9,3 +28,13 @@ dash_damage = 100.0
 attack_duration = 0.15
 attack_cooldown = 0.4
 offset_from_player = Vector2(5, 0)
+
+[node name="CollisionShape2D" parent="Hitbox" parent_id_path=PackedInt32Array(1257751927) index="0" unique_id=175767989]
+position = Vector2(40, 21)
+shape = SubResource("ConvexPolygonShape2D_li6ia")
+
+[node name="AnimatedSprite2D" parent="." index="1" unique_id=1584208292]
+position = Vector2(30.410166, 20.743734)
+sprite_frames = SubResource("SpriteFrames_m5nmc")
+frame = 0
+frame_progress = 0.0

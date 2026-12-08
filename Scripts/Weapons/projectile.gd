@@ -19,6 +19,10 @@ func setup(direction_: Vector2, damage_: float, coming_from: Node2D, start_pos: 
 	damage = damage_
 	weapon_shooting_this = coming_from
 	global_position = start_pos
+	rotation = direction.angle()
+
+func _ready() -> void:
+	$AnimatedSprite2D.play("default")
 
 
 func _physics_process(delta: float) -> void:

@@ -1,11 +1,39 @@
 [gd_scene format=3 uid="uid://ithrafwynsnv"]
 
 [ext_resource type="Script" uid="uid://bfgxao6ykjlgl" path="res://Scripts/Weapons/projectile.gd" id="1_4lkvf"]
+[ext_resource type="Texture2D" uid="uid://bswgvbfq5t40d" path="res://Assets/art/player/Player_Bullet_Sheet.png" id="2_u1pgf"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_jwl2k"]
+radius = 19.026299
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_f8cdk"]
-load_path = "res://.godot/imported/mine-small.png-d5304d7bf4ded5fcdc8160b858adb33c.ctex"
+[sub_resource type="AtlasTexture" id="AtlasTexture_hyri1"]
+atlas = ExtResource("2_u1pgf")
+region = Rect2(0, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qtxjg"]
+atlas = ExtResource("2_u1pgf")
+region = Rect2(12, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x3eph"]
+atlas = ExtResource("2_u1pgf")
+region = Rect2(24, 0, 12, 12)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_li6ia"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hyri1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qtxjg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x3eph")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="Projectile" type="Area2D" unique_id=1093564105]
 script = ExtResource("1_4lkvf")
@@ -14,7 +42,8 @@ speed = 500.0
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1769924593]
 shape = SubResource("CircleShape2D_jwl2k")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1180964676]
-texture = SubResource("CompressedTexture2D_f8cdk")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=876131159]
+scale = Vector2(2.5, 2.5)
+sprite_frames = SubResource("SpriteFrames_li6ia")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
