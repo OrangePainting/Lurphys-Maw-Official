@@ -12,7 +12,7 @@ const MELEE_ENEMY_SCENE_PATH := "res://Scenes/Enemies/generic_melee_enemy.tscn"
 const RANGED_ENEMY_SCENE_PATH := "res://Scenes/Enemies/generic_ranged_enemy.tscn"
 
 func update_level_to_levelres(levelRes : Level):
-	var t = Time.get_ticks_usec()
+	#var t = Time.get_ticks_usec()
 	var mapping = levelRes.imgMapping
 	levelDimensions = (layer.map_to_local(Vector2i(mapping.mapping[0].size() - 1, mapping.mapping.size() - 1)))
 	var exitZoneArray : PackedVector2Array 
@@ -37,7 +37,6 @@ func update_level_to_levelres(levelRes : Level):
 	layer.set_cells_terrain_connect(wallCells, 0, 0) # 1st 0: the terain set to use, 2nd 0: the terrain to use
 	for c in wallCells:
 		if layer.get_cell_source_id(c) == -1: layer.set_cell(c, 4, Vector2i(2, 2)) # build walls cuz for some reason they don't show up
-	print("walls wanted: ", wallCells.size(), " tiles placed: ", layer.get_used_cells().size())
 	if not exitZoneArray.is_empty(): # i added this line for the boss levels specficially
 		lurphyLevel.exitZoneCS.polygon = Geometry2D.convex_hull(exitZoneArray)
-	print("%d milliseconds" % ((Time.get_ticks_usec() - t) / 1000.0))
+	#print("%d milliseconds" % ((Time.get_ticks_usec() - t) / 1000.0))
