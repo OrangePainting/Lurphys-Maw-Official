@@ -16,21 +16,21 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	var player_dir = player.last_move_direction
-	if player_dir.x != 0 && player_dir.x != player_facing:
+	if player_dir.x != 0 && player_dir.x != player_facing: #if player changed facing direction
 		player_facing = player_dir.x
 		if player_facing < 0:
-			position = Vector2(30, -25)
+			position = Vector2(30, -25) #changeable since it's just eyeballed
 		else:
-			position = Vector2(-65, -25)
-	var cur_charges = player.dash_charges
+			position = Vector2(-65, -25) #hardcoded values are bad but it's UI so who gaf
+	var cur_charges = player.dash_charges #check dash charges
 	if cur_charges != num_charges:
 		num_charges = cur_charges
-		value = float(num_charges/total_charges) * 100
+		value = float(num_charges/total_charges) * 100 #update progressbar
 	if num_charges != total_charges:
 		timer += delta
-		value += float((timer/player.dash_cooldown) * delta/total_charges) * 100
+		value += float((timer/player.dash_cooldown) * delta/total_charges) * 100 #lerp/smoothly recharge
 	else:
-		timer = 0.0
+		timer = 0.0 #reset timer various ways
 	if timer >= player.dash_cooldown:
 		timer = 0.0
 	
