@@ -1,24 +1,31 @@
 [gd_scene format=3 uid="uid://bqfvfbu7f2feg"]
 
-[ext_resource type="Texture2D" uid="uid://coun010e7k3vc" path="res://Assets/art/environment/background.png" id="1_pojwb"]
-[ext_resource type="Texture2D" uid="uid://c5hwqkeqh36yo" path="res://Assets/art/environment/midground.png" id="2_4aqey"]
+[ext_resource type="Script" uid="uid://db1y6oiff05qx" path="res://Scripts/background.gd" id="1_sn1xx"]
+[ext_resource type="Texture2D" uid="uid://ch01xa2hnotbt" path="res://Assets/art/background/blurred_layers/Blur-3.PNG" id="2_xgxeb"]
+[ext_resource type="Texture2D" uid="uid://co61e6vf45ma5" path="res://Assets/art/background/blurred_layers/Blur-2.PNG" id="3_ltlj5"]
+[ext_resource type="Texture2D" uid="uid://c5tckscfvi4d8" path="res://Assets/art/background/blurred_layers/Blur-1.PNG" id="4_rymcx"]
 
-[node name="Background" type="Node2D" unique_id=1103033396]
+[node name="Background" type="Control" unique_id=865230861]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_sn1xx")
 
-[node name="BackLayer" type="Parallax2D" parent="." unique_id=855285228]
-scroll_scale = Vector2(0.4, 0.4)
-repeat_size = Vector2(288, 256)
-repeat_times = 9
+[node name="Layer 1" type="Parallax2D" parent="." unique_id=951726944]
+scroll_scale = Vector2(0.6, 0.6)
 
-[node name="Sprite2D" type="Sprite2D" parent="BackLayer" unique_id=1060304840]
-texture = ExtResource("1_pojwb")
+[node name="Sprite2D" type="Sprite2D" parent="Layer 1" unique_id=929060]
+texture = ExtResource("2_xgxeb")
 centered = false
 
-[node name="MidLayer" type="Parallax2D" parent="." unique_id=793363784]
-scroll_scale = Vector2(0.7, 0.7)
-repeat_size = Vector2(960, 512)
-repeat_times = 4
+[node name="Layer 2" type="Parallax2D" parent="." unique_id=1629064775]
+scroll_scale = Vector2(0.8, 0.8)
 
-[node name="Sprite2D" type="Sprite2D" parent="MidLayer" unique_id=1372889919]
-texture = ExtResource("2_4aqey")
+[node name="Sprite2D" type="Sprite2D" parent="Layer 2" unique_id=1992078000]
+texture = ExtResource("3_ltlj5")
+centered = false
+
+[node name="Layer 3" type="Parallax2D" parent="." unique_id=1079755517]
+
+[node name="Sprite2D" type="Sprite2D" parent="Layer 3" unique_id=962643200]
+texture = ExtResource("4_rymcx")
 centered = false

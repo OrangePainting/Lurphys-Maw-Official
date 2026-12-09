@@ -1,9 +1,64 @@
 [gd_scene format=3 uid="uid://b3okwcpk6vl42"]
 
 [ext_resource type="PackedScene" uid="uid://c0j2l4smleg1y" path="res://Scenes/Weapons/generic_weapon.tscn" id="1_vglly"]
+[ext_resource type="Texture2D" uid="uid://bpyxs2u3cwxq1" path="res://Assets/art/player/Anchor_Sheet.png" id="2_hppfm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_itujw"]
+size = Vector2(94, 152)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o7ttj"]
+atlas = ExtResource("2_hppfm")
+region = Rect2(0, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q6ksr"]
+atlas = ExtResource("2_hppfm")
+region = Rect2(96, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_syqve"]
+atlas = ExtResource("2_hppfm")
+region = Rect2(192, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vmm7m"]
+atlas = ExtResource("2_hppfm")
+region = Rect2(288, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ux6k3"]
+atlas = ExtResource("2_hppfm")
+region = Rect2(384, 0, 96, 96)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_r6ymq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o7ttj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q6ksr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_syqve")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vmm7m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ux6k3")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 12.0
+}]
 
 [node name="Anchor" unique_id=530717815 instance=ExtResource("1_vglly")]
 damage = 50.0
 attack_duration = 0.35
 attack_cooldown = 0.7
 offset_from_player = Vector2(60, 0)
+
+[node name="CollisionShape2D" parent="Hitbox" parent_id_path=PackedInt32Array(1257751927) index="0" unique_id=175767989]
+position = Vector2(-48, 0)
+shape = SubResource("RectangleShape2D_itujw")
+
+[node name="AnimatedSprite2D" parent="." index="1" unique_id=1584208292]
+position = Vector2(-15.999979, 0)
+sprite_frames = SubResource("SpriteFrames_r6ymq")

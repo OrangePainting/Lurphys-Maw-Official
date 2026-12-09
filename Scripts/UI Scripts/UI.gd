@@ -37,7 +37,6 @@ func _ready() -> void:
 	health_bar.max_value = player.max_health
 	health_bar.value = player.current_health
 	health = player.current_health
-	print("UI health: ", health)
 	
 	pause_menu.hide()
 	stats_menu.hide()

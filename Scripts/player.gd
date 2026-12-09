@@ -65,9 +65,9 @@ func _enter_tree() -> void:
 func _ready() -> void:
 	RunManager.player = self
 	max_health += RelicManager.apply_health_increase()
-	
+	dash_max_charges = RunManager.max_dashes #use RunManager health since player is reloaded per level
 	if RunManager.in_run and RunManager.saved_health >= 0.0:
-		current_health = minf(RunManager.saved_health, max_health)
+		current_health = minf(RunManager.saved_health, max_health) #RunManager health in between runs/murphy event
 	else:
 		current_health = max_health
 	
@@ -379,8 +379,8 @@ func update_animation_state(move_speed: float, force_idle: bool = false) -> void
 	else: current_anim_state = &"rush"
 	
 	sprite.play(current_anim_state)
- 
- 
+
+
 func play_animation(anim: StringName) -> void:
 	current_anim_state = anim
 	must_finish_anim = true
@@ -388,7 +388,7 @@ func play_animation(anim: StringName) -> void:
  
  
 func _on_sprite_animation_finished() -> void:
-	if current_anim_state == &"dash" or current_anim_state == &"hurt":
+	if current_anim_state in [&"dash", &"hurt", &"dash_jab", &"idle_jab"]:
 		must_finish_anim = false
 		current_anim_state = &"idle"
 #endregion
@@ -460,7 +460,9 @@ func play_hurt() -> void:
 #endregion
 
 #region Signal Handlers
-func on_dash_queued(_direction: Vector2) -> void: play_animation(&"dash")
+func on_dash_queued(_direction: Vector2) -> void:
+	if primary_weapon is Trident: play_animation(&"dash_jab")
+	else: play_animation(&"dash")
  
 func on_dash_started(_direction: Vector2) -> void: FxManager.spawn_bubbles(position)
 #endregion
