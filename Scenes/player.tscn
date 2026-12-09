@@ -288,10 +288,9 @@ offset_bottom = 40.0
 
 [node name="TextureProgressBar" type="TextureProgressBar" parent="Control" unique_id=1028666441 node_paths=PackedStringArray("player")]
 layout_mode = 0
-offset_left = -62.0
-offset_top = -21.0
-offset_right = -34.0
-offset_bottom = 24.0
+offset_top = -25.0
+offset_right = 28.0
+offset_bottom = 20.0
 step = 0.001
 value = 100.0
 fill_mode = 3

@@ -12,55 +12,25 @@
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_q0wog"]
 gradient = SubResource("Gradient_8tgur")
 
-[sub_resource type="Gradient" id="Gradient_qv4fw"]
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_g2qpm"]
-gradient = SubResource("Gradient_qv4fw")
-fill_to = Vector2(0, 1)
-
 [sub_resource type="Gradient" id="Gradient_kioar"]
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_efi3g"]
 gradient = SubResource("Gradient_kioar")
-
-[sub_resource type="Gradient" id="Gradient_a5jvy"]
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_mnx5q"]
-gradient = SubResource("Gradient_a5jvy")
-fill_to = Vector2(0, 1)
 
 [sub_resource type="Gradient" id="Gradient_nrpdu"]
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_bau5p"]
 gradient = SubResource("Gradient_nrpdu")
 
-[sub_resource type="Gradient" id="Gradient_q0wog"]
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_cecjq"]
-gradient = SubResource("Gradient_q0wog")
-fill_to = Vector2(0, 1)
-
 [sub_resource type="Gradient" id="Gradient_g2qpm"]
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_8q3x4"]
 gradient = SubResource("Gradient_g2qpm")
 
-[sub_resource type="Gradient" id="Gradient_efi3g"]
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_2rqgf"]
-gradient = SubResource("Gradient_efi3g")
-fill_to = Vector2(0, 1)
-
 [sub_resource type="Gradient" id="Gradient_mnx5q"]
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_b8nrl"]
 gradient = SubResource("Gradient_mnx5q")
-
-[sub_resource type="Gradient" id="Gradient_bau5p"]
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_658u6"]
-gradient = SubResource("Gradient_bau5p")
-fill_to = Vector2(0, 1)
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_jrycd"]
 
@@ -224,7 +194,6 @@ size_flags_horizontal = 3
 size_flags_vertical = 0
 texture_normal = ExtResource("3_jrycd")
 texture_pressed = SubResource("GradientTexture2D_q0wog")
-texture_hover = SubResource("GradientTexture2D_g2qpm")
 ignore_texture_size = true
 stretch_mode = 0
 script = ExtResource("2_hfrq2")
@@ -253,7 +222,6 @@ size_flags_horizontal = 3
 size_flags_vertical = 0
 texture_normal = ExtResource("3_jrycd")
 texture_pressed = SubResource("GradientTexture2D_efi3g")
-texture_hover = SubResource("GradientTexture2D_mnx5q")
 ignore_texture_size = true
 stretch_mode = 0
 script = ExtResource("2_hfrq2")
@@ -282,7 +250,6 @@ size_flags_horizontal = 3
 size_flags_vertical = 0
 texture_normal = ExtResource("3_jrycd")
 texture_pressed = SubResource("GradientTexture2D_bau5p")
-texture_hover = SubResource("GradientTexture2D_cecjq")
 ignore_texture_size = true
 stretch_mode = 0
 script = ExtResource("2_hfrq2")
@@ -311,7 +278,6 @@ size_flags_horizontal = 3
 size_flags_vertical = 0
 texture_normal = ExtResource("3_jrycd")
 texture_pressed = SubResource("GradientTexture2D_8q3x4")
-texture_hover = SubResource("GradientTexture2D_2rqgf")
 ignore_texture_size = true
 stretch_mode = 0
 script = ExtResource("2_hfrq2")
@@ -346,7 +312,6 @@ custom_minimum_size = Vector2(70, 70)
 layout_mode = 2
 texture_normal = ExtResource("3_jrycd")
 texture_pressed = SubResource("GradientTexture2D_b8nrl")
-texture_hover = SubResource("GradientTexture2D_658u6")
 ignore_texture_size = true
 stretch_mode = 0
 script = ExtResource("2_hfrq2")
