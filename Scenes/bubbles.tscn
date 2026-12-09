@@ -40,6 +40,7 @@ animations = [{
 }]
 
 [node name="Bubbles" type="AnimatedSprite2D" unique_id=136433466]
+physics_interpolation_mode = 2
 z_index = 1
 texture_filter = 1
 scale = Vector2(2, 2)

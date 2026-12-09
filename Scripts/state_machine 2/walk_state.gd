@@ -49,6 +49,7 @@ func on_physics_process(delta: float):
 
 	var target_velocity = direction * speed
 	character_body_2d.velocity = character_body_2d.velocity.move_toward(target_velocity, max_speed * delta)
+	#character_body_2d.velocity.y = 0
 	character_body_2d.move_and_slide()
 
 func exit():

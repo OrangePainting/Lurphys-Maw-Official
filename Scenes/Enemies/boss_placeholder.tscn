@@ -1,13 +1,81 @@
 [gd_scene format=3 uid="uid://b1fu0yky4vi3m"]
 
 [ext_resource type="PackedScene" uid="uid://cel2ti3mg1krf" path="res://Scenes/Enemies/generic_melee_enemy.tscn" id="1_1w36r"]
+[ext_resource type="Texture2D" uid="uid://fo4dy3nebwyp" path="res://Assets/art/enemies/boss/enemy_attack_frame0000.png" id="2_aw1xq"]
+[ext_resource type="Texture2D" uid="uid://dqk31ey7q24" path="res://Assets/art/enemies/boss/enemy_attack_frame0001.png" id="3_rlb88"]
+[ext_resource type="Texture2D" uid="uid://wdyufbef8hig" path="res://Assets/art/enemies/boss/enemy_attack_frame0002.png" id="4_1geem"]
+[ext_resource type="Texture2D" uid="uid://bee4vte7afc67" path="res://Assets/art/enemies/boss/enemy_idle_frame0000.png" id="5_b0lkk"]
+[ext_resource type="Texture2D" uid="uid://dl82w6svapbtk" path="res://Assets/art/enemies/boss/enemy_idle_frame0001.png" id="6_17rwx"]
+[ext_resource type="Texture2D" uid="uid://ck11yegvo36oj" path="res://Assets/art/enemies/boss/enemy_move_frame0000.png" id="7_7ubit"]
+[ext_resource type="Texture2D" uid="uid://dfjcmrnoxngy8" path="res://Assets/art/enemies/boss/enemy_move_frame0001.png" id="8_07e2c"]
+[ext_resource type="Script" uid="uid://jjbggneb512y" path="res://Scripts/boss_jetpack.gd" id="9_rlb88"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_u2vkl"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_aw1xq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_rlb88")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_1geem")
+}],
+"loop": 0,
+"name": &"attack",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_b0lkk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_17rwx")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_7ubit")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_07e2c")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 14.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_aw1xq"]
+radius = 40.0
+height = 80.0
 
 [node name="GenericEnemy" unique_id=397981035 instance=ExtResource("1_1w36r")]
 scale = Vector2(2.5, 2.5)
-max_health = 600.0
-knockback_strength = 0.0
+max_health = 200.0
+knockback_strength = 0.5
+
+[node name="AnimatedSprite2D" parent="." index="0" unique_id=342215696]
+sprite_frames = SubResource("SpriteFrames_u2vkl")
+animation = &"walk"
+flip_h = true
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=1342736564]
+position = Vector2(8, 1.6000004)
+shape = SubResource("CapsuleShape2D_aw1xq")
 
 [node name="MeleeAttack" parent="StateMachine" parent_id_path=PackedInt32Array(1653754808) index="2" unique_id=477140740]
-damage = 30.0
+damage = 15.0
 dash_range = 400.0
-melee_range = 175.0
+melee_range = 140.0
+dash_cooldown = 7.5
+dash_speed = 300.0
+windup_time = 1.0
+dash_duration = 2.0
+recovery_time = 5.0
+
+[node name="Boss Jetpack" type="Node" parent="." index="7" unique_id=118598815]
+script = ExtResource("9_rlb88")

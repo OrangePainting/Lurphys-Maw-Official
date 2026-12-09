@@ -4,9 +4,11 @@
 [ext_resource type="AudioStream" uid="uid://c754h857aemqs" path="res://Assets/audio/music/jimbattleloop.ogg" id="2_sn6oj"]
 [ext_resource type="AudioStream" uid="uid://7jia3oaoqbxx" path="res://Assets/audio/music/mainmenu.ogg" id="3_hwcbr"]
 [ext_resource type="AudioStream" uid="uid://bnfsf0n4dyu3u" path="res://Assets/audio/music/battle.wav" id="4_sn6oj"]
+[ext_resource type="AudioStream" uid="uid://cllbooax8bgkj" path="res://Assets/audio/music/LurphysLastStandIntro.ogg" id="5_0nffh"]
+[ext_resource type="AudioStream" uid="uid://cos3ukbptxd7v" path="res://Assets/audio/music/LurphysLastStandLoop.ogg" id="6_p62nq"]
 
 [resource]
-clip_count = 4
+clip_count = 6
 clip_0/name = &"jimbattleintro"
 clip_0/stream = ExtResource("1_hwcbr")
 clip_0/auto_advance = 1
@@ -20,6 +22,13 @@ clip_2/auto_advance = 0
 clip_3/name = &"battle"
 clip_3/stream = ExtResource("4_sn6oj")
 clip_3/auto_advance = 0
+clip_4/name = &"bossmusicintro"
+clip_4/stream = ExtResource("5_0nffh")
+clip_4/auto_advance = 1
+clip_4/next_clip = 5
+clip_5/name = &"bossmusicloop"
+clip_5/stream = ExtResource("6_p62nq")
+clip_5/auto_advance = 0
 initial_clip = 2
 _transitions = {
 Vector2i(0, 1): {
