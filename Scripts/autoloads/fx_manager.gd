@@ -23,18 +23,20 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if shake_offset <= 0.0 or delta <= 0.0: return
 	shake_offset = maxf(shake_offset - SHAKE_DECAY * delta, 0.0)
-	
 	var camera = get_viewport().get_camera_2d()
 	if camera == null: return
 	var jitter = Vector2(randf_range(-3.0, 1.0), randf_range(-3.0, 1.0))
 	camera.offset = (jitter * SHAKE_MAX_OFFSET * shake_offset * shake_offset * shake_strength).round()
 
-func spawn_bubbles(position: Vector2) -> void:
+func spawn_bubbles(position: Vector2, direction := Vector2.ZERO, speed := 0.0):
 	var b = Bubbles.instantiate()
 	b.position = position
+	if direction != Vector2.ZERO:
+		b.velocity = direction * speed
+		b.rotation = direction.angle() + PI / 2.0
 	add_child(b)
 	b.show()
-	
+	return b
 
 func impact(stop: float, offset: float) -> void:
 	hit_stop(stop)
