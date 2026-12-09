@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://cqo6y67ungjrf"]
+
+[ext_resource type="Texture2D" uid="uid://b5xbrs67od1l3" path="res://Assets/art/Temp UI/health_bar_pip.png" id="1_lkvac"]
+
+[node name="HealthBarPip" type="Sprite2D" unique_id=1911630809]
+texture = ExtResource("1_lkvac")
+centered = false
