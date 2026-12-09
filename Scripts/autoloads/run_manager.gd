@@ -55,8 +55,8 @@ func begin_run(run_config: RunConfig) -> void:
 	for relic in SaveManager.loadout_relics:
 		if relic != "": RelicManager.equip_relic(relic)
 	
-	#currentLevel = make_boss_level() # this was for testing
-	currentLevel = config.start_level if config.start_level else generate_level()
+	currentLevel = make_boss_level() # this was for testing
+	#currentLevel = config.start_level if config.start_level else generate_level()
 
 func generate_level() -> Level:
 	var proc_gen := PROCGEN.instantiate() as CaveGenerator
