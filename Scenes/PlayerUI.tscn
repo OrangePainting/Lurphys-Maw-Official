@@ -615,12 +615,12 @@ text = "Return"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=420618014]
+[node name="DashCharges" type="TextureProgressBar" parent="." unique_id=420618014]
 layout_mode = 0
-offset_left = 148.69934
-offset_top = 70.99999
-offset_right = 176.69934
-offset_bottom = 137.96735
+offset_left = 150.0
+offset_top = 70.0
+offset_right = 178.0
+offset_bottom = 137.0
 rotation = 1.5707964
 scale = Vector2(2, 2)
 step = 0.001
