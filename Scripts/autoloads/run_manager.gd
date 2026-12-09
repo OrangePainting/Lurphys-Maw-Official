@@ -28,7 +28,6 @@ var relic_popup_pending := false # when a relic drops, show relic acquired
 var UIManager: Node = null
 var how_far := 0
 var run_seed := -1
-var rooms_cleared := 0
 var saved_health := -1.0 # -1.0 means start at max health
 
 var scrap := 0
@@ -55,8 +54,9 @@ func begin_run(run_config: RunConfig) -> void:
 	equippedRelics.clear()
 	for relic in SaveManager.loadout_relics:
 		if relic != "": RelicManager.equip_relic(relic)
-		
-	currentLevel = config.start_level if config.start_level else generate_level()
+	
+	currentLevel = make_boss_level()
+	#currentLevel = config.start_level if config.start_level else generate_level()
 
 func generate_level() -> Level:
 	var proc_gen := PROCGEN.instantiate() as CaveGenerator
