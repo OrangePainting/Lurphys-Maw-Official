@@ -24,7 +24,10 @@ unique_name_in_owner = true
 unique_name_in_owner = true
 
 [node name="Background" parent="." unique_id=1103033396 instance=ExtResource("1_51qb4")]
-position = Vector2(130, 44)
+offset_left = 130.0
+offset_top = 44.0
+offset_right = 130.0
+offset_bottom = 44.0
 
 [node name="Player" parent="." unique_id=784674488 groups=["Player"] instance=ExtResource("2_yfo80")]
 unique_name_in_owner = true
