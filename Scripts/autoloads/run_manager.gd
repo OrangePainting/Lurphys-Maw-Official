@@ -65,6 +65,7 @@ func begin_run(run_config: RunConfig) -> void:
 	equippedRelics.clear()
 	for relic in SaveManager.loadout_relics:
 		if relic != "": RelicManager.equip_relic(relic)
+	max_dashes = 3 + SaveManager.get_upgrade_level("extra_dash")
 	
 	#currentLevel = make_boss_level() # this was for testing
 	currentLevel = config.start_level if config.start_level else generate_level()

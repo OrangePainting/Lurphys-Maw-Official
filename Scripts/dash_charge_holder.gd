@@ -2,16 +2,22 @@ extends TextureProgressBar
 
 #@export var player: Node #TODO: potentially update with global, though looking unlikely
 
+@export var length_per_charge := 25.0
+
 var num_charges: float = 0
 var total_charges: float = 0
 var timer := 0.0
-var player_facing := -1.0
-var player := RunManager.player
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	var player := RunManager.player
 	num_charges = player.dash_max_charges
 	total_charges = player.dash_max_charges
 	value = 100
+	
+	var left_edge_pos := position.x - size.y * scale.y
+	size.y = length_per_charge * total_charges
+	position.x = left_edge_pos + size.y * scale.y
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
