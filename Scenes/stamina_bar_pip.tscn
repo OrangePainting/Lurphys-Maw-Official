@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bhhqf85fl1f7p"]
+
+[ext_resource type="Texture2D" uid="uid://c3vt0rf85sboj" path="res://Assets/art/Temp UI/stamina_bar_pip.png" id="1_f12fq"]
+
+[node name="StaminaBarPip" type="Sprite2D" unique_id=1911630809]
+texture = ExtResource("1_f12fq")
+centered = false
