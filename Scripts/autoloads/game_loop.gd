@@ -18,6 +18,7 @@ const MUSIC := {
 	"home_base": "jimbattleintro",
 	"tutorial": "jimbattleintro",
 	"run": "battle",
+	"boss": "bossmusicintro",
 	"run_end": "jimbattleintro" # change these later to other songs, I am using jimbattleintro as a placeholder cuz it works and it's good
 }
 
@@ -88,7 +89,7 @@ func goto(id: String, func_to_run_async: Callable = Callable()) -> void:
 	
 	if func_to_run_async.is_valid(): func_to_run_async.call()
 	
-	play_music(id)
+	play_music(get_music_id(id))
 	RunManager.root.load_scene(load(SCENES[id]))
 	await get_tree().process_frame
 	
@@ -96,6 +97,11 @@ func goto(id: String, func_to_run_async: Callable = Callable()) -> void:
 	get_tree().paused = false
 	layer.get_child(0).mouse_filter = Control.MOUSE_FILTER_IGNORE
 	busy = false
+
+func get_music_id(id: String) -> String: # this is specifically only for boss music lmao
+	if id == "run" and RunManager.currentLevel.is_boss:
+		return "boss"
+	return id
 
 func fade_to(opacity: float) -> void:
 	var tween := create_tween()
