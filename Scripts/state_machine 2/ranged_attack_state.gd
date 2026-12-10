@@ -63,6 +63,7 @@ func shoot(direction: Vector2):
 		animated_sprite_2d.play("attack")
 	
 	var bullet = bullet_scene.instantiate()
+	bullet.damage = roundi(bullet.damage * damage_mult_of(character_body_2d))
 	get_tree().current_scene.add_child(bullet)
 	
 	if muzzle:

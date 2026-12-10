@@ -13,6 +13,7 @@ extends CharacterBody2D
 var current_health: float
 var knockback_velocity := Vector2.ZERO
 var hit_stun: HitStun
+var damage_multiplier := 1.0
 
 signal health_changed(new_health, max_health)
 signal died

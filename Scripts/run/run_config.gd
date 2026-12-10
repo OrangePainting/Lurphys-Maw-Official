@@ -4,6 +4,10 @@ class_name RunConfig extends Resource
 
 @export_range(1, 50) var max_depth: int = 5
 
+@export_group("Difficulty")
+@export var enemy_health_increase_per_level := 0.15 ## + 15% health per level cleared
+@export var enemy_damage_increase_per_level := 0.10 ## + 10% damage per level cleared
+
 @export var start_level: Level # optional starting level we make ourselves, if it's empty then just generate it
 # i currently have the idea that scrap collected during the run turns into a different currency at home base, but I don't know the conversion rate, so it's 1 for now
 @export var scrap_conversion_rate = 1
