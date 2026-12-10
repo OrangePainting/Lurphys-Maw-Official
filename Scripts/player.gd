@@ -47,6 +47,7 @@ var hit_stun: HitStun
 #const SFX_DASH: AudioStream = preload("res://Assets/audio/sfx/metal_pipe_falling.mp3");
 const SFX_MELEE_SWING: AudioStream = preload("res://Assets/audio/sfx/melee_swing.wav");
 const SFX_PLAYER_HURT := preload("res://Assets/audio/sfx/Player hurt.wav")
+const SFX_PLAYER_DIE := preload("res://Assets/audio/sfx/Death sfx.mp3")
 #endregion
 
 #region BaseState
@@ -437,6 +438,7 @@ func get_health() -> float:
 func check_die() -> void: 
 	if dead or not RunManager.in_run or current_health > 0.0: return
 	dead = true
+	SfxManagerSpatial.play_at_node(SFX_PLAYER_DIE, self)
 	RunManager.end_run("death")
  
 ## damage should be a positive health (calculation is current_health - damage)
