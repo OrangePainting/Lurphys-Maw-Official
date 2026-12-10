@@ -243,6 +243,10 @@ func depth_progress() -> float:
 	if config == null or config.max_depth <= 1: return 0
 	return clampf(float(levels_cleared) / float(config.max_depth - 1), 0.0, 1.0) # range from 0 to 1 
 
+func get_max_depth() -> int:
+	if config == null: return 0
+	return config.max_depth
+
 func enemy_health_mult() -> float:
 	if config == null: return 1.0
 	return 1.0 + config.enemy_health_increase_per_level * levels_cleared

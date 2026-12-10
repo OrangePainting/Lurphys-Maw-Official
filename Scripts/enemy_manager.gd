@@ -8,5 +8,4 @@ func spawn_enemy(enemy : PackedScene, pos : Vector2, scale_stats := true) -> Ene
 		newEnemy.damage_multiplier = RunManager.enemy_damage_mult()
 	newEnemy.global_position = pos
 	add_child(newEnemy)
-	print("[%d] [%d]" % [newEnemy.max_health, newEnemy.damage_multiplier])
 	return newEnemy

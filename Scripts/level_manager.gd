@@ -32,7 +32,7 @@ func spawn_random_enemy(x: int, y: int) -> void:
 		EnemyType.MELEE: enemyMan.spawn_enemy(load(MELEE_ENEMY_SCENE_PATH), layer.map_to_local(pos))
 		EnemyType.RANGED: enemyMan.spawn_enemy(load(RANGED_ENEMY_SCENE_PATH), layer.map_to_local(pos))
 		EnemyType.LATCHER:
-			for i in 3:
+			for i in clampi(rng.randi_range(1, floori(RunManager.depth_progress() * RunManager.get_max_depth() / 2) + 1), 0, 5):
 				enemyMan.spawn_enemy(load(LATCHER_ENEMY_SCENE_PATH), layer.map_to_local(Vector2(x + randi_range(-5, 5), y + randi_range(-5, 5))))
 
 func update_level_to_levelres(levelRes: Level):
