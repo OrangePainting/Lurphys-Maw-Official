@@ -9,6 +9,8 @@ extends NodeState
 @export var shoot_range: float = 300.0
 @export var shoot_cooldown: float = 2.0
 
+const SFX_PROJECTLE_SHOOT = preload("res://Assets/audio/sfx/Laser_Ranged sfx.wav")
+
 var player: CharacterBody2D
 var next_shoot_time: float = 0.0
 var muzzle_offset := Vector2.ZERO
@@ -72,6 +74,7 @@ func shoot(direction: Vector2):
 		bullet.global_position = character_body_2d.global_position
 	
 	if bullet.has_method("fire"):
+		SfxManagerSpatial.play_at_node(SFX_PROJECTLE_SHOOT, bullet)
 		bullet.fire(direction)
 
 func exit():

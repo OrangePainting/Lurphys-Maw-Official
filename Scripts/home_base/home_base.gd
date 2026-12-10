@@ -25,9 +25,11 @@ func _ready() -> void:
 
 func start_tutorial() -> void:
 	_run_portal.enabled = false
+	_upgrade_station.enabled = false
+	_weapon_station.enabled = false
 	var tutorial := TUTORIAL_SCENE.instantiate() as Tutorial
 	add_child(tutorial)
-	tutorial.setup(_player, _dummy, _run_portal)
+	tutorial.setup(_player, _dummy, _run_portal, _upgrade_station, _weapon_station)
 
 
 func _on_run_portal_interacted() -> void:

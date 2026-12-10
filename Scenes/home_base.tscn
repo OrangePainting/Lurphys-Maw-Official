@@ -24,10 +24,6 @@ unique_name_in_owner = true
 unique_name_in_owner = true
 
 [node name="Background" parent="." unique_id=1103033396 instance=ExtResource("1_51qb4")]
-offset_left = 130.0
-offset_top = 44.0
-offset_right = 130.0
-offset_bottom = 44.0
 
 [node name="Player" parent="." unique_id=784674488 groups=["Player"] instance=ExtResource("2_yfo80")]
 unique_name_in_owner = true
@@ -42,6 +38,7 @@ position_smoothing_enabled = true
 position_smoothing_speed = 4.0
 
 [node name="Walls" type="StaticBody2D" parent="." unique_id=1588203404]
+visible = false
 
 [node name="Top" type="CollisionShape2D" parent="Walls" unique_id=1577553748]
 position = Vector2(800, -20)
@@ -104,5 +101,4 @@ color = Color(0.4, 0.9019608, 0.6, 1)
 [node name="TrainingDummy" parent="." unique_id=413412033 instance=ExtResource("6_76bdo")]
 unique_name_in_owner = true
 position = Vector2(800, 250)
-max_health = 30.0
 knockback_strength = 0.0

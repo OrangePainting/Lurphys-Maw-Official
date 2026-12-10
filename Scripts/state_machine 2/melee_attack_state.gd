@@ -22,6 +22,8 @@ extends NodeState
 @export_group("Regular Attack Tuning")
 @export var regular_attack_duration: float = 0.7
 
+const SFX_MELEE_ATTACK = preload("res://Assets/audio/sfx/Melee attack.wav")
+
 enum AttackType { DASH, REGULAR }
 enum DashPhase { WINDUP, DASHING, RECOVERY }
 
