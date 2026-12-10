@@ -89,6 +89,7 @@ func pauseMenu() -> void:
 	else:
 		paused = true
 		pause_menu.show()
+		%Resume.grab_focus()
 		Engine.time_scale = 0
 
 #sets the item the player holds. Needs all components. Call as integration of the relic system
@@ -116,6 +117,7 @@ func _on_stats_pressed() -> void:
 	cancel_abandon()
 	pause_menu.hide()
 	stats_menu.show()
+	%ReturnStats.grab_focus()
 
 func _on_main_menu_pressed() -> void:
 	if not abandon_first_click:
@@ -130,6 +132,7 @@ func _on_quit_pressed() -> void:
 func _on_stats_return_pressed() -> void:
 	stats_menu.hide()
 	pause_menu.show()
+	%Resume.grab_focus()
 
 func get_stat(stat_num: int) -> String: #call for the counting number, not index
 	if stat_num >= stat_texts.size():
@@ -163,10 +166,12 @@ func _on_settings_pressed() -> void:
 	cancel_abandon()
 	pause_menu.hide()
 	settings_menu.show()
+	%ReturnSettings.grab_focus()
 
 func _on_return_settings_pressed() -> void:
 	settings_menu.hide()
 	pause_menu.show()
+	%Resume.grab_focus()
 
 func set_scrap(new_scrap: int) -> void:
 	scrap_text.text = "Scrap: " + str(new_scrap)
