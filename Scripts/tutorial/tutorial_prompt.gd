@@ -28,7 +28,7 @@ func on_progress(text: String) -> void:
 	var temp_text := "[center]%s" % body
 	if progress != "":
 		temp_text += "\n[color=#66ddff]%s[/color]" % progress
-	temp_text += "\n[font_size=10][color=#888888]%s[/color][/font_size]" % InputPrompts.format("Press {SkipTutorial} to Skip")
+	temp_text += "\n[font_size=24][color=#888888]%s[/color][/font_size]" % InputPrompts.format("Press {SkipTutorial} to Skip")
 	label.text = temp_text
 
 func flash_done() -> void:
