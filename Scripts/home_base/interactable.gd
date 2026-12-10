@@ -29,7 +29,7 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if enabled and _player_in_range and event.is_action_pressed(&"Interact"):
 		get_viewport().set_input_as_handled() #marks the key as pressed so other scripts dont react to it
-		interacted.emit() #fires the signal	
+		interacted.emit() #fires the signal
 		
 
 

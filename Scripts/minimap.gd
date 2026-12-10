@@ -24,6 +24,11 @@ const FOG_SHADER := preload("res://Scripts/Shaders/minimap_fog.gdshader")
 @export var player_dot_size := 3.0
 @export var enemy_dot_size := 2.5
 
+@export_group("Transparnecy")
+@export var fade_strength := 0.5 ## range is 0 to 1
+@export var fade_speed := 10.0
+@export var fade_range := 50.0 ##px
+
 var layer: TileMapLayer
 var tile_size := Vector2(16, 16)
 var grid_size := Vector2i.ZERO # level size in tiles
@@ -95,8 +100,9 @@ func fit_to_box() -> void:
 	markers.size = map_size
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if not is_built: return
+	update_fade(delta)
 	var player := level.player as Node2D
 	if is_instance_valid(player):
 		var player_cell := Vector2i(world_to_grid(player.global_position).floor())
@@ -104,6 +110,15 @@ func _process(_delta: float) -> void:
 			reveal_around(player_cell)
 			last_player_cell = player_cell
 	markers.queue_redraw()
+
+
+func update_fade(delta: float) -> void:
+	var player := level.player as Node2D
+	if not is_instance_valid(player): return
+	
+	var player_screen_pos := player.get_global_transform_with_canvas().origin # get the screen pos
+	var player_behind_minimap := get_global_rect().grow(fade_range).has_point(player_screen_pos)
+	modulate.a = lerpf(modulate.a, fade_strength if player_behind_minimap else 1.0, 1.0 - exp(-fade_speed * delta))
 
 ## marks every tile within reveal_radius of the cell as explored
 func reveal_around(cell: Vector2i) -> void:
