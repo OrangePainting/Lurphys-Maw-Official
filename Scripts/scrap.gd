@@ -13,6 +13,7 @@ var _player: PhysicsBody2D
 var _age := 0.0
 var _attracted := false
 
+const SFX_PROJECTILE_HIT = preload("res://Assets/audio/sfx/Scrap Collect SFX.wav")
 
 func _ready() -> void:
 	# This tells the scrap to ignore the player's body.
@@ -53,4 +54,5 @@ func _physics_process(delta: float) -> void:
 
 func _collect() -> void:
 	RunManager.add_scrap(value)
+	SfxManagerSpatial.play_at_node(SFX_PROJECTILE_HIT, self)
 	queue_free()
