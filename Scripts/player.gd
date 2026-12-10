@@ -46,6 +46,7 @@ var hit_stun: HitStun
 #region SFX
 #const SFX_DASH: AudioStream = preload("res://Assets/audio/sfx/metal_pipe_falling.mp3");
 const SFX_MELEE_SWING: AudioStream = preload("res://Assets/audio/sfx/melee_swing.wav");
+const SFX_PLAYER_HURT := preload("res://Assets/audio/sfx/Player hurt.wav")
 #endregion
 
 #region BaseState
@@ -456,6 +457,7 @@ func hurt(damage: float, knockback := Vector2.ZERO) -> void:
  
 func play_hurt() -> void:
 	player_hurt.emit()
+	SfxManagerSpatial.play_at_node(SFX_PLAYER_HURT, self)
 	play_animation(&"hurt") # TODO: Add visual fx for this?
 #endregion
 
