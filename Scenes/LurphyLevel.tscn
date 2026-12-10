@@ -7,7 +7,7 @@
 [ext_resource type="Script" uid="uid://wk8aoavnqkrp" path="res://Scripts/level_manager.gd" id="4_jjvhh"]
 [ext_resource type="PackedScene" uid="uid://cos8xnr64nkoc" path="res://Scenes/PlayerUI.tscn" id="5_1nusx"]
 [ext_resource type="TileSet" uid="uid://bcbk5oe120o6m" path="res://Assets/art/tilesets/lurphy_flesh_tileset.tres" id="5_sbbhx"]
-[ext_resource type="PackedScene" uid="uid://crir1mha10bx7" path="res://Scenes/minimap.tscn" id="6_mmap"]
+[ext_resource type="PackedScene" uid="uid://g25djvyu1mdv" path="res://Scenes/minimap.tscn" id="6_mmap"]
 
 [node name="LurphyLevel" type="Node2D" unique_id=1755036456 node_paths=PackedStringArray("exitZone", "exitZoneCS", "levelMan", "camera")]
 script = ExtResource("1_v7whf")
