@@ -14,7 +14,7 @@ signal secondary_attacked
 @export var speed := 300.0
 @export var acceleration := 300.0
 @export var friction := 1500.0
-@export var oxyDecay: = 0.1 #Set in inspector to test oxygen decay over time
+@export var oxyDecay: = 0.3 #Set in inspector to test oxygen decay over time
  
 @export_group("Dash")
 @export var dash_distance := 150.0
@@ -419,8 +419,8 @@ func test_strafe() -> void:
 #endregion
 
 #region Health
-var max_health: float = 1000
-var current_health: float = 1000
+var max_health: float = 50
+var current_health: float = 50
 
 func get_oxyDecay() -> float:
 	return oxyDecay
