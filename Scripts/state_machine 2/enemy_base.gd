@@ -60,5 +60,5 @@ func apply_knockback(impulse: Vector2) -> void: # impulse = dir * force
 
 func die():
 	died.emit()
-	ScrapSpawner.spawn(get_parent().get_parent(), global_position, 3)
+	ScrapSpawner.spawn(get_parent().get_parent(), global_position, floori(max_health / 20))
 	queue_free()
