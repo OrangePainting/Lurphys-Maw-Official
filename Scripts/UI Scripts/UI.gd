@@ -169,4 +169,4 @@ func _on_return_settings_pressed() -> void:
 	pause_menu.show()
 
 func set_scrap(new_scrap: int) -> void:
-	scrap_text.text = "Scrap: " + str(new_scrap)
+	scrap_text.text = " " + str(new_scrap)

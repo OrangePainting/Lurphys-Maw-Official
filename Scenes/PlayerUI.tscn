@@ -7,6 +7,7 @@
 [ext_resource type="FontFile" uid="uid://beyj3kfbpysym" path="res://Assets/fonts/BoldPixels.ttf" id="3_qv4fw"]
 [ext_resource type="Texture2D" uid="uid://cnuygb8iugy13" path="res://Assets/art/Temp UI/Healthbar_Bottom.png" id="4_a5jvy"]
 [ext_resource type="Script" uid="uid://btf1c628v81ss" path="res://Scripts/health_bar.gd" id="5_efi3g"]
+[ext_resource type="Texture2D" uid="uid://bn2naf7r5so1o" path="res://Assets/art/placeholder_scrap.png" id="6_mnx5q"]
 [ext_resource type="Texture2D" uid="uid://bsiqe20obmayy" path="res://Assets/art/Temp UI/StaminaBar_Top.png" id="7_g2qpm"]
 [ext_resource type="Texture2D" uid="uid://hry4vbo6ymoy" path="res://Assets/art/Temp UI/StaminaBar_Bottom.png" id="8_efi3g"]
 [ext_resource type="Script" uid="uid://wuvwjf0hf5ne" path="res://Scripts/dash_charge_holder.gd" id="9_mnx5q"]
@@ -165,12 +166,19 @@ texture_under = ExtResource("3_kioar")
 texture_progress = ExtResource("4_a5jvy")
 script = ExtResource("5_efi3g")
 
+[node name="Sprite2D" type="Sprite2D" parent="health + scrap" unique_id=1660175979]
+position = Vector2(900, 0)
+scale = Vector2(3, 3)
+texture = ExtResource("6_mnx5q")
+centered = false
+
 [node name="Scrap Number" type="RichTextLabel" parent="health + scrap" unique_id=749584584]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 size_flags_horizontal = 8
 theme_override_fonts/normal_font = ExtResource("3_qv4fw")
-text = "Scrap: "
+theme_override_font_sizes/normal_font_size = 48
+text = "#"
 vertical_alignment = 1
 
 [node name="Items" type="BoxContainer" parent="." unique_id=537075131]
