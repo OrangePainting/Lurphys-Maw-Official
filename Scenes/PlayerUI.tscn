@@ -49,6 +49,12 @@ gradient = SubResource("Gradient_hfrq2")
 gradient = SubResource("Gradient_jrycd")
 fill_to = Vector2(0.076219514, 1)
 
+[sub_resource type="Gradient" id="Gradient_efi3g"]
+colors = PackedColorArray(0.3152982, 1.7748215e-07, 8.4228816e-08, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_mnx5q"]
+gradient = SubResource("Gradient_efi3g")
+
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_p5poj"]
 
 [sub_resource type="Gradient" id="Gradient_cecjq"]
@@ -355,6 +361,7 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 
 [node name="Resume" type="TextureButton" parent="PauseMenu/MenuHolder" unique_id=1461874578]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(250, 100)
 custom_maximum_size = Vector2(250, 100)
 layout_mode = 2
@@ -362,6 +369,7 @@ size_flags_horizontal = 4
 texture_normal = SubResource("PlaceholderTexture2D_jrycd")
 texture_pressed = SubResource("GradientTexture2D_qv4fw")
 texture_hover = SubResource("GradientTexture2D_jrycd")
+texture_focused = SubResource("GradientTexture2D_mnx5q")
 ignore_texture_size = true
 stretch_mode = 0
 
@@ -387,6 +395,7 @@ size_flags_horizontal = 4
 texture_normal = SubResource("PlaceholderTexture2D_p5poj")
 texture_pressed = SubResource("GradientTexture2D_em753")
 texture_hover = SubResource("GradientTexture2D_hmt36")
+texture_focused = SubResource("GradientTexture2D_mnx5q")
 ignore_texture_size = true
 stretch_mode = 0
 
@@ -412,6 +421,7 @@ size_flags_vertical = 4
 texture_normal = SubResource("PlaceholderTexture2D_mmldq")
 texture_pressed = SubResource("GradientTexture2D_nrpdu")
 texture_hover = SubResource("GradientTexture2D_p5poj")
+texture_focused = SubResource("GradientTexture2D_mnx5q")
 ignore_texture_size = true
 stretch_mode = 0
 
@@ -436,6 +446,7 @@ size_flags_horizontal = 4
 texture_normal = SubResource("PlaceholderTexture2D_le1si")
 texture_pressed = SubResource("GradientTexture2D_62y6v")
 texture_hover = SubResource("GradientTexture2D_2706v")
+texture_focused = SubResource("GradientTexture2D_mnx5q")
 ignore_texture_size = true
 stretch_mode = 0
 
@@ -460,6 +471,7 @@ size_flags_horizontal = 4
 texture_normal = SubResource("PlaceholderTexture2D_kp2qe")
 texture_pressed = SubResource("GradientTexture2D_h1s4f")
 texture_hover = SubResource("GradientTexture2D_024fy")
+texture_focused = SubResource("GradientTexture2D_mnx5q")
 ignore_texture_size = true
 stretch_mode = 0
 
@@ -514,6 +526,7 @@ step = 0.01
 value = 100.0
 
 [node name="ReturnSettings" type="TextureButton" parent="PauseMenu/SettingsMaster" unique_id=821948840]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(350, 100)
 custom_maximum_size = Vector2(350, 100)
 layout_mode = 2
@@ -521,6 +534,7 @@ size_flags_vertical = 8
 texture_normal = SubResource("PlaceholderTexture2D_a5jvy")
 texture_pressed = SubResource("GradientTexture2D_kp2qe")
 texture_hover = SubResource("GradientTexture2D_4euyy")
+texture_focused = SubResource("GradientTexture2D_mnx5q")
 ignore_texture_size = true
 stretch_mode = 0
 
@@ -593,7 +607,8 @@ text = "stat 4 placeholder"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Return" type="TextureButton" parent="StatsMenu/StatsHolder" unique_id=50878104]
+[node name="ReturnStats" type="TextureButton" parent="StatsMenu/StatsHolder" unique_id=50878104]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(250, 100)
 custom_maximum_size = Vector2(250, -1)
 layout_mode = 2
@@ -601,10 +616,11 @@ size_flags_horizontal = 4
 texture_normal = SubResource("PlaceholderTexture2D_8tgur")
 texture_pressed = SubResource("GradientTexture2D_kioar")
 texture_hover = SubResource("GradientTexture2D_a5jvy")
+texture_focused = SubResource("GradientTexture2D_mnx5q")
 ignore_texture_size = true
 stretch_mode = 0
 
-[node name="ReturnText" type="RichTextLabel" parent="StatsMenu/StatsHolder/Return" unique_id=1223580633]
+[node name="ReturnText" type="RichTextLabel" parent="StatsMenu/StatsHolder/ReturnStats" unique_id=1223580633]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -656,4 +672,4 @@ script = ExtResource("9_mnx5q")
 [connection signal="pressed" from="PauseMenu/MenuHolder/MainMenu" to="." method="_on_main_menu_pressed"]
 [connection signal="pressed" from="PauseMenu/MenuHolder/Quit" to="." method="_on_quit_pressed"]
 [connection signal="pressed" from="PauseMenu/SettingsMaster/ReturnSettings" to="." method="_on_return_settings_pressed"]
-[connection signal="pressed" from="StatsMenu/StatsHolder/Return" to="." method="_on_stats_return_pressed"]
+[connection signal="pressed" from="StatsMenu/StatsHolder/ReturnStats" to="." method="_on_stats_return_pressed"]
