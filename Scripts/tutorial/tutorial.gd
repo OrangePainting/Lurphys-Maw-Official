@@ -9,15 +9,19 @@ signal finished(skipped: bool)
 var player: Player
 var dummy: TrainingDummy
 var portal: Interactable
+var upgrade_shop: Interactable
+var weapon_shop: Interactable
 
 var steps: Array[TutorialStep] = []
 var index := -1
 var completed := false
 
-func setup(plyr: Player, trainingdummy: TrainingDummy, prtl: Interactable) -> void:
+func setup(plyr: Player, trainingdummy: TrainingDummy, prtl: Interactable, upgrade_shp: Interactable, weapon_shp: Interactable) -> void:
 	player = plyr
 	dummy = trainingdummy
 	portal = prtl
+	upgrade_shop = upgrade_shp
+	weapon_shop = weapon_shp
 	for child in get_children():
 		if child is TutorialStep: steps.append(child)
 	next()
@@ -47,6 +51,8 @@ func finish(skipped := false) -> void:
 	
 	if index >= 0 and index < steps.size(): steps[index].stop()
 	portal.enabled = true
+	upgrade_shop.enabled = true
+	weapon_shop.enabled = true
 	SaveManager.tutorial_done = true
 	SaveManager.save_game()
 	finished.emit(skipped)

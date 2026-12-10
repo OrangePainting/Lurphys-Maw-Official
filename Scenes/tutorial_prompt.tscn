@@ -20,8 +20,9 @@ layout_mode = 2
 
 [node name="TextLabel" type="RichTextLabel" parent="PanelContainer/VBoxContainer" unique_id=1608185067]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 50)
+custom_minimum_size = Vector2(500, 200)
 layout_mode = 2
+theme_override_font_sizes/normal_font_size = 28
 bbcode_enabled = true
 text = "placeholder tutorial text"
 fit_content = true
