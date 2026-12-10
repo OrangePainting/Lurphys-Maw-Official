@@ -144,7 +144,7 @@ grow_vertical = 2
 script = ExtResource("1_hfrq2")
 RelicText = NodePath("Items/RelicDropText")
 default_texture = ExtResource("3_jrycd")
-stat_texts = [NodePath("StatsMenu/StatsHolder/Stat1"), NodePath("StatsMenu/StatsHolder/Stat2"), NodePath("StatsMenu/StatsHolder/Stat3"), NodePath("StatsMenu/StatsHolder/Stat4")]
+stat_texts = [NodePath("StatsMenu/StatsHolder/Stat1"), null, null, null]
 
 [node name="health + scrap" type="HBoxContainer" parent="." unique_id=359337672]
 layout_mode = 1
@@ -353,6 +353,7 @@ offset_bottom = 70.0
 texture = ExtResource("3_jrycd")
 
 [node name="PauseMenu" type="MarginContainer" parent="." unique_id=518233458]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -576,42 +577,23 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 
 [node name="Stat1" type="RichTextLabel" parent="StatsMenu/StatsHolder" unique_id=2101144076]
-custom_minimum_size = Vector2(250, 75)
+custom_minimum_size = Vector2(250, 400)
 custom_maximum_size = Vector2(250, -1)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_fonts/normal_font = ExtResource("3_qv4fw")
-text = "Stat 1 Placeholder"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Stat2" type="RichTextLabel" parent="StatsMenu/StatsHolder" unique_id=993509908]
-custom_minimum_size = Vector2(250, 75)
-custom_maximum_size = Vector2(250, -1)
-layout_mode = 2
-size_flags_horizontal = 4
-theme_override_fonts/normal_font = ExtResource("3_qv4fw")
-text = "Stat 2 placeholder"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Stat3" type="RichTextLabel" parent="StatsMenu/StatsHolder" unique_id=925229973]
-custom_minimum_size = Vector2(250, 75)
-custom_maximum_size = Vector2(250, -1)
-layout_mode = 2
-size_flags_horizontal = 4
-theme_override_fonts/normal_font = ExtResource("3_qv4fw")
-text = "stat 3 placeholder"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Stat4" type="RichTextLabel" parent="StatsMenu/StatsHolder" unique_id=1200875934]
-custom_minimum_size = Vector2(250, 75)
-custom_maximum_size = Vector2(250, -1)
-layout_mode = 2
-size_flags_horizontal = 4
-theme_override_fonts/normal_font = ExtResource("3_qv4fw")
-text = "stat 4 placeholder"
+text = "Krish Konda, Programming/Design
+Xiaofei Jin, Art/Music
+Leo Jiang, Programming/Design
+Aiden Wang, Programming
+Jim Ma, Music
+Noah Sykes, Music
+Jeonghwan Park, Programming
+Revan Ji, Programming
+Marie Farrington, Art/Music
+Alan Urbano, SFX/Music
+Amy Liu, Art
+"
 horizontal_alignment = 1
 vertical_alignment = 1
 
