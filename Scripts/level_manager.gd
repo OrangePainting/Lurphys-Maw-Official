@@ -56,6 +56,7 @@ func update_level_to_levelres(levelRes: Level):
 				Color(1.0, 0, 1.0, 1.0):
 					var boss := enemyMan.spawn_enemy(load(BOSS_SCENE_PATH), layer.map_to_local(Vector2(x, y)), false)
 					boss.died.connect(RunManager.boss_defeated)
+	enemyMan.set_quota(levelRes.is_boss)
 	layer.clear()
 	layer.set_cells_terrain_connect(wallCells, 0, 0) # 1st 0: the terain set to use, 2nd 0: the terrain to use
 	for c in wallCells:

@@ -17,12 +17,13 @@ const FOG_SHADER := preload("res://Scripts/Shaders/minimap_fog.gdshader")
 @export var padding := 6.0 ## space between the frame and the map
 @export var water_color := Color(0.1, 0.24, 0.36, 0.92)
 @export var wall_color := Color(0.55, 0.78, 0.86, 1.0)
-@export var fog_color := Color(0.01, 0.02, 0.05, 0.92)
+@export var fog_color := Color(0.01, 0.02, 0.05, 1)
 @export var player_color := Color.WHITE
 @export var exit_color := Color(1.0, 0.82, 0.25, 1.0)
 @export var enemy_color := Color(1.0, 0.3, 0.3, 1.0)
 @export var player_dot_size := 3.0
 @export var enemy_dot_size := 2.5
+@export var exit_locked_color := Color(0.5, 0.5, 0.5, 0.8)
 
 @export_group("Transparnecy")
 @export var fade_strength := 0.5 ## range is 0 to 1
@@ -153,9 +154,13 @@ func draw_markers() -> void:
 	draw_enemies()
 	draw_player()
 
+func is_exit_unlocked() -> bool:
+	var enemy_man := level.levelMan.enemyMan
+	return enemy_man == null or enemy_man.is_quota_met()
+
 func draw_exit() -> void:
 	var exit_shape := level.exitZoneCS
-	if exit_shape == null or exit_shape.polygon.is_empty(): return # boss levels might not have an exit
+	if exit_shape == null or exit_shape.polygon.is_empty(): return # cuz boss levels don't have an exit
 
 	var points := PackedVector2Array()
 	for point in exit_shape.polygon:
@@ -164,15 +169,18 @@ func draw_exit() -> void:
 			points.append(map_point)
 	if points.size() > 1 and points[0].is_equal_approx(points[points.size() - 1]): points.remove_at(points.size() - 1)
 
-	var pulse := 0.65 + 0.35 * sin(Time.get_ticks_msec() / 200.0) # blinks a bit so it's easy to spot
+	var unlocked := is_exit_unlocked()
+	var color := exit_color if unlocked else exit_locked_color
+	# blink only when open, locked = steady gray
+	var pulse := (0.65 + 0.35 * sin(Time.get_ticks_msec() / 200.0)) if unlocked else 1.0
 	if points.size() >= 3:
-		markers.draw_colored_polygon(points, Color(exit_color, exit_color.a * pulse))
+		markers.draw_colored_polygon(points, Color(color, color.a * pulse))
 		points.append(points[0]) # close the outline
-		markers.draw_polyline(points, exit_color, 1.0)
+		markers.draw_polyline(points, color, 1.0)
 	else:
 		var center := Vector2.ZERO
 		for point in points: center += point
-		markers.draw_circle(center / points.size(), 3.0, Color(exit_color, exit_color.a * pulse))
+		markers.draw_circle(center / points.size(), 3.0, Color(color, color.a * pulse))
 
 func draw_enemies() -> void:
 	if level.levelMan.enemyMan == null: return

@@ -7,7 +7,7 @@
 [ext_resource type="Script" uid="uid://wk8aoavnqkrp" path="res://Scripts/level_manager.gd" id="4_jjvhh"]
 [ext_resource type="PackedScene" uid="uid://cos8xnr64nkoc" path="res://Scenes/PlayerUI.tscn" id="5_1nusx"]
 [ext_resource type="TileSet" uid="uid://bcbk5oe120o6m" path="res://Assets/art/tilesets/lurphy_flesh_tileset.tres" id="5_sbbhx"]
-[ext_resource type="PackedScene" uid="uid://g25djvyu1mdv" path="res://Scenes/minimap.tscn" id="6_mmap"]
+[ext_resource type="PackedScene" path="res://Scenes/minimap.tscn" id="6_mmap"]
 
 [node name="LurphyLevel" type="Node2D" unique_id=1755036456 node_paths=PackedStringArray("exitZone", "exitZoneCS", "levelMan", "camera")]
 script = ExtResource("1_v7whf")
@@ -52,6 +52,6 @@ level = NodePath("../..")
 
 [node name="PlayerUI" parent="UILayer" unique_id=1677651346 node_paths=PackedStringArray("player", "stat_texts") instance=ExtResource("5_1nusx")]
 player = NodePath("../../Player")
-stat_texts = [NodePath("StatsMenu/StatsHolder/Stat1"), NodePath("StatsMenu/StatsHolder/Stat2"), null, null]
+stat_texts = [NodePath("StatsMenu/StatsHolder/Stat1"), null, null, null]
 
 [connection signal="body_entered" from="ExitZone" to="." method="_on_exit_zone_body_entered"]

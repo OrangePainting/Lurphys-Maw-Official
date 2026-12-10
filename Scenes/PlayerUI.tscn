@@ -640,6 +640,19 @@ texture_under = ExtResource("7_g2qpm")
 texture_progress = ExtResource("8_efi3g")
 script = ExtResource("9_mnx5q")
 
+[node name="Kills Text" type="RichTextLabel" parent="." unique_id=464872925]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -141.0
+offset_right = 141.0
+offset_bottom = 40.0
+grow_horizontal = 2
+mouse_filter = 2
+bbcode_enabled = true
+text = "placeholder text"
+
 [connection signal="mouse_entered" from="Items/Item 1" to="Items/Item 1" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="Items/Item 1" to="Items/Item 1" method="_on_mouse_exited"]
 [connection signal="pressed" from="Items/Item 1" to="Items/Item 1" method="_on_pressed"]
