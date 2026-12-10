@@ -52,7 +52,7 @@ func on_physics_process(delta: float):
 	tick_timer -= delta
 	if tick_timer <= 0.0:
 		if player.has_method("hurt"):
-			player.hurt(tick_damage)
+			player.hurt(tick_damage * damage_mult_of(character_body_2d))
 		tick_timer = tick_rate
 
 func _on_player_dashed(_direction: Vector2):

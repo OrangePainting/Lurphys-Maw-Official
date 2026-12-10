@@ -43,8 +43,7 @@ func _ready():
 func _on_attack_hitbox_body_entered(body: Node2D):
 	#print("Player hit")
 	if body.is_in_group("Player") and body.has_method("hurt"):
-		SfxManagerSpatial.play_at_node(SFX_MELEE_ATTACK, player)
-		body.hurt(damage, character_body_2d.global_position.direction_to(body.global_position) * knockback_impulse)
+		body.hurt(damage * damage_mult_of(character_body_2d), character_body_2d.global_position.direction_to(body.global_position) * knockback_impulse)
 
 func can_dash() -> bool:
 	return Time.get_ticks_msec() >= next_dash_time

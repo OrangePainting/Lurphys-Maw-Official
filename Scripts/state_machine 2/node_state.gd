@@ -12,6 +12,10 @@ static func face_sprite(sprite: AnimatedSprite2D, dir: Vector2) -> void:
 	sprite.rotation = dir.angle()
 	if absf(dir.x) > 0.05: sprite.flip_v = dir.x < 0.0
 
+static func damage_mult_of(enemy: Node) -> float:
+	enemy = enemy as EnemyBase
+	return enemy.damage_multiplier if enemy else 1.0
+
 func on_physics_process(delta: float):
 	pass
 
