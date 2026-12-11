@@ -419,7 +419,7 @@ func test_strafe() -> void:
 #endregion
 
 #region Health
-var max_health: float = 50
+var max_health: float = 100
 var current_health: float = 50
 
 func get_oxyDecay() -> float:
