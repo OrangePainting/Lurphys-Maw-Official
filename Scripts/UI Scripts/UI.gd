@@ -1,4 +1,9 @@
 extends Control
+class_name PlayerUI
+
+@onready var kills_text: RichTextLabel = $"Kills Text"
+var kills_tween: Tween
+
 
 @onready var health_bar = $"health + scrap/HealthBarHolder/Health Bar"
 @onready var pause_menu = $PauseMenu/MenuHolder
@@ -175,3 +180,21 @@ func _on_return_settings_pressed() -> void:
 
 func set_scrap(new_scrap: int) -> void:
 	scrap_text.text = " " + str(new_scrap)
+
+func bind_enemy_manager(enemy_manager: EnemyManager) -> void:
+	enemy_manager.kills_changed.connect(on_kills_changed)
+	on_kills_changed(enemy_manager.killed, enemy_manager.required)
+
+func on_kills_changed(killed: int, required: int) -> void:
+	kills_text.visible = required > 0
+	if killed >= required:
+		kills_text.text = "[center][color=#66ff99]Exit open![/color][/center]"
+	else:
+		kills_text.text = "[center]Defeat enemies: %d / %d[/center]" % [killed, required]
+
+func flash_kills_warning() -> void:
+	if kills_tween: kills_tween.kill()
+	kills_text.modulate = Color.WHITE
+	kills_tween = create_tween()
+	kills_tween.tween_property(kills_text, "modulate", Color(1, 0.3, 0.3), 0.1)
+	kills_tween.tween_property(kills_text, "modulate", Color.WHITE, 0.4)
